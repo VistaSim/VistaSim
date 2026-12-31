@@ -59,11 +59,10 @@ The [**VistaSim Dataset**](https://huggingface.co/datasets/VistaSim/VistaSim-Dat
 
 [**Try a single demo →**](./studio/README.md#demo) Start with the kitchen (200 MB), the dining room (741 MB), or the display room (379 MB).
 
-To download **all 103 scenes (35.68 GB)**, stop the workbench with `Ctrl+C` and run the following from the repository root in the same virtual environment. While the dataset is private, sign in with a Hugging Face account that has read access.
+To download **all 103 scenes (35.68 GB)**, stop the workbench with `Ctrl+C` and run the following from the repository root in the same virtual environment. No Hugging Face account is required.
 
 ```bash
 python -m pip install "huggingface_hub>=1.0"
-hf auth login
 hf download VistaSim/VistaSim-Dataset \
   --repo-type dataset \
   --local-dir ./VistaSim-Dataset

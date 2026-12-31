@@ -39,13 +39,12 @@ Keep the terminal open and launch [Studio](http://127.0.0.1:19090/?lang=en#demo)
 
 Download one scene from the [**VistaSim Dataset**](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) or [get all 103 scenes](../README.md#dataset). The built-in workbench above needs no account.
 
-### 1. Sign in
+### 1. Install the Hugging Face CLI
 
-Stop the workbench with `Ctrl+C`. In the same terminal, install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and sign in with an account that has access to the private dataset. If prompted, use a [read token](https://huggingface.co/settings/tokens).
+Stop the workbench with `Ctrl+C`. In the same terminal, install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli). The dataset is public and can be downloaded without signing in.
 
 ```bash
 python -m pip install "huggingface_hub>=1.0"
-hf auth login
 ```
 
 ### 2. Choose a scene
