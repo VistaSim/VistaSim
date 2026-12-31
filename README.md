@@ -45,8 +45,9 @@ Open the [G1 workbench](http://127.0.0.1:19090/?lang=en#demo) in your browser, o
 
 An agent compares the reconstructed room against the captured views, then refines the walls, furniture, and smaller objects. CodeRendering models the appearance of surfaces under light. The simulator uses physical properties such as mass and friction to determine how objects respond to contact.
 
+<a name="materials-and-lighting-up-close"></a>
+
 <p align="center">
-  <a name="materials-and-lighting-up-close"></a>
   <img src="./docs/images/bedroom-reconstruction.svg" width="100%" alt="Bedroom reconstruction from photograph to fitted render. Close-ups of the headboard and folded towels compare materials and lighting before fitting on the left and after fitting on the right.">
   <br>
   <sub>The wall art uses manually refined textures. <a href="https://vistasim.github.io/VistaSim/#agentic-reconstruction">Compare all four views on the project page →</a></sub>
