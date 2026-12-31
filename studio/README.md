@@ -12,7 +12,7 @@
 
 **VistaSim Studio** brings a simulated Unitree G1 into your browser. Explore indoor scenes, manipulate objects, and see what the robot sees through its head and wrist cameras.
 
-![Unitree G1 in the kitchen of scene 018, running in VistaSim Studio](./docs/images/studio-g1.jpg)
+![Unitree G1 in the kitchen of scene 018, running in VistaSim Studio](./docs/images/studio-g1-scene018-e1108bff.jpg)
 
 ## Quickstart
 
