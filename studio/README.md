@@ -1,18 +1,23 @@
-<p align="center">
-  <img src="./docs/images/vistasim-studio.svg" width="100%" alt="VistaSim Studio — VistaSim: An Agentic World Compiler for Physical AI">
-</p>
+<div align="center">
+
+# VistaSim Studio
+
+[![Project Page](https://img.shields.io/badge/Project-Page-0ea5e9.svg)](https://vistasim.github.io/VistaSim/)
+[![GitHub](https://img.shields.io/badge/GitHub-VistaSim%2FVistaSim-181717?logo=github)](https://github.com/VistaSim/VistaSim)
+[![Hugging Face Dataset](https://img.shields.io/badge/HuggingFace-VistaSim--Dataset-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset)
+[![Studio Quickstart](https://img.shields.io/badge/Studio-Quickstart-007ec6.svg)](#quickstart)
+
+</div>
 
 <p align="center">
-  <a href="../README.md">VistaSim</a>　·　
-  <a href="#quickstart"><b>Quickstart</b></a>　·　
-  <a href="#demo">Demo</a>　·　
-  <a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset">Dataset ↗</a>　·　
-  <a href="https://github.com/VistaSim/VistaSim/tree/page">Project page ↗</a>
+  <img src="./docs/images/studio-g1-scene018-e1108bff.jpg" width="100%" alt="Unitree G1 in the kitchen of scene 018 in VistaSim Studio">
+  <br>
+  <sub>Unitree G1 in VistaSim Studio · Scene 018 · Kitchen</sub>
 </p>
 
 **VistaSim Studio** brings a simulated Unitree G1 into your browser. Explore indoor scenes, manipulate objects, and see what the robot sees through its head and wrist cameras.
 
-![Unitree G1 in the kitchen of scene 018, running in VistaSim Studio](./docs/images/studio-g1-scene018-e1108bff.jpg)
+[**Try a single demo →**](#demo) Start with the kitchen (200 MB), the dining room (741 MB), or the display room (379 MB).
 
 ## Quickstart
 
@@ -34,14 +39,18 @@ Keep the terminal open and launch [Studio](http://127.0.0.1:19090/?lang=en#demo)
 
 Download one scene from the [**VistaSim Dataset**](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) or [get all 103 scenes](../README.md#dataset). The built-in workbench above needs no account.
 
-**1. Sign in.** Stop the workbench with `Ctrl+C`. In the same terminal, install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and sign in with an account that has access to the private dataset. If prompted, use a [read token](https://huggingface.co/settings/tokens).
+### 1. Sign in
+
+Stop the workbench with `Ctrl+C`. In the same terminal, install the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and sign in with an account that has access to the private dataset. If prompted, use a [read token](https://huggingface.co/settings/tokens).
 
 ```bash
 python -m pip install "huggingface_hub>=1.0"
 hf auth login
 ```
 
-**2. Choose a scene.** From the repository root, run one command for a single demo or all three for the full demo set (1.32 GB). Each saves to `./VistaSim-Dataset`.
+### 2. Choose a scene
+
+From the repository root, run one command for a single demo or all three for the full demo set (1.32 GB). Each saves to `./VistaSim-Dataset`.
 
 **018 · Kitchen · 200 MB**
 
@@ -70,7 +79,9 @@ hf download VistaSim/VistaSim-Dataset \
   --include "scenes/scene_000103/*"
 ```
 
-**3. Start Studio.** This command finds all downloaded scenes.
+### 3. Start Studio
+
+This command finds all downloaded scenes.
 
 ```bash
 vistasim-studio --data ./VistaSim-Dataset
