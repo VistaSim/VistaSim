@@ -1,6 +1,8 @@
 # Project page
 
-[Project page](index.html) · [Code](https://github.com/VistaSim/VistaSim) · [Dataset](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) · [Quantitative results](index.html#results) · [Kitchen teaser (PDF, 50 views)](teaser.pdf)
+[Project page](index.html) · [Code](https://github.com/VistaSim/VistaSim) · [Dataset](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) · [Kitchen teaser (PDF, 50 views)](teaser.pdf)
+
+<!-- [Quantitative results](index.html#results) -->
 
 ## Credits
 
