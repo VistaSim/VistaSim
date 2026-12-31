@@ -13,13 +13,13 @@
   <meta property="og:type" content="website">
   <link rel="preload" as="image" fetchpriority="high" href="images/hero.webp">
   <link rel="stylesheet" href="style.css?v=24">
-  <link rel="stylesheet" href="reconstruction.css?v=6">
+  <link rel="stylesheet" href="reconstruction.css?v=7">
   <!-- <link rel="stylesheet" href="code-rendering.css?v=9"> -->
   <link rel="stylesheet" href="section-nav.css?v=3">
   <link rel="stylesheet" href="assets/pool/pool.css?v=2">
   <script defer src="assets/pool/pool.js?v=2"></script>
   <script defer src="scene-split.js?v=1"></script>
-  <script defer src="reconstruction.js?v=8"></script>
+  <script defer src="reconstruction.js?v=9"></script>
   <!-- <script defer src="code-rendering.js?v=11"></script> -->
   <script defer src="section-nav.js?v=7"></script>
   <script defer src="hero-loop.js?v=4"></script>
@@ -154,56 +154,82 @@
     <section id="agentic-reconstruction" class="pipeline" lang="en" aria-labelledby="agentic-reconstruction-title">
       <h2 id="agentic-reconstruction-title">Agentic Reconstruction</h2>
       <div class="pipeline-layout">
-        <ol class="pr-pipeline" aria-label="From observations to simulation">
-          <li class="pr-input">
-            <div class="pr-stack" aria-hidden="true">
-              <img loading="lazy" src="assets/input021.webp" alt="">
-              <img loading="lazy" src="assets/input120.webp" alt="">
-              <img loading="lazy" src="assets/input078.webp" alt="">
-            </div>
-            <div><strong>Video or calibrated images</strong><p>Camera poses and scene geometry</p></div>
-          </li>
-          <li>
-            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></span>
-            <div><strong>Scene program synthesis</strong><p>An agent assembles the room layout and 3D assets in an editable Python program.</p></div>
-          </li>
-          <li class="pr-physics">
-            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="7" r="3"/><path d="m8.4 15.1 7.2-6.2M6 6.5a10.5 10.5 0 0 1 5.8-2.7M6 3v3.5h3.5M18 17.5a10.5 10.5 0 0 1-5.8 2.7M18 21v-3.5h-3.5"/></svg></span>
-            <div><strong>Physical modeling</strong><p>The agent models joints and collisions, then assigns mass and friction.</p></div>
-          </li>
-          <li>
-            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 9a9.3 9.3 0 1 0-.7 7M21 3.8V9h-5.2M8.2 12.4l2.5 2.5 5.4-5.5"/></svg></span>
-            <div><strong>Verification and repair</strong><p>An automated reviewer proposes actions. The agent tests them in simulation and verifies each repair.</p></div>
-          </li>
-          <li>
-            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></span>
-            <div><strong>Simulation and rendering</strong><p>VistaSim fits materials and lighting to the input views with geometry and physics fixed.</p></div>
-          </li>
-          <li class="pr-result">
-            <span class="pr-node"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-frame"/></svg></span>
-            <div><strong>Interactive 3D scene</strong><p>RGB, depth and segmentation from the same simulation state</p></div>
-          </li>
-        </ol>
+        <div class="pr-pipeline" role="img" aria-label="Pi3X estimates camera poses and geometry from video. The bedroom example uses calibrated images with ARKit poses and LiDAR depth. A multimodal agent assembles the layout and 3D assets in a scene program and models physical properties. An automated reviewer proposes interactions to test in simulation. If checks fail, the agent repairs the program and retests it. With geometry and physics fixed, VistaSim fits materials and lighting and renders the interactive scene.">
+          <svg class="pr-connect" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="pr-tip" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M2 1L6 5 2 9" stroke="#949498" stroke-width="1.5"/>
+              </marker>
+              <marker id="pr-hot" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M2 1L6 5 2 9" stroke="#ff9966" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <path d="M80 92Q80 100 92 100H155Q167 100 167 108" stroke-dasharray="3 4"/>
+            <path data-wire="input" d="M254 92Q254 100 242 100H179Q167 100 167 108" stroke="var(--accent)"/>
+            <path data-wire="parts" d="M167 132Q167 141 155 141H103Q91 141 91 153" marker-end="url(#pr-tip)"/>
+            <path data-wire="parts" d="M167 132Q167 141 179 141H231Q243 141 243 153" marker-end="url(#pr-tip)"/>
+            <path data-wire="assemble" d="M91 178Q91 188 103 188H155Q167 188 167 198"/>
+            <path data-wire="assemble" d="M243 178Q243 188 231 188H179Q167 188 167 198"/>
+            <path data-wire="model" d="M167 234V253" marker-end="url(#pr-tip)"/>
+            <path data-wire="review" d="M167 299Q167 309 155 309H103Q91 309 91 321"/>
+            <path data-wire="test" d="M167 299Q167 309 179 309H231Q243 309 243 321"/>
+            <path data-wire="check" d="M91 370V372Q91 382 103 382H155Q167 382 167 392"/>
+            <path data-wire="check" d="M243 370V372Q243 382 231 382H179Q167 382 167 392"/>
+            <path data-wire="repair" d="M222 404H311Q328 404 328 387V233Q328 216 311 216H290" marker-end="url(#pr-hot)"/>
+            <path data-wire="pass" d="M167 417V439" marker-end="url(#pr-tip)"/>
+            <path data-wire="output" d="M167 512V535" marker-end="url(#pr-tip)"/>
+          </svg>
+          <div class="pr-stack" data-node="input" style="--y:21">
+            <img loading="lazy" src="assets/input021.webp" alt="">
+            <img loading="lazy" src="assets/input120.webp" alt="">
+            <img loading="lazy" src="assets/input078.webp" alt="">
+          </div>
+          <div class="pr-source" style="--x:80;--y:68"><small>Video</small>Pi3X</div>
+          <div class="pr-source pr-capture" data-node="input" style="--x:254;--y:68"><small>Images</small>ARKit + LiDAR</div>
+          <div data-node="poses" style="--y:120">Poses &amp; Depth</div>
+          <div data-node="parts" style="--x:91;--y:166">Room Layout</div>
+          <div data-node="parts" style="--x:243;--y:166">3D Assets</div>
+          <div class="pr-pill" data-node="program" style="--y:216">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5M16.5 4.5l-9 5"/></svg>
+            Scene Program Synthesis
+          </div>
+          <div data-node="physics" style="--y:266">Physical Modeling</div>
+          <div class="pr-note" data-node="physics" style="--y:286">Joints · Colliders · Mass · Friction</div>
+          <div class="pr-action" data-node="review" style="--x:91;--y:346">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12Q6 4.8 12 4.8T22.4 12Q18 19.2 12 19.2T1.6 12Z"/><circle cx="12" cy="12" r="3.6"/></svg>
+            Visual Review
+          </div>
+          <div class="pr-action" data-node="test" style="--x:243;--y:346">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2M8 2h8v4H8zM8 13l3 3 5-6"/></svg>
+            Physics Tests
+          </div>
+          <div data-node="check" style="--y:404">Checks pass?</div>
+          <div class="pr-branch pr-retry" data-node="repair" style="--x:270;--y:404">No · Repair</div>
+          <div class="pr-branch" data-node="pass" style="--x:193;--y:426">Yes</div>
+          <div class="pr-pill" data-node="fitting" style="--y:462">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+            Simulation &amp; Rendering
+          </div>
+          <div class="pr-note" data-node="fitting" style="--y:497">Fit materials &amp; lighting</div>
+          <div data-node="result" style="--y:551">Interactive 3D Scene</div>
+        </div>
         <div class="pr-comparison">
           <div class="scene-view" role="group" aria-label="Bedroom reconstruction and appearance fitting. The wall paintings use manually refined textures.">
-            <div class="pr-scene scene-frame" style="--cut:40%">
-              <img class="pr-current" loading="lazy" src="assets/bedroom/room-cr6.webp?v=2" alt="Wide view after fitting materials and lighting">
-              <div class="pr-reveal"><img class="pr-original" loading="lazy" src="assets/bedroom/room-final.webp" alt="Wide view before fitting materials and lighting"></div>
+            <div class="pr-scene scene-frame" style="--cut:50%">
+              <img class="pr-current" loading="lazy" src="assets/bedroom/room-round1.webp" alt="Bedroom reconstruction, round 1">
+              <div class="pr-reveal"><img class="pr-original" loading="lazy" src="assets/bedroom/room-draft.webp" alt="Initial bedroom reconstruction"></div>
               <div class="gt-inset"><img loading="lazy" src="assets/bedroom/room-gt.webp" alt="Reference photograph of the bedroom"><span>GT</span></div>
-              <span class="pr-left scene-label">Before fitting</span><span class="pr-right scene-label">After fitting</span>
+              <span class="pr-left scene-label">Draft</span><span class="pr-right scene-label">Round 1</span>
               <div class="scene-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#i-slide"/></svg></span></div>
-              <input class="pr-split scene-split" type="range" min="0" max="100" step="0.1" value="40" aria-label="Compare the bedroom before and after fitting materials and lighting">
+              <input class="pr-split scene-split" type="range" min="0" max="100" step="0.1" value="50" aria-label="Compare the draft with the first reconstruction">
             </div>
             <div class="pr-announcement" role="status"></div>
           </div>
           <div class="pr-controls">
             <div class="pr-sequence" role="group" aria-label="Geometry refinement">
-              <button type="button" class="pr-play" aria-label="Play reconstruction sequence" title="Play reconstruction sequence">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>
-              </button>
               <span>Geometry</span>
               <div class="pr-stages scene-controls">
-                <button type="button" data-step="1" aria-label="Draft and round 1"></button>
+                <button type="button" data-step="1" aria-label="Draft and round 1" aria-pressed="true"></button>
                 <button type="button" data-step="2" aria-label="Rounds 1 and 2"></button>
                 <button type="button" data-step="3" aria-label="Rounds 2 and 3"></button>
                 <button type="button" data-step="4" aria-label="Rounds 3 and 4"></button>
@@ -214,7 +240,7 @@
             </div>
             <div class="pr-views" role="group" aria-label="Appearance fitting by camera view">
               <span>Appearance</span>
-              <button type="button" data-pose="room" aria-label="Wide view" aria-pressed="true"><img loading="lazy" alt="" src="assets/bedroom/room-cr6.webp?v=2"></button>
+              <button type="button" data-pose="room" aria-label="Wide view"><img loading="lazy" alt="" src="assets/bedroom/room-cr6.webp?v=2"></button>
               <button type="button" data-pose="close" aria-label="Headboard"><img loading="lazy" alt="" src="assets/bedroom/close-cr6.webp?v=2"></button>
               <button type="button" data-pose="toward" aria-label="From the window"><img loading="lazy" alt="" src="assets/bedroom/toward-cr6.webp?v=2"></button>
               <button type="button" data-pose="linen" aria-label="Towel detail"><img loading="lazy" alt="" src="assets/bedroom/linen-cr6.webp?v=2"></button>
