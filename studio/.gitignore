@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+/build/
+!/vistasim_studio/web/vendor/build/
+dist/
+*.egg-info/
+.env
+.env.*
+.DS_Store
+MUJOCO_LOG.TXT
+data/
+scenes/
+*.pack
+*.zip
+*.log

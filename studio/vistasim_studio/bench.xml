@@ -1,0 +1,23 @@
+<mujoco model="Workbench">
+  <compiler angle="radian"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="4 4 .01" contype="1" conaffinity="6"/>
+    <geom name="table" type="box" pos=".78 0 .738" size=".39 .79 .032" contype="1" conaffinity="6" friction=".9 .002 .0001"/>
+    <body name="amber" pos=".56 -.235 .805">
+      <freejoint/>
+      <geom name="amber" type="box" size=".029 .033 .035" mass=".09" friction="1.35 .003 .0001" condim="4"/>
+    </body>
+    <body name="sea" pos=".68 .02 .8">
+      <freejoint/>
+      <geom name="sea" type="cylinder" size=".036 .03" mass=".11"/>
+    </body>
+    <body name="chalk" pos=".56 .235 .805">
+      <freejoint/>
+      <geom name="chalk" type="box" size=".029 .033 .035" mass=".09"/>
+    </body>
+    <body name="coral" pos=".86 .31 .809">
+      <freejoint/>
+      <geom name="coral" type="sphere" size=".039" mass=".095" friction=".65 .002 .001" condim="6"/>
+    </body>
+  </worldbody>
+</mujoco>

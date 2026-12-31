@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vistasim-studio"
+version = "0.1.0rc1"
+description = "VistaSim Studio for browsing 3D scenes and controlling a simulated Unitree G1"
+readme = {text = "Run `vistasim-studio` to open the built-in G1 workbench locally. Use `vistasim-studio --data PATH` to browse a local VistaSim dataset.", content-type = "text/markdown"}
+requires-python = ">=3.11"
+dependencies = ["mujoco>=3.10,<5", "numpy>=2,<3", "scipy>=1.13,<2"]
+
+[project.scripts]
+vistasim-studio = "vistasim_studio.server:main"
+
+[tool.setuptools]
+packages = ["vistasim_studio"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+vistasim_studio = [
+    "bench.xml", "robots/g1brainco/*.json", "robots/g1brainco/*.bin",
+    "robots/g1brainco/*.urdf", "web/*.js", "web/*.html", "web/*.css",
+    "web/src/*.js", "web/styles/*.css", "web/media/*.svg", "web/media/*.png",
+    "web/render/*.js", "web/vendor/build/*.js",
+    "web/vendor/examples/jsm/controls/OrbitControls.js"
+]
+
+[tool.ruff]
+line-length = 105

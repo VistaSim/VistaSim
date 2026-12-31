@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VistaSim: An Agentic World Compiler for Physical AI · Playground</title>
+<link rel="icon" href="/media/vistasim.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/styles/teleop.css">
+<link rel="stylesheet" href="/styles/brand.css">
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.min.js","sim/":"/render/"}}</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <strong class="brand" title="VistaSim: An Agentic World Compiler for Physical AI">VistaSim<span>Playground</span><small>An Agentic World Compiler for Physical AI</small></strong><a class="subtitle" style="text-decoration:none" href="/" id="studioLink">↗ Studio</a>
+  <div class="dataset"><label for="scenes">Scene</label><select id="scenes" aria-label="Scene"></select></div>
+  <span id="health" role="status">Connecting</span>
+  <button id="reset" title="Return objects and robot to their initial poses">↺　Reset scene</button>
+</header>
+<main>
+ <section id="stage" aria-label="3D viewport">
+  <canvas id="viewport" tabindex="0" aria-label="Interactive 3D view"></canvas>
+  <div id="views"><select id="camera" aria-label="Camera view"></select><button id="viewReset" title="Restore camera (R)">Recenter</button><button id="fit" hidden>Fitted light</button></div>
+  <div id="help"><span><b>Drag</b> Orbit or move object</span><span><b>Scroll</b> Zoom</span><span><b>W A S D</b> Move</span><span><b>Q E</b> Elevate</span><span><b>↑ ↓ ← →</b> Look</span></div>
+  <div id="progress"><span id="message">Starting simulation…</span><button id="live" hidden>Back to real-time view</button><button id="retry" hidden>Reload</button></div>
+ </section>
+ <aside>
+  <section>
+   <h2>Objects <small id="count"></small></h2>
+   <div class="row"><select id="object" aria-label="Movable object"></select><button id="focus">Focus</button></div>
+   <p id="hint">Drag a movable object in the scene. Scroll while dragging to adjust depth.</p>
+  </section>
+  <section>
+   <h2>Unitree G1 <small>BrainCo hands</small></h2>
+   <div class="row" id="placement" hidden><button id="place" class="primary">Place near object</button><button id="recommended" hidden>Walk start</button><button id="remove" hidden>Remove</button></div>
+   <div id="panel" hidden></div>
+   <p id="note" role="status"></p>
+  </section>
+ </aside>
+</main>
+</body></html>

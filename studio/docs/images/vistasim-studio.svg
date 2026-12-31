@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="222" viewBox="0 0 1280 222" role="img" aria-labelledby="title desc">
+  <title id="title">VistaSim Studio</title>
+  <desc id="desc">An Agentic World Compiler for Physical AI</desc>
+  <defs>
+    <linearGradient id="back" x2="1" y2="0.25">
+      <stop stop-color="#242b36"/><stop offset=".52" stop-color="#15181e"/><stop offset="1" stop-color="#302521"/>
+    </linearGradient>
+    <pattern id="mesh" width="104" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 0L104 60M104 0L0 60M52 0V60M0 0V60" stroke="#ffffff" opacity=".105" stroke-width="1" fill="none"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white"/><stop offset=".32" stop-color="black"/><stop offset=".68" stop-color="black"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="sides"><rect width="1280" height="222" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1280" height="222" rx="14" fill="url(#back)"/>
+  <g mask="url(#sides)">
+    <rect width="1280" height="222" fill="url(#mesh)" rx="14"/>
+    <g stroke="#b5c8dd" stroke-width="1.5" fill="none" opacity=".62">
+      <path d="M-52 90L104 0l156 90v120l-156 90m-156-90 156-90 156 90M104 0v120M0 120l104 60 104-60v60l-104 60L0 180Z"/>
+      <path d="M0 120l104-60 104 60m-104 60v60"/>
+    </g>
+    <g stroke="#ff9869" stroke-width="1.5" fill="none" opacity=".92">
+      <path d="M1040 60l104-60 104 60v120l-104 60-104-60Z M1040 60l104 60 104-60m-104 60v120"/>
+      <path d="M1092 90l52-30 52 30v60l-52 30-52-30Z" fill="#ff9763" fill-opacity=".12"/>
+      <circle cx="1144" cy="120" r="4" fill="#ffae7f"/>
+    </g>
+  </g>
+  <g font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif" text-anchor="middle" font-weight="400">
+    <text x="640" y="118" font-size="86" letter-spacing="-5" fill="white">VistaSim<tspan dx="21" font-size="25" letter-spacing="4" fill="#ffac84">STUDIO</tspan></text>
+    <text x="640" y="168" font-size="23" letter-spacing="1.1" fill="#eef1f6">AN AGENTIC WORLD COMPILER FOR PHYSICAL AI</text>
+  </g>
+</svg>

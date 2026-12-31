@@ -1,0 +1,199 @@
+@import url('base.css');
+@import url('workspace.css');
+@import url('panels.css');
+@import url('adaptive.css');
+
+#viewport { position:absolute;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none }
+/* Scene actions span the viewport and teleoperation columns. */
+.scene-bar {
+  grid-column: 1 / -1;
+  min-width: 0;
+  gap: clamp(10px, 1.2vw, 22px);
+  white-space: nowrap;
+}
+.scene-objects,
+.scene-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.scene-objects {
+  min-width: 0;
+  flex: 1 1 340px;
+  max-width: 460px;
+}
+.scene-objects label {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 17px;
+}
+.scene-objects label svg {
+  grid-row: 1 / 3;
+  color: var(--fg);
+}
+#count {
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 15px;
+}
+#stepInfo {
+  display: grid;
+  min-width: 40px;
+  font-size: 11px;
+  line-height: 16px;
+}
+#step {
+  color: var(--ink);
+  font: 500 13px/17px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.scene-state:has(#reset[hidden]) { display: none }
+.scene-bar .outline {
+  background: var(--paper);
+  gap: 6px;
+  padding-inline: 11px;
+  flex: none;
+}
+.scene-objects::before,
+.scene-bar .tools::before {
+  content: '';
+  width: 1px;
+  height: 24px;
+  flex: none;
+  background: var(--line);
+  margin-right: 6px;
+}
+.scene-bar .tools {
+  flex: none;
+  gap: 7px;
+  margin-left: auto;
+}
+.scene-bar .selection button { min-height: 30px }
+@media (min-width: 1201px) {
+  .scene-bar:has(#fit:not([hidden])) .picker-scenes { flex-basis: 215px }
+}
+.picker { position: relative; min-width: 0 }
+.picker-scenes { flex: 1 1 260px; max-width: 340px }
+.picker-object { flex: 1 }
+.picker-camera { width: 126px }
+.scene-bar .picker select {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 38px;
+  padding: 0 34px 0 12px;
+  text-overflow: ellipsis;
+  letter-spacing: normal;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.scene-bar .picker #scenes { padding-left: 36px; font-weight: 560 }
+.picker option { font-weight: 400 }
+.picker > svg {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sub);
+}
+.picker-scenes > svg:first-child { left: 11px }
+.picker > svg:last-child {
+  right: 10px;
+  transition: transform .15s, color .15s;
+}
+.scene-bar .picker select:hover:enabled { border-color: var(--sub) }
+.picker select:disabled { opacity: .6; cursor: default }
+.picker select:focus-visible + svg { color: var(--accent) }
+.picker select:open + svg { transform: translateY(-50%) rotate(180deg) }
+#sidebar:has(#panel[hidden]) { align-self: start }
+#portrait { object-fit:contain }
+#placement { margin-top:8px }
+.jog { display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:5px;margin-top:8px }
+.jog button,.object-row button { border:1px solid var(--line);padding:5px 12px;border-radius:8px;min-height:32px }
+.jog span {font:12px var(--mono);text-align:center}
+.object-row {display:flex;gap:8px;align-items:center;margin:8px 0}
+#joint {margin-top:8px}
+#hint {pointer-events:none;max-width:93%;white-space:normal}
+#hint:empty {display:none}
+.cam canvas {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.sensors.folded .views {display:none}
+#stage .cam-id {pointer-events:none}
+#progress {z-index:15}
+
+@media (min-width: 1001px) and (max-width: 1400px) {
+  .tools:has(#fit:not([hidden])) #views span { display: none }
+}
+@media (max-width: 1300px) {
+  .scene-bar, .scene-objects, .scene-state { gap: 8px }
+  .scene-bar .tools { gap: 4px }
+  .scene-objects::before, .scene-bar .tools::before { margin-right: 2px }
+  .scene-bar .outline { padding-inline: 9px }
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  #views span, #focus span, .scene-objects label svg { display: none }
+  .scene-objects label { grid-template-columns: auto }
+  .picker-camera { width: 120px }
+  .scene-objects { flex-basis: 280px }
+  .picker-scenes { flex-basis: 190px }
+}
+@media (min-width: 1001px) and (max-width: 1080px) {
+  .scene-bar .tools::before, .scene-objects::before, .picker-scenes > svg:first-child { display: none }
+  .scene-bar .picker #scenes { padding-left: 10px }
+  .scene-bar .outline { padding-inline: 7px }
+  .scene-bar #views button { padding-inline: 6px }
+}
+@media (max-width: 1000px) {
+  .scene-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) auto;
+  }
+  .picker-scenes, .scene-objects { max-width: none }
+  .scene-bar .tools {
+    grid-column: 1 / -1;
+    width: 100%;
+    gap: 6px;
+  }
+  .picker-camera { flex: 1 }
+  .scene-objects::before, .scene-bar .tools::before { display: none }
+}
+@media (max-width: 900px) {
+  #sidebar:has(#panel[hidden]) { align-self: stretch }
+}
+@media (max-width: 800px) {
+  .stage { min-height: 310px }
+  .mast nav, .stage #hint { display: none }
+  .mast { display: flex; justify-content: space-between; min-height: 54px }
+}
+@media (max-width: 740px) {
+  .scene-bar { grid-template-columns: minmax(0, 1fr) auto }
+  .scene-state { grid-column: 2; grid-row: 1 }
+  .scene-objects { grid-column: 1 / -1; grid-row: 2 }
+  .scene-bar .tools { flex-wrap: wrap }
+  .picker-camera { min-width: 110px }
+  #views span { display: none }
+  .scene-bar:has(#reset[hidden]) .picker-scenes { grid-column: 1 / -1 }
+}
+@media (max-width: 480px) {
+  .scene-bar .outline { padding-inline: 8px }
+  .picker-scenes > svg:first-child, .scene-objects label svg { display: none }
+  .scene-objects label { grid-template-columns: auto }
+  .scene-bar .picker #scenes { padding-left: 10px }
+  .scene-bar .tools { gap: 4px }
+  .scene-bar #fit { order: 1; width: 100% }
+}
+@media (max-width: 370px) {
+  #reset span { display: none }
+  .picker-camera { min-width: 98px }
+  .scene-bar #views button { padding-inline: 5px }
+}

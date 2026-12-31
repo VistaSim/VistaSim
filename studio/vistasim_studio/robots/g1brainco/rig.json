@@ -1,0 +1,2272 @@
+{
+ "title": "Unitree G1 · BrainCo",
+ "root": "pelvis",
+ "joints": {
+  "left_hip_pitch_link": {
+   "name": "left_hip_pitch_joint",
+   "parent": "pelvis",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.064452,
+    -0.1027
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.5307,
+    2.8798
+   ]
+  },
+  "left_hip_roll_link": {
+   "name": "left_hip_roll_joint",
+   "parent": "left_hip_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.052,
+    -0.030465
+   ],
+   "rpy": [
+    0.0,
+    -0.1749,
+    0.0
+   ],
+   "range": [
+    -0.5236,
+    2.9671
+   ]
+  },
+  "left_hip_yaw_link": {
+   "name": "left_hip_yaw_joint",
+   "parent": "left_hip_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.025001,
+    0.0,
+    -0.12412
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.7576,
+    2.7576
+   ]
+  },
+  "left_knee_link": {
+   "name": "left_knee_joint",
+   "parent": "left_hip_yaw_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.078273,
+    0.0021489,
+    -0.17734
+   ],
+   "rpy": [
+    0.0,
+    0.1749,
+    0.0
+   ],
+   "range": [
+    -0.087267,
+    2.8798
+   ]
+  },
+  "left_ankle_pitch_link": {
+   "name": "left_ankle_pitch_joint",
+   "parent": "left_knee_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    -9.4445e-05,
+    -0.30001
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -0.87267,
+    0.5236
+   ]
+  },
+  "left_ankle_roll_link": {
+   "name": "left_ankle_roll_joint",
+   "parent": "left_ankle_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    -0.017558
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -0.2618,
+    0.2618
+   ]
+  },
+  "right_hip_pitch_link": {
+   "name": "right_hip_pitch_joint",
+   "parent": "pelvis",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    -0.064452,
+    -0.1027
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.5307,
+    2.8798
+   ]
+  },
+  "right_hip_roll_link": {
+   "name": "right_hip_roll_joint",
+   "parent": "right_hip_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    -0.052,
+    -0.030465
+   ],
+   "rpy": [
+    0.0,
+    -0.1749,
+    0.0
+   ],
+   "range": [
+    -2.9671,
+    0.5236
+   ]
+  },
+  "right_hip_yaw_link": {
+   "name": "right_hip_yaw_joint",
+   "parent": "right_hip_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.025001,
+    0.0,
+    -0.12412
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.7576,
+    2.7576
+   ]
+  },
+  "right_knee_link": {
+   "name": "right_knee_joint",
+   "parent": "right_hip_yaw_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.078273,
+    -0.0021489,
+    -0.17734
+   ],
+   "rpy": [
+    0.0,
+    0.1749,
+    0.0
+   ],
+   "range": [
+    -0.087267,
+    2.8798
+   ]
+  },
+  "right_ankle_pitch_link": {
+   "name": "right_ankle_pitch_joint",
+   "parent": "right_knee_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    9.4445e-05,
+    -0.30001
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -0.87267,
+    0.5236
+   ]
+  },
+  "right_ankle_roll_link": {
+   "name": "right_ankle_roll_joint",
+   "parent": "right_ankle_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    -0.017558
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -0.2618,
+    0.2618
+   ]
+  },
+  "waist_yaw_link": {
+   "name": "waist_yaw_joint",
+   "parent": "pelvis",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.618,
+    2.618
+   ]
+  },
+  "waist_roll_link": {
+   "name": "waist_roll_joint",
+   "parent": "waist_yaw_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0039635,
+    0.0,
+    0.044
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -0.52,
+    0.52
+   ]
+  },
+  "torso_link": {
+   "name": "waist_pitch_joint",
+   "parent": "waist_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -0.52,
+    0.52
+   ]
+  },
+  "logo_link": {
+   "name": "logo_joint",
+   "parent": "torso_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0039635,
+    0.0,
+    -0.044
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "head_link": {
+   "name": "head_joint",
+   "parent": "torso_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0039635,
+    0.0,
+    -0.044
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "imu_in_torso": {
+   "name": "imu_in_torso_joint",
+   "parent": "torso_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    -0.03959,
+    -0.00224,
+    0.14792
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "imu_in_pelvis": {
+   "name": "imu_in_pelvis_joint",
+   "parent": "pelvis",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.04525,
+    0.0,
+    -0.08339
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "d435_link": {
+   "name": "d435_joint",
+   "parent": "torso_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0576235,
+    0.01753,
+    0.42987
+   ],
+   "rpy": [
+    0.0,
+    0.8307767239493009,
+    0.0
+   ]
+  },
+  "mid360_link": {
+   "name": "mid360_joint",
+   "parent": "torso_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0002835,
+    3e-05,
+    0.41618
+   ],
+   "rpy": [
+    0.0,
+    0.04014257279586953,
+    0.0
+   ]
+  },
+  "left_shoulder_pitch_link": {
+   "name": "left_shoulder_pitch_joint",
+   "parent": "torso_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0039563,
+    0.10022,
+    0.24778
+   ],
+   "rpy": [
+    0.27931,
+    5.4949e-05,
+    -0.00019159
+   ],
+   "range": [
+    -3.0892,
+    2.6704
+   ]
+  },
+  "left_shoulder_roll_link": {
+   "name": "left_shoulder_roll_joint",
+   "parent": "left_shoulder_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.038,
+    -0.013831
+   ],
+   "rpy": [
+    -0.27925,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.5882,
+    2.2515
+   ]
+  },
+  "left_shoulder_yaw_link": {
+   "name": "left_shoulder_yaw_joint",
+   "parent": "left_shoulder_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.0,
+    0.00624,
+    -0.1032
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.618,
+    2.618
+   ]
+  },
+  "left_elbow_link": {
+   "name": "left_elbow_joint",
+   "parent": "left_shoulder_yaw_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.015783,
+    0.0,
+    -0.080518
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.0472,
+    2.0944
+   ]
+  },
+  "left_wrist_roll_link": {
+   "name": "left_wrist_roll_joint",
+   "parent": "left_elbow_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.1,
+    0.00188791,
+    -0.01
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.972222054,
+    1.972222054
+   ]
+  },
+  "left_wrist_pitch_link": {
+   "name": "left_wrist_pitch_joint",
+   "parent": "left_wrist_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.038,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.614429558,
+    1.614429558
+   ]
+  },
+  "left_wrist_yaw_link": {
+   "name": "left_wrist_yaw_joint",
+   "parent": "left_wrist_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.046,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.614429558,
+    1.614429558
+   ]
+  },
+  "left_base2_link": {
+   "name": "left_base2_joint",
+   "parent": "left_wrist_yaw_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0415,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "left_base_link": {
+   "name": "left_base_joint",
+   "parent": "left_wrist_yaw_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0591,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    -1.570796326,
+    0.0,
+    -1.570796326
+   ]
+  },
+  "left_thumb_metacarpal_Link": {
+   "name": "left_thumb_metacarpal_joint",
+   "parent": "left_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.0045,
+    -0.019,
+    0.027825
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.16787
+   ],
+   "range": [
+    0.0,
+    1.5184
+   ]
+  },
+  "left_thumb_proximal_Link": {
+   "name": "left_thumb_proximal_joint",
+   "parent": "left_thumb_metacarpal_Link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    -0.014227,
+    0.0
+   ],
+   "rpy": [
+    0.17488,
+    -0.23736,
+    2.9737
+   ],
+   "range": [
+    0.0,
+    1.0472
+   ]
+  },
+  "left_thumb_distal_Link": {
+   "name": "left_thumb_distal_joint",
+   "parent": "left_thumb_proximal_Link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.052,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.0472
+   ]
+  },
+  "left_thumb_tip_Link": {
+   "name": "left_thumb_tip_joint",
+   "parent": "left_thumb_distal_Link",
+   "kind": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.026528781163583,
+    -0.00177344281307927
+   ],
+   "rpy": [
+    0.0667504507189052,
+    0.0,
+    3.14159265358979
+   ],
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "left_index_proximal_Link": {
+   "name": "left_index_proximal_joint",
+   "parent": "left_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0021349,
+    -0.029578,
+    0.080876
+   ],
+   "rpy": [
+    0.11819,
+    0.14743,
+    0.17422
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "left_index_distal_Link": {
+   "name": "left_index_distal_joint",
+   "parent": "left_index_proximal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.032
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "left_index_tip_Link": {
+   "name": "left_index_tip_joint",
+   "parent": "left_index_distal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.011097,
+    0.0,
+    0.035739
+   ],
+   "rpy": [
+    0.0,
+    0.48723,
+    0.0
+   ],
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "left_middle_proximal_Link": {
+   "name": "left_middle_proximal_joint",
+   "parent": "left_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0045935,
+    -0.010061,
+    0.084993
+   ],
+   "rpy": [
+    0.039468,
+    0.1483,
+    0.057975
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "left_middle_distal_Link": {
+   "name": "left_middle_distal_joint",
+   "parent": "left_middle_proximal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.037
+   ],
+   "rpy": [
+    0.0,
+    0.12654,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "left_middle_tip_Link": {
+   "name": "left_middle_tip_joint",
+   "parent": "left_middle_distal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0073534,
+    0.0,
+    0.041703
+   ],
+   "rpy": [
+    0.0,
+    0.34907,
+    0.0
+   ],
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "left_ring_proximal_Link": {
+   "name": "left_ring_proximal_joint",
+   "parent": "left_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.00468767815858587,
+    0.0100262714211602,
+    0.0839819548795939
+   ],
+   "rpy": [
+    -0.0394618478609065,
+    0.147209177132223,
+    -0.0579317909005277
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "left_ring_distal_Link": {
+   "name": "left_ring_distal_joint",
+   "parent": "left_ring_proximal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.035
+   ],
+   "rpy": [
+    0.0,
+    0.12654,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "left_ring_tip_Link": {
+   "name": "left_ring_tip_joint",
+   "parent": "left_ring_distal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0071824,
+    0.0,
+    0.040734
+   ],
+   "rpy": [
+    0.0,
+    0.34907,
+    0.0
+   ],
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "left_pinky_proximal_Link": {
+   "name": "left_pinky_proximal_joint",
+   "parent": "left_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0023733,
+    0.029356,
+    0.078694
+   ],
+   "rpy": [
+    -0.11815,
+    0.14491,
+    -0.17392
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "left_pinky_distal_Link": {
+   "name": "left_pinky_distal_joint",
+   "parent": "left_pinky_proximal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.029
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "left_pinky_tip_Link": {
+   "name": "left_pinky_tip_joint",
+   "parent": "left_pinky_distal_Link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.010221,
+    0.0,
+    0.032918
+   ],
+   "rpy": [
+    0.0,
+    0.4756,
+    0.0
+   ],
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "right_shoulder_pitch_link": {
+   "name": "right_shoulder_pitch_joint",
+   "parent": "torso_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0039563,
+    -0.10021,
+    0.24778
+   ],
+   "rpy": [
+    -0.27931,
+    5.4949e-05,
+    0.00019159
+   ],
+   "range": [
+    -3.0892,
+    2.6704
+   ]
+  },
+  "right_shoulder_roll_link": {
+   "name": "right_shoulder_roll_joint",
+   "parent": "right_shoulder_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    -0.038,
+    -0.013831
+   ],
+   "rpy": [
+    0.27925,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.2515,
+    1.5882
+   ]
+  },
+  "right_shoulder_yaw_link": {
+   "name": "right_shoulder_yaw_joint",
+   "parent": "right_shoulder_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.0,
+    -0.00624,
+    -0.1032
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -2.618,
+    2.618
+   ]
+  },
+  "right_elbow_link": {
+   "name": "right_elbow_joint",
+   "parent": "right_shoulder_yaw_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.015783,
+    0.0,
+    -0.080518
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.0472,
+    2.0944
+   ]
+  },
+  "right_wrist_roll_link": {
+   "name": "right_wrist_roll_joint",
+   "parent": "right_elbow_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.1,
+    -0.00188791,
+    -0.01
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.972222054,
+    1.972222054
+   ]
+  },
+  "right_wrist_pitch_link": {
+   "name": "right_wrist_pitch_joint",
+   "parent": "right_wrist_roll_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.038,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.614429558,
+    1.614429558
+   ]
+  },
+  "right_wrist_yaw_link": {
+   "name": "right_wrist_yaw_joint",
+   "parent": "right_wrist_pitch_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.046,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -1.614429558,
+    1.614429558
+   ]
+  },
+  "right_base2_link": {
+   "name": "right_base2_joint",
+   "parent": "right_wrist_yaw_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0415,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "right_base_link": {
+   "name": "right_base_joint",
+   "parent": "right_wrist_yaw_link",
+   "kind": "fixed",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0591,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    1.570796326,
+    0.0,
+    1.570796326
+   ]
+  },
+  "right_thumb_metacarpal_link": {
+   "name": "right_thumb_metacarpal_joint",
+   "parent": "right_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "xyz": [
+    0.005619,
+    0.019867,
+    0.027825
+   ],
+   "rpy": [
+    3.1416,
+    0.0,
+    2.9637
+   ],
+   "range": [
+    0.0,
+    1.5184
+   ]
+  },
+  "right_thumb_proximal_link": {
+   "name": "right_thumb_proximal_joint",
+   "parent": "right_thumb_metacarpal_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.014227,
+    0.0
+   ],
+   "rpy": [
+    -2.9667,
+    -0.23736,
+    2.9737
+   ],
+   "range": [
+    0.0,
+    1.0472
+   ]
+  },
+  "right_thumb_distal_link": {
+   "name": "right_thumb_distal_joint",
+   "parent": "right_thumb_proximal_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.052,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.0472
+   ]
+  },
+  "right_thumb_tip": {
+   "name": "right_thumb_tip",
+   "parent": "right_thumb_distal_link",
+   "kind": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.026529,
+    -0.0017734
+   ],
+   "rpy": [
+    -0.06675,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "right_index_proximal_link": {
+   "name": "right_index_proximal_joint",
+   "parent": "right_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0021181,
+    0.029568,
+    0.080876
+   ],
+   "rpy": [
+    -0.11819,
+    0.14743,
+    -0.17422
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "right_index_distal_link": {
+   "name": "right_index_distal_joint",
+   "parent": "right_index_proximal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.032
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "right_index_tip": {
+   "name": "right_index_tip_joint",
+   "parent": "right_index_distal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.011097,
+    0.0,
+    0.035739
+   ],
+   "rpy": [
+    0.0,
+    0.4756,
+    0.0
+   ],
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "right_middle_proximal_link": {
+   "name": "right_middle_proximal_joint",
+   "parent": "right_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0045767,
+    0.010051,
+    0.084993
+   ],
+   "rpy": [
+    -0.039468,
+    0.1483,
+    -0.057975
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "right_middle_distal_link": {
+   "name": "right_middle_distal_joint",
+   "parent": "right_middle_proximal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.037
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "right_middle_tip": {
+   "name": "right_middle_tip_joint",
+   "parent": "right_middle_distal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.012558,
+    0.0,
+    0.040442
+   ],
+   "rpy": [
+    0.0,
+    0.4756,
+    0.0
+   ],
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "right_ring_proximal_link": {
+   "name": "right_ring_proximal_joint",
+   "parent": "right_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0046709,
+    -0.010037,
+    0.083982
+   ],
+   "rpy": [
+    0.039462,
+    0.14721,
+    0.057932
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "right_ring_distal_link": {
+   "name": "right_ring_distal_joint",
+   "parent": "right_ring_proximal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.035
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "right_ring_tip": {
+   "name": "right_ring_tip_joint",
+   "parent": "right_ring_distal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.012266,
+    0.0,
+    0.039501
+   ],
+   "rpy": [
+    0.0,
+    0.4756,
+    0.0
+   ],
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "right_pinky_proximal_link": {
+   "name": "right_pinky_proximal_joint",
+   "parent": "right_base_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    -0.0023566,
+    -0.029366,
+    0.078694
+   ],
+   "rpy": [
+    0.11815,
+    0.14491,
+    0.17392
+   ],
+   "range": [
+    0.0,
+    1.4661
+   ]
+  },
+  "right_pinky_distal_link": {
+   "name": "right_pinky_distal_joint",
+   "parent": "right_pinky_proximal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.0,
+    0.0,
+    0.029
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    0.0,
+    1.693
+   ]
+  },
+  "right_pinky_tip": {
+   "name": "right_pinky_tip_joint",
+   "parent": "right_pinky_distal_link",
+   "kind": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "xyz": [
+    0.010221,
+    0.0,
+    0.032918
+   ],
+   "rpy": [
+    0.0,
+    0.4756,
+    0.0
+   ],
+   "range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "link": "pelvis",
+   "mat": "carbon",
+   "offset": 0,
+   "n": 22861,
+   "faces": 35020
+  },
+  {
+   "link": "left_hip_pitch_link",
+   "mat": "carbon",
+   "offset": 877460,
+   "n": 2233,
+   "faces": 3631
+  },
+  {
+   "link": "left_hip_roll_link",
+   "mat": "anodized",
+   "offset": 965692,
+   "n": 3134,
+   "faces": 3842
+  },
+  {
+   "link": "left_hip_yaw_link",
+   "mat": "porcelain",
+   "offset": 1074476,
+   "n": 3972,
+   "faces": 5924
+  },
+  {
+   "link": "left_knee_link",
+   "mat": "alloy",
+   "offset": 1225004,
+   "n": 11737,
+   "faces": 17096
+  },
+  {
+   "link": "left_ankle_pitch_link",
+   "mat": "alloy",
+   "offset": 1664896,
+   "n": 1377,
+   "faces": 1422
+  },
+  {
+   "link": "left_ankle_roll_link",
+   "mat": "anodized",
+   "offset": 1709500,
+   "n": 7402,
+   "faces": 13066
+  },
+  {
+   "link": "right_hip_pitch_link",
+   "mat": "carbon",
+   "offset": 2014332,
+   "n": 2223,
+   "faces": 3624
+  },
+  {
+   "link": "right_hip_roll_link",
+   "mat": "anodized",
+   "offset": 2102280,
+   "n": 3147,
+   "faces": 3852
+  },
+  {
+   "link": "right_hip_yaw_link",
+   "mat": "porcelain",
+   "offset": 2211444,
+   "n": 3975,
+   "faces": 5924
+  },
+  {
+   "link": "right_knee_link",
+   "mat": "alloy",
+   "offset": 2362032,
+   "n": 11452,
+   "faces": 17042
+  },
+  {
+   "link": "right_ankle_pitch_link",
+   "mat": "alloy",
+   "offset": 2795576,
+   "n": 1377,
+   "faces": 1422
+  },
+  {
+   "link": "right_ankle_roll_link",
+   "mat": "anodized",
+   "offset": 2840180,
+   "n": 7047,
+   "faces": 13074
+  },
+  {
+   "link": "waist_yaw_link",
+   "mat": "porcelain",
+   "offset": 3138008,
+   "n": 10498,
+   "faces": 12398
+  },
+  {
+   "link": "waist_roll_link",
+   "mat": "anodized",
+   "offset": 3496744,
+   "n": 1038,
+   "faces": 1716
+  },
+  {
+   "link": "torso_link",
+   "mat": "porcelain",
+   "offset": 3538096,
+   "n": 36644,
+   "faces": 51409
+  },
+  {
+   "link": "logo_link",
+   "mat": "carbon",
+   "offset": 4887884,
+   "n": 4934,
+   "faces": 4866
+  },
+  {
+   "link": "head_link",
+   "mat": "carbon",
+   "offset": 5044956,
+   "n": 11259,
+   "faces": 18654
+  },
+  {
+   "link": "left_shoulder_pitch_link",
+   "mat": "alloy",
+   "offset": 5493984,
+   "n": 1971,
+   "faces": 3534
+  },
+  {
+   "link": "left_shoulder_roll_link",
+   "mat": "anodized",
+   "offset": 5575812,
+   "n": 5366,
+   "faces": 8004
+  },
+  {
+   "link": "left_shoulder_yaw_link",
+   "mat": "porcelain",
+   "offset": 5779180,
+   "n": 3007,
+   "faces": 4982
+  },
+  {
+   "link": "left_elbow_link",
+   "mat": "alloy",
+   "offset": 5899104,
+   "n": 1472,
+   "faces": 1774
+  },
+  {
+   "link": "left_wrist_roll_link",
+   "mat": "anodized",
+   "offset": 5949832,
+   "n": 9991,
+   "faces": 17982
+  },
+  {
+   "link": "left_wrist_pitch_link",
+   "mat": "alloy",
+   "offset": 6365436,
+   "n": 1746,
+   "faces": 1831
+  },
+  {
+   "link": "left_wrist_yaw_link",
+   "mat": "porcelain",
+   "offset": 6422328,
+   "n": 7555,
+   "faces": 13642
+  },
+  {
+   "link": "left_base2_link",
+   "mat": "porcelain",
+   "offset": 6737132,
+   "n": 1531,
+   "faces": 2466
+  },
+  {
+   "link": "left_base_link",
+   "mat": "porcelain",
+   "offset": 6797344,
+   "n": 29105,
+   "faces": 50376
+  },
+  {
+   "link": "left_thumb_metacarpal_Link",
+   "mat": "carbon",
+   "offset": 7983956,
+   "n": 3270,
+   "faces": 5806
+  },
+  {
+   "link": "left_thumb_proximal_Link",
+   "mat": "porcelain",
+   "offset": 8119028,
+   "n": 8106,
+   "faces": 13152
+  },
+  {
+   "link": "left_thumb_distal_Link",
+   "mat": "rubber",
+   "offset": 8438972,
+   "n": 2716,
+   "faces": 4424
+  },
+  {
+   "link": "left_thumb_tip_Link",
+   "mat": "rubber",
+   "offset": 8546380,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "left_index_proximal_Link",
+   "mat": "porcelain",
+   "offset": 8598164,
+   "n": 3899,
+   "faces": 6796
+  },
+  {
+   "link": "left_index_distal_Link",
+   "mat": "rubber",
+   "offset": 8757696,
+   "n": 5004,
+   "faces": 8838
+  },
+  {
+   "link": "left_index_tip_Link",
+   "mat": "rubber",
+   "offset": 8963832,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "left_middle_proximal_Link",
+   "mat": "porcelain",
+   "offset": 9015616,
+   "n": 3858,
+   "faces": 6684
+  },
+  {
+   "link": "left_middle_distal_Link",
+   "mat": "rubber",
+   "offset": 9172984,
+   "n": 4936,
+   "faces": 8718
+  },
+  {
+   "link": "left_middle_tip_Link",
+   "mat": "rubber",
+   "offset": 9376320,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "left_ring_proximal_Link",
+   "mat": "porcelain",
+   "offset": 9428104,
+   "n": 3238,
+   "faces": 5622
+  },
+  {
+   "link": "left_ring_distal_Link",
+   "mat": "rubber",
+   "offset": 9560328,
+   "n": 6016,
+   "faces": 11296
+  },
+  {
+   "link": "left_ring_tip_Link",
+   "mat": "rubber",
+   "offset": 9816200,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "left_pinky_proximal_Link",
+   "mat": "porcelain",
+   "offset": 9867984,
+   "n": 3981,
+   "faces": 6934
+  },
+  {
+   "link": "left_pinky_distal_Link",
+   "mat": "rubber",
+   "offset": 10030812,
+   "n": 6315,
+   "faces": 11922
+  },
+  {
+   "link": "left_pinky_tip_Link",
+   "mat": "rubber",
+   "offset": 10300176,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "right_shoulder_pitch_link",
+   "mat": "alloy",
+   "offset": 10351960,
+   "n": 1971,
+   "faces": 3534
+  },
+  {
+   "link": "right_shoulder_roll_link",
+   "mat": "anodized",
+   "offset": 10433788,
+   "n": 5386,
+   "faces": 8036
+  },
+  {
+   "link": "right_shoulder_yaw_link",
+   "mat": "porcelain",
+   "offset": 10637940,
+   "n": 3013,
+   "faces": 4998
+  },
+  {
+   "link": "right_elbow_link",
+   "mat": "alloy",
+   "offset": 10758176,
+   "n": 1471,
+   "faces": 1774
+  },
+  {
+   "link": "right_wrist_roll_link",
+   "mat": "anodized",
+   "offset": 10808884,
+   "n": 9991,
+   "faces": 17982
+  },
+  {
+   "link": "right_wrist_pitch_link",
+   "mat": "alloy",
+   "offset": 11224488,
+   "n": 1746,
+   "faces": 1831
+  },
+  {
+   "link": "right_wrist_yaw_link",
+   "mat": "porcelain",
+   "offset": 11281380,
+   "n": 7555,
+   "faces": 13642
+  },
+  {
+   "link": "right_base2_link",
+   "mat": "porcelain",
+   "offset": 11596184,
+   "n": 1531,
+   "faces": 2466
+  },
+  {
+   "link": "right_base_link",
+   "mat": "porcelain",
+   "offset": 11656396,
+   "n": 28202,
+   "faces": 50268
+  },
+  {
+   "link": "right_thumb_metacarpal_link",
+   "mat": "carbon",
+   "offset": 12823652,
+   "n": 3251,
+   "faces": 5790
+  },
+  {
+   "link": "right_thumb_proximal_link",
+   "mat": "porcelain",
+   "offset": 12958152,
+   "n": 8090,
+   "faces": 13146
+  },
+  {
+   "link": "right_thumb_distal_link",
+   "mat": "rubber",
+   "offset": 13277704,
+   "n": 2750,
+   "faces": 4375
+  },
+  {
+   "link": "right_thumb_tip",
+   "mat": "rubber",
+   "offset": 13385204,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "right_index_proximal_link",
+   "mat": "porcelain",
+   "offset": 13436988,
+   "n": 3898,
+   "faces": 6796
+  },
+  {
+   "link": "right_index_distal_link",
+   "mat": "rubber",
+   "offset": 13596500,
+   "n": 4961,
+   "faces": 8896
+  },
+  {
+   "link": "right_index_tip",
+   "mat": "rubber",
+   "offset": 13802472,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "right_middle_proximal_link",
+   "mat": "porcelain",
+   "offset": 13854256,
+   "n": 3752,
+   "faces": 6666
+  },
+  {
+   "link": "right_middle_distal_link",
+   "mat": "rubber",
+   "offset": 14009288,
+   "n": 4996,
+   "faces": 8740
+  },
+  {
+   "link": "right_middle_tip",
+   "mat": "rubber",
+   "offset": 14214088,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "right_ring_proximal_link",
+   "mat": "porcelain",
+   "offset": 14265872,
+   "n": 3168,
+   "faces": 5628
+  },
+  {
+   "link": "right_ring_distal_link",
+   "mat": "rubber",
+   "offset": 14396768,
+   "n": 6000,
+   "faces": 11274
+  },
+  {
+   "link": "right_ring_tip",
+   "mat": "rubber",
+   "offset": 14652056,
+   "n": 1178,
+   "faces": 2352
+  },
+  {
+   "link": "right_pinky_proximal_link",
+   "mat": "porcelain",
+   "offset": 14703840,
+   "n": 3946,
+   "faces": 6864
+  },
+  {
+   "link": "right_pinky_distal_link",
+   "mat": "rubber",
+   "offset": 14865128,
+   "n": 6322,
+   "faces": 11918
+  },
+  {
+   "link": "right_pinky_tip",
+   "mat": "rubber",
+   "offset": 15134584,
+   "n": 1178,
+   "faces": 2352
+  }
+ ],
+ "materials": {
+  "porcelain": [
+   "e0e4e5",
+   0.23,
+   0.33
+  ],
+  "titanium": [
+   "9aa4ae",
+   0.72,
+   0.29
+  ],
+  "alloy": [
+   "627282",
+   0.74,
+   0.31
+  ],
+  "carbon": [
+   "282f38",
+   0.34,
+   0.46
+  ],
+  "rubber": [
+   "161b20",
+   0.04,
+   0.78
+  ],
+  "grip": [
+   "414750",
+   0.08,
+   0.6
+  ],
+  "anodized": [
+   "333c47",
+   0.67,
+   0.3
+  ],
+  "stop": [
+   "b93422",
+   0.22,
+   0.35
+  ],
+  "lens": [
+   "102331",
+   0.48,
+   0.14
+  ],
+  "status": [
+   "62d4c6",
+   0.22,
+   0.22
+  ]
+ },
+ "sources": {
+  "g1brainco/g1_29dof_mode_15_brainco_hand.urdf": "6ae8280de78808fe6105524785d5e904763caa1c012747cd072844e4b856e879",
+  "g1brainco/meshes/pelvis_ver0529.STL": "9a249feb95d632aa648cd07757b2ccce6da36723875e7630fa75d66a4ae8f036",
+  "g1brainco/meshes/left_hip_pitch_link.STL": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+  "g1brainco/meshes/left_hip_roll_link.STL": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+  "g1brainco/meshes/left_hip_yaw_link.STL": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+  "g1brainco/meshes/left_knee_link.STL": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+  "g1brainco/meshes/left_ankle_pitch_link.STL": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+  "g1brainco/meshes/left_ankle_roll_link.STL": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+  "g1brainco/meshes/right_hip_pitch_link.STL": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+  "g1brainco/meshes/right_hip_roll_link.STL": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+  "g1brainco/meshes/right_hip_yaw_link.STL": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+  "g1brainco/meshes/right_knee_link.STL": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+  "g1brainco/meshes/right_ankle_pitch_link.STL": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+  "g1brainco/meshes/right_ankle_roll_link.STL": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+  "g1brainco/meshes/waist_yaw_link_rev_1_0.STL": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+  "g1brainco/meshes/waist_roll_link_rev_1_0.STL": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+  "g1brainco/meshes/torso_link_rev_1_0.STL": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+  "g1brainco/meshes/logo_link.STL": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+  "g1brainco/meshes/head_link.STL": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+  "g1brainco/meshes/left_shoulder_pitch_link.STL": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+  "g1brainco/meshes/left_shoulder_roll_link.STL": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+  "g1brainco/meshes/left_shoulder_yaw_link.STL": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+  "g1brainco/meshes/left_elbow_link.STL": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+  "g1brainco/meshes/left_wrist_roll_link.STL": "b5be0d8d17b6db9f74323049ce6a0b8a7d95b2434a34805650cc22050f4992dd",
+  "g1brainco/meshes/left_wrist_pitch_link.STL": "65c91c4681228f28ccb73d9fc7e853bc1c857da199352321e834e15f2cd7a7d4",
+  "g1brainco/meshes/left_wrist_yaw_link.STL": "d020b9ef67b0899c98b77029d8de80a820c16dba0b7611d0cd7f85033d9241f1",
+  "g1brainco/meshes/left_base2_link.STL": "1a0ca805910d235ea1bab123fce8d05b951196421801a3aed9a9beddd9f88852",
+  "g1brainco/meshes/left_base_link.STL": "d8851e50188ac14edba1552b37d4ccb8f61c0d7ad7338a8db9623512476e968b",
+  "g1brainco/meshes/left_thumb_metacarpal_Link.STL": "415a75193e7773572b0df8a80fa4e1d187a67901a5ff381a89ee5b7df64735ea",
+  "g1brainco/meshes/left_thumb_proximal_Link.STL": "191650b13c24d76d7cf58e4ba51e3a79ac07906db8639c557da5a98b87b5f316",
+  "g1brainco/meshes/left_thumb_distal_Link.STL": "db9d74a4c4025b3d14fb2f67d3326c4be20002b1c51ef21971cc848d70be630e",
+  "g1brainco/meshes/left_thumb_tip_Link.STL": "5177296e2426d118cc15ca74db26ebbdedf129f7a2b7c1194b2752f19e1fa3cd",
+  "g1brainco/meshes/left_index_proximal_Link.STL": "1fed32c1a8451282b314579eed3903a288a62524dc7d8b08464fb559261bb580",
+  "g1brainco/meshes/left_index_distal_Link.STL": "188a5ef9e447ee78932d072d3ced223a66990e8216b413f1a85f67bb3bd2ebd6",
+  "g1brainco/meshes/left_index_tip_Link.STL": "9f5a11d72375073e8373a02ce604ca99abcb583074ba2f520510b48abc4c5b86",
+  "g1brainco/meshes/left_middle_proximal_Link.STL": "50122ebf6e75698ba2c469efd58e07ad3f82b1a002728cd15802f1c435d54c0c",
+  "g1brainco/meshes/left_middle_distal_Link.STL": "cc4dec97e13c6be231b07f5d092e0d292a9a77c6a707062caf17d3602c22ad73",
+  "g1brainco/meshes/left_middle_tip_Link.STL": "ef4ac885d12e603918722c22000a59827f168f276d9c41651ef0d94175113486",
+  "g1brainco/meshes/left_ring_proximal_Link.STL": "77220c07d5bbc119cb828af89f35cb4cef755bbc98a1cae2dda846268ff59501",
+  "g1brainco/meshes/left_ring_distal_Link.STL": "100a748e3038ed3ce5969f0696133dd3bf9bfa6f1546287272cf44d76a3cacce",
+  "g1brainco/meshes/left_ring_tip_Link.STL": "870a5b7890a41c8fb8e91cd0c4f74f01c64778bf33f29c135b0b0431a489cde1",
+  "g1brainco/meshes/left_pinky_proximal_Link.STL": "9f1408568638fbbec4cf32507d4b233fbd8cdb9c862e07cc7da6cd826497caa6",
+  "g1brainco/meshes/left_pinky_distal_Link.STL": "a2f6a2150559d01e6f07a55cda141d3363de7e6e4259457740dee8afdb17b20f",
+  "g1brainco/meshes/left_pinky_tip_Link.STL": "56eae1cc71cf6acab0a20c1a8e2e470c9ec96f520386c1ea22f10f51e2dbf758",
+  "g1brainco/meshes/right_shoulder_pitch_link.STL": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+  "g1brainco/meshes/right_shoulder_roll_link.STL": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+  "g1brainco/meshes/right_shoulder_yaw_link.STL": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+  "g1brainco/meshes/right_elbow_link.STL": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+  "g1brainco/meshes/right_wrist_roll_link.STL": "458d62c3fcb63f526cd258397c7ac88350d50fd444f35646054cb0e2015a2042",
+  "g1brainco/meshes/right_wrist_pitch_link.STL": "ac1110adfd93a10396bd32bba7b71ded5ccd757405b9e6d3d0b4ff53dea09582",
+  "g1brainco/meshes/right_wrist_yaw_link.STL": "fe36d6fe3f09fb0bb27bf3027b4c388110505d3f46678b80afe2e198a5ea7922",
+  "g1brainco/meshes/right_base2_link.STL": "1a0ca805910d235ea1bab123fce8d05b951196421801a3aed9a9beddd9f88852",
+  "g1brainco/meshes/right_base_link.STL": "c506bceeb28732ea1220d4a62000064a0621994c4efe711c954cc6605abd4a34",
+  "g1brainco/meshes/right_thumb_metacarpal_link.STL": "bf007bb8ddfd1eda5eba12dc802d9d6ac5b4b183c93c4e1cc9b025a816cfb68b",
+  "g1brainco/meshes/right_thumb_proximal_link.STL": "b1d8154a4f00bb6237b5553a64dda8ef0d9026a87d3d862a643f18284d17f472",
+  "g1brainco/meshes/right_thumb_distal_link.STL": "4aeb45f261a9b9b0010856d45188c6fa5c1ca23485568f2d30728bc23bcf4e44",
+  "g1brainco/meshes/right_thumb_tip.STL": "b7c57cc3473e6709ffb95133274c7986adf23a812ff7afbf5d74dc8ccdc4dd45",
+  "g1brainco/meshes/right_index_proximal_link.STL": "94fdff414f1c29940495d1f0264a50621340cfc30f9b5365b3490d39ae367f2f",
+  "g1brainco/meshes/right_index_distal_link.STL": "a9f2ff38d27d39713915d41996a335a4a7f272b51f2b663fd253df4890d2ea7d",
+  "g1brainco/meshes/right_index_tip.STL": "4af36131feedb7f83a695ff8e7d09a7e8893df96f971b2d363c0d359e3a82bbf",
+  "g1brainco/meshes/right_middle_proximal_link.STL": "56d9f019bad093daf93a736596ab4e7d9b17fb3c79e2be4181d909958cf76a37",
+  "g1brainco/meshes/right_middle_distal_link.STL": "6ca6556cbe479398a4adece02ea2220f7088a237937f9129e6fa8f37a3f8d779",
+  "g1brainco/meshes/right_middle_tip.STL": "844204b7bcf3de3ad500232e2e30ac15a8ec41728be281d0670c7ad1a2b09e34",
+  "g1brainco/meshes/right_ring_proximal_link.STL": "7aa7601fd8360252144de4475e30575277f6ca20dc019e90c7df8ff9f2fc8074",
+  "g1brainco/meshes/right_ring_distal_link.STL": "0075e39ae91e99ca042036d183fc1c0216e703555be258f39ef1bdf1f055d969",
+  "g1brainco/meshes/right_ring_tip.STL": "c3be3c69a1b7cba72d4b09c8ca4e04f3ad15ef2e47f8212bb547be7487f88022",
+  "g1brainco/meshes/right_pinky_proximal_link.STL": "1a4ba525880efd4da2bcdfd5d2d69a684a02f8c7c01f8e185adf23f47469d0f4",
+  "g1brainco/meshes/right_pinky_distal_link.STL": "0beaa421340096156daaa286364058f200b54bd81b079dd335169dd324ab3344",
+  "g1brainco/meshes/right_pinky_tip.STL": "f632c67971d2d6dc8a5edcfcac4db8b3078e346540270bd89a9e9c783d304415"
+ },
+ "triangles": 626909
+}

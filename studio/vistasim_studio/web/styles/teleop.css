@@ -1,0 +1,275 @@
+/* Shared by Studio and the compact viewer. */
+#studioPanel .robot-line {padding:12px var(--inner);gap:10px}
+#studioPanel .robot-line .state {margin-left:auto}
+#studioPanel .state b {font:560 11px/1.4 system-ui;letter-spacing:0}
+#studioPanel .portrait {width:42px;height:42px;border-radius:10px}
+#studioPanel .robot-line small {font-size:11.5px}
+#studioPanel #panel {margin:0 10px 10px}
+#studioPanel #placement {display:flex;gap:8px;margin:0 var(--inner) 12px}
+#studioPanel #remove {flex:none}
+#studioPanel #note {display:block;color:var(--sub);margin:0 var(--inner) 12px;line-height:1.4}
+#studioPanel #note:empty {display:none}
+#panel {
+  color-scheme:dark;
+  --rail:#48484e;
+  --edge:#35353b;
+  --dim:#c7c7cd;
+  --active:#ffa36f;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  background:#171719;
+  border:1px solid #2d2d32;
+  color:#f5f5f6;
+  border-radius:12px;
+  padding:12px clamp(12px,1.15vw,18px) 4px;
+  font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+  letter-spacing:0;
+  container-type:inline-size;
+}
+#panel button {
+  color:inherit;background:#29292d;border:1px solid transparent;
+  border-radius:7px;font-size:13px;font-weight:550;line-height:1.25;
+  min-width:0;min-height:34px;padding:4px;
+  display:flex;align-items:center;justify-content:center;
+  user-select:none;touch-action:none;
+}
+#panel button:hover:not(:disabled) {background:#39393e}
+#panel button:is(:active,.pressed):not(:disabled) {background:#54545b}
+#panel :focus-visible {outline:2px solid var(--active);outline-offset:2px}
+.tele-head,.tele-label,.control-line>span {
+  display:flex;align-items:center;justify-content:space-between;
+}
+#panel h2 {display:flex;align-items:center;margin:0;gap:8px;letter-spacing:-.02em;font-size:17px;font-weight:600}
+#panel #home {padding:0;color:var(--dim);background:transparent;width:32px;min-height:32px}
+#panel #home:hover {background:#303034;color:#fff}
+.tele-tabs {display:grid;grid-template-columns:.83fr 1fr 1fr;gap:3px;background:#2a2a2d;border-radius:9px;padding:4px;margin:11px 0 15px}
+#panel .tele-tabs button {background:transparent;color:#d3d3d7;font-weight:530}
+#panel .tele-tabs button[aria-pressed=true] {background:#f0f0f1;color:#151517;box-shadow:0 1px 4px #0002;font-weight:600}
+.arm-grid {display:grid;grid-template-columns:minmax(0,1.48fr) minmax(94px,1fr);gap:clamp(12px,6cqw,22px)}
+.tele-label,.closure span {font-size:13.5px;font-weight:600;min-height:20px}
+.tele-label span {width:20px;text-align:center;color:var(--dim);font:12px var(--mono)}
+.pad-row {display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:9px;margin-top:8px}
+#xy {
+  position:relative;border-radius:8px;border:1px solid #4a4a50;
+  background-color:#222225;overflow:hidden;
+  background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);
+  background-size:calc(100% / 6) calc(100% / 6);
+  cursor:crosshair;touch-action:none;user-select:none;
+  aspect-ratio:1;min-width:0;align-self:center;
+}
+#xy span {position:absolute;font:11px var(--mono);color:#ceced3}
+.grid-y {top:5px;left:5px}
+.grid-x {bottom:5px;right:5px}
+#xy i {position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;pointer-events:none}
+#xyActual {background:white;border:2px solid #101012;border-radius:50%;box-shadow:0 0 0 4px #fff3,0 1px 4px #0006}
+#xyActual:before,#xyActual:after {content:'';position:absolute;z-index:-1;background:#fff6;pointer-events:none}
+#xyActual:before {height:1px;width:100cqw;left:-50cqw;top:50%}
+#xyActual:after {width:1px;height:100cqw;top:-50cqw;left:50%}
+#xyTarget {border:1.5px solid var(--active);rotate:45deg;transform-origin:0 0}
+.wrist-control {display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+#panel .control-line {display:block;color:var(--dim);font-size:12.5px;min-width:0}
+#panel output {font:12px var(--mono);color:var(--dim)}
+#panel input[type=range] {
+  display:block;appearance:none;-webkit-appearance:none;
+  padding:0;margin:0;border:0;border-radius:3px;width:100%;height:22px;
+  background:linear-gradient(to right,#ededee var(--fill),var(--rail) var(--fill)) center/100% 3px no-repeat;
+  box-shadow:none;cursor:pointer;touch-action:none;
+}
+#panel input[type=range]::-webkit-slider-thumb {
+  appearance:none;width:12px;height:12px;background:#f6f6f7;border-radius:50%;box-shadow:0 1px 3px #0009;
+}
+#panel input[type=range]::-moz-range-thumb {
+  width:12px;height:12px;background:#f6f6f7;border:0;border-radius:50%;box-shadow:0 1px 3px #0009;
+}
+#panel #height {
+  writing-mode:vertical-lr;direction:rtl;min-height:0;height:100%;width:20px;
+  background:linear-gradient(to top,#ededee var(--fill),var(--rail) var(--fill)) center/3px 100% no-repeat;
+}
+#panel #height::-webkit-slider-thumb {width:17px;height:8px;border-radius:5px}
+#panel #height::-moz-range-thumb {width:17px;height:8px;border-radius:5px}
+.closure {border-top:1px solid var(--edge);padding-top:12px;margin:14px 0 12px}
+#panel .closure .control-line {color:#f6f6f7}
+#panel #closure {margin-top:4px}
+#panel #closure::-webkit-slider-thumb {width:14px;height:14px}
+.tele-actions {display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+#panel .tele-actions button {min-height:43px;font-size:14px}
+#panel #motion {background:var(--active);color:#271208;font-weight:600}
+#panel #motion:hover {background:#ffb48a}
+#panel #motion:active {background:#f78d56}
+#panel #contacts {color:var(--active);font-size:12px;overflow-wrap:anywhere;margin-top:10px}
+#panel small,#panel summary {font-size:12px;color:var(--dim)}
+#panel details {border-top:1px solid var(--edge);margin:0;color:inherit}
+#armControls[hidden] ~ .fine {display:none}
+#panel .fine {margin-top:14px}
+#panel summary {padding:10px 0;cursor:pointer;user-select:none}
+#coordinates {font:11px var(--mono);float:right;color:#bbbcc0}
+#panel details[open] {padding-bottom:10px}
+#panel #joint {margin:0 0 8px;width:100%;padding:6px;height:34px;background:#242429;color:#eee;font-size:12px;border:1px solid var(--rail);border-radius:6px}
+#panel #articulate {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#panel .jog {grid-template-columns:1fr 1.2fr 1fr;margin:0}
+#panel .jog span {font:12px var(--mono);text-align:center}
+#bodyControls {margin-bottom:10px}
+#bodyControls .control-line span {gap:4px;font-size:12.5px;font-weight:520}
+#bodyControls output {white-space:nowrap}
+#panel #gaitStatus {display:flex;align-items:center;gap:6px;font-family:inherit;font-weight:500}
+#gaitStatus:before {content:"";width:7px;height:7px;border-radius:50%;background:#82dbb9}
+#gaitStatus.moving:before {background:var(--active)}
+#panel #gaitStatus.blocked {color:var(--active)}
+#gaitStatus.blocked:before {background:var(--active)}
+.tele-drive {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+#panel .tele-drive button {min-height:39px;gap:6px;font-size:12px;font-weight:500;color:var(--dim)}
+#panel .tele-drive kbd {font:600 14px var(--mono);color:#f5f5f6}
+#panel .tele-drive button:is(:active,.pressed) {background:#593520;border-color:var(--active);color:#fff}
+#panel .tele-drive button:is(:active,.pressed) kbd {color:var(--active)}
+#panel .walk-hint {display:block;margin:7px 0 12px;font:inherit;font-size:12px}
+.posture-head {margin:8px 0;border-top:1px solid var(--edge);padding-top:10px}
+#panel #upright {min-height:30px;font-size:12px;gap:5px;padding-inline:9px}
+.posture-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(12px,6cqw,22px)}
+@container (max-width:270px) {
+  .arm-grid {gap:10px;grid-template-columns:minmax(0,1.5fr) minmax(82px,1fr)}
+  .pad-row {gap:4px}
+  #panel .tele-actions button,#panel .tele-tabs button {font-size:12px}
+  #panel .control-line,#panel output,#panel .jog span {font-size:11.5px}
+  #panel input[type=range]:not(#height) {height:18px}
+  #panel .tele-drive button {flex-direction:column;gap:2px;font-size:11.5px}
+  #bodyControls .control-line span {font-size:11.5px}
+  #panel .walk-hint {font-size:11.5px}
+}
+@media(max-width:900px) {
+  #panel {width:min(100%,420px);margin-inline:auto}
+  #studioPanel #panel {margin:0 auto 10px;width:min(420px,100% - 16px)}
+}
+
+/* Studio fills the available column. The compact viewer and stacked phone
+   layout keep their natural height and use the normal page flow. */
+@media (min-width:901px) {
+  #sidebar {overflow:visible}
+  #studioPanel {height:100%;min-height:0}
+  #studioPanel .robot-summary,#studioPanel #note {flex:none}
+  #studioPanel #panel {
+    flex:1;min-height:0;display:flex;flex-direction:column;
+    position:relative;container:tele / size;
+    padding-block:8px 4px;
+  }
+  #studioPanel #panel > * {flex:none}
+  #studioPanel #panel :is(#bodyControls,#armControls) {
+    display:flex;flex-direction:column;flex:1;min-height:0;
+    justify-content:space-evenly;container:controls / size;
+  }
+  #studioPanel #panel .tele-tabs {margin:clamp(4px,2cqh - 5px,12px) 0 clamp(7px,3cqh - 5px,16px)}
+  #studioPanel #contacts {
+    margin:0;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  #studioPanel #panel summary {
+    display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:clamp(5px,2cqh - 3px,11px) 0;
+  }
+  #studioPanel summary::-webkit-details-marker {display:none}
+  #studioPanel summary::before {
+    content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:rotate(-45deg);margin-inline:2px;
+  }
+  #studioPanel details[open]>summary::before {transform:rotate(45deg) translate(-1px,-1px)}
+  #studioPanel #coordinates {margin-left:auto}
+  #studioPanel .joint-row {display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:8px}
+  #studioPanel #joint {margin:0;min-height:0;text-overflow:ellipsis}
+  #studioPanel #jog {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  #studioPanel #jog span {grid-row:1;grid-column:span 2}
+  #studioPanel #panel details[open] {padding-bottom:6px}
+  #studioPanel #panel .fine {margin-top:0}
+  #studioPanel #bodyControls {margin-bottom:4px}
+  #studioPanel .tele-drive {margin-top:5px}
+  #studioPanel .tele-drive button {min-height:clamp(32px,12cqh,54px)}
+  #studioPanel #panel .walk-hint {margin:5px 0}
+  #studioPanel .posture-head {margin:5px 0;padding-top:6px}
+  #studioPanel .posture-grid {row-gap:clamp(4px,2cqh,16px)}
+  #studioPanel .arm-grid {
+    flex:1;min-height:0;max-height:calc(56cqw + 20px);grid-template-rows:minmax(0,1fr);
+  }
+  #studioPanel .position-control {display:grid;grid-template-rows:auto minmax(0,1fr)}
+  #studioPanel .pad-row {container-type:size;grid-template-rows:minmax(0,1fr)}
+  #studioPanel #xy {width:min(100%,100cqh);justify-self:center}
+  #studioPanel .closure {margin:clamp(5px,3cqh,14px) 0;padding-top:clamp(5px,2.5cqh,12px)}
+  #studioPanel .tele-actions {margin-bottom:clamp(5px,3cqh,14px)}
+  #studioPanel .tele-actions button {min-height:clamp(34px,13cqh,46px)}
+}
+
+@media (min-width:901px) and (max-height:800px) {
+  #studioPanel .robot-line {padding:8px 12px}
+  #studioPanel .portrait {width:36px;height:36px}
+  #studioPanel #note {margin:0 12px 6px}
+  #studioPanel .robot-summary:has(#remove:not([hidden])) {
+    display:flex;align-items:center;justify-content:space-between;padding-right:10px;
+  }
+  #studioPanel .robot-summary:has(#remove:not([hidden])) .state {display:none}
+  #studioPanel #placement:has(#remove:not([hidden])) {margin:0;gap:5px}
+  #studioPanel #placement:has(#remove:not([hidden])) button {font-size:12px;min-height:32px;padding:5px 8px}
+}
+@media (min-width:901px) and (max-height:660px) {
+  #app {min-height:600px;grid-template-rows:48px minmax(0,1fr) 26px}
+  .desk {margin-top:8px;row-gap:8px}
+}
+
+/* Measure the remaining space after the header, alerts and open disclosure.
+   The core controls stay on-screen, including during a grasp. */
+@container tele (height < 425px) {
+  #studioPanel #panel .tele-tabs {padding:3px;margin:3px 0 6px}
+  #studioPanel #panel .tele-tabs button {min-height:30px}
+}
+@container tele (height < 400px) {
+  #studioPanel #panel .tele-head {position:absolute;top:10px;right:12px}
+  #studioPanel #panel .tele-head h2 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #studioPanel #panel .tele-tabs {margin:0 40px 6px 0}
+  #studioPanel #panel summary {padding-block:4px}
+  #studioPanel #panel details[open] {padding-bottom:3px}
+  #studioPanel #jog span {display:none}
+}
+@container tele (height < 345px) {
+  #studioPanel #panel .joint-row :is(#joint,button) {min-height:28px;height:28px;padding-block:2px}
+  #studioPanel #panel summary {padding-block:3px}
+}
+@container controls (height >= 430px) {
+  #studioPanel #panel .tele-drive {margin-top:12px;gap:9px}
+  #studioPanel #panel .tele-drive button {font-size:13px}
+  #studioPanel #panel .tele-label {font-size:15px}
+  #studioPanel #panel .posture-head {margin:8px 0;padding-top:14px}
+  #studioPanel #panel .posture-grid {row-gap:16px}
+  #studioPanel #panel input[type=range]:not(#height) {height:28px}
+}
+@container controls (height < 315px) {
+  #studioPanel #panel .walk-hint {display:none}
+  #studioPanel #panel .tele-drive {margin-block:4px 6px;gap:4px}
+}
+@container controls (height < 278px) {
+  #studioPanel #panel .tele-drive button {min-height:30px}
+  #studioPanel #panel .posture-head {margin:4px 0;padding-top:4px}
+  #studioPanel #panel .posture-grid {row-gap:3px}
+  #studioPanel #panel .closure {margin:5px 0;padding-top:4px}
+  #studioPanel #panel #closure {margin-top:0}
+  #studioPanel #panel .tele-actions {margin-bottom:5px}
+  #studioPanel #panel input[type=range]:not(#height) {height:18px}
+  #studioPanel #panel .wrist-control {gap:1px}
+  #studioPanel #panel .pad-row {margin-top:3px}
+}
+@container controls (height < 250px) {
+  #studioPanel #bodyControls>.control-line, #studioPanel .closure .control-line {
+    display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;
+  }
+  #studioPanel #bodyControls>.control-line span, #studioPanel .closure span {display:contents}
+  #studioPanel #bodyControls>.control-line output, #studioPanel .closure output {grid-column:3;grid-row:1}
+  #studioPanel #panel .posture-head {margin:3px 0;padding:0;border:0}
+  #studioPanel #panel #upright {min-height:24px;padding-block:2px}
+}
+@container controls (height < 222px) {
+  #studioPanel #panel .tele-drive {margin:2px 0 3px}
+  #studioPanel #panel .tele-drive button {min-height:26px;padding-block:2px}
+  #studioPanel #panel .posture-grid {row-gap:0}
+  #studioPanel #panel .posture-grid input[type=range] {height:15px}
+  #studioPanel #panel .wrist-control .tele-label {display:none}
+  #studioPanel #panel .wrist-control .control-line {font-size:12px;line-height:16px}
+  #studioPanel #panel .wrist-control input[type=range] {height:16px}
+}
+@container controls (height < 190px) {
+  #studioPanel #panel .arm-grid {gap:12px;grid-template-columns:1fr 1fr}
+  #studioPanel #panel .closure {margin:2px 0;padding:0;border:0}
+  #studioPanel #panel .tele-actions button {min-height:30px;font-size:12px}
+  #studioPanel #panel .wrist-control input[type=range] {height:14px}
+}

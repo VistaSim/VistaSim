@@ -1,0 +1,537 @@
+#replay {
+  gap: 10px;
+}
+#rMarks button {
+  min-height: 30px;
+  padding-block: 6px;
+}
+#switches button {
+  padding-block: 4px;
+}
+#switches img {
+  height: clamp(48px, 6.5vh, 84px);
+}
+#switches {
+  gap: 8px;
+}
+.stage:has(#shapeLegend:not([hidden])) .viewport-help {
+  display: none;
+}
+@media (max-height: 930px) and (min-width: 901px) {
+  #replay {
+    gap: 9px;
+  }
+  .replay-info {
+    padding: 10px 13px;
+  }
+  #seek {
+    margin: 16px 0;
+  }
+  #rInfo {
+    margin: 0;
+  }
+}
+@media (max-height: 855px) and (min-width: 901px) {
+  :root {
+    --unit: 12px;
+    --gap: 14px;
+  }
+  #app {
+    grid-template-rows: 56px minmax(0, 1fr) 30px;
+  }
+  .robot-line {
+    padding: 10px 0;
+  }
+  .portrait {
+    width: 48px;
+    height: 48px;
+  }
+  .metrics {
+    padding-block: 8px;
+  }
+  #command {
+    min-height: 62px;
+    padding-block: 8px;
+  }
+  .drive-grid {
+    padding-top: 9px;
+  }
+  .examples {
+    margin-block: 8px 10px;
+  }
+  #tip {
+    margin-block: 7px;
+  }
+  #replay {
+    gap: 8px;
+  }
+  #rMarks button {
+    min-height: 26px;
+    padding-block: 4px;
+  }
+  #switches img {
+    height: 47px;
+  }
+  #switches,
+  #modelDetail,
+  .lab .pad {
+    gap: 7px;
+  }
+  #modelDetail .muted {
+    font-size: 12px;
+  }
+  .workbench {
+    gap: 9px;
+  }
+}
+@media (max-height: 750px) and (min-width: 901px) {
+  :root {
+    --unit: 10px;
+  }
+  .drive-grid {
+    padding-top: 6px;
+  }
+  .keys button {
+    height: 28px;
+  }
+  #taskForm {
+    margin-top: 8px;
+  }
+  .delivery button,
+  .primary {
+    min-height: 36px;
+  }
+  .portrait {
+    width: 40px;
+    height: 40px;
+  }
+  .robot-line {
+    padding: 7px 0;
+  }
+  .metrics {
+    padding-block: 6px;
+  }
+  .delivery {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+  }
+}
+@media (max-width: 1240px) {
+  .selection button {
+    padding-inline: 8px;
+  }
+  .mast nav {
+    gap: 22px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1130px) {
+  :root {
+    --side: 326px;
+    --inner: 14px;
+    --pad: 14px;
+  }
+  .connection {
+    display: none;
+  }
+  #views button {
+    padding-inline: 10px;
+  }
+  .drive-legend b {
+    margin-right: 5px;
+  }
+  #model {
+    font-size: 10px;
+  }
+  .filters button {
+    padding-inline: 3px;
+  }
+  .tools .icon {
+    width: 30px;
+  }
+  .mast {
+    grid-template-columns: auto 1fr auto;
+  }
+  .mast nav {
+    justify-self: center;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --unit: 17px;
+    --pad: 16px;
+    --inner: 18px;
+    --gap: 14px;
+  }
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+  }
+  .mast {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 58px 40px;
+  }
+  .mast nav {
+    width: 100%;
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-evenly;
+    gap: 5px;
+  }
+  .desk {
+    display: flex;
+    flex-direction: column;
+    margin: var(--gap) var(--pad);
+    flex: 1;
+  }
+  .stage {
+    height: clamp(280px, 49vw, 395px);
+  }
+  .stage:is(:fullscreen, .theater) {
+    height: 100dvh;
+  }
+  .workbench {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cam {
+    max-height: none;
+  }
+  aside {
+    overflow: visible;
+  }
+  .mode {
+    min-height: 0;
+  }
+  .metrics div {
+    align-items: center;
+  }
+  .keys button {
+    width: 55px;
+    height: 42px;
+  }
+  #inventory {
+    height: 158px;
+    max-height: 180px;
+  }
+  #switches {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #switches button {
+    flex-direction: column;
+    padding: 5px 3px;
+    text-align: center;
+    gap: 4px;
+    font-size: 12px;
+  }
+  #switches img {
+    width: 100%;
+    height: 75px;
+  }
+  #switches small,
+  #switches svg {
+    display: none;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 12px;
+  }
+  footer .credit {
+    order: 3;
+    width: 100%;
+  }
+  #command,
+  input[type='search'],
+  select {
+    font-size: 16px;
+  }
+  #rMarks {
+    max-height: 300px;
+  }
+  #rMarks button {
+    min-height: 35px;
+  }
+  .selection button {
+    min-height: 32px;
+  }
+  .drive-grid {
+    justify-content: center;
+    gap: 50px;
+  }
+}
+@media (max-width: 670px) {
+  :root {
+    --pad: 12px;
+    --gap: 12px;
+    --radius: 12px;
+    --inner: 15px;
+    --unit: 14px;
+  }
+  .connection,
+  #views span,
+  .cam-id b,
+  .cam > svg {
+    display: none;
+  }
+  .utilities {
+    gap: 1px;
+  }
+  .mast {
+    grid-template-rows: 53px 41px;
+  }
+  .mast nav {
+    justify-content: space-between;
+  }
+  nav a {
+    font-size: 12px;
+    gap: 5px;
+  }
+  nav svg {
+    width: 15px;
+  }
+  .workbench {
+    gap: 8px;
+  }
+  #new {
+    font-size: 17px;
+    gap: 3px;
+    letter-spacing: -0.035em;
+    max-width: calc(100% - 188px);
+    white-space: nowrap;
+  }
+  #roomTitle {
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .tools .icon {
+    width: 30px;
+  }
+  #views button {
+    padding: 0 8px;
+  }
+  .stage {
+    height: clamp(235px, 62vw, 311px);
+  }
+  .hud {
+    top: 10px;
+    font-size: 10px;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .clock {
+    left: 10px;
+  }
+  #pose {
+    right: 10px;
+    font-size: 9px;
+  }
+  #shapeLegend {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+  }
+  .viewport-help {
+    font-size: 10px;
+    bottom: 10px;
+  }
+  .sensor-label h3 {
+    font-size: 13px;
+  }
+  .sensor-meta {
+    font-size: 9px;
+    gap: 5px;
+  }
+  .views {
+    gap: 7px;
+  }
+  .cam {
+    border-radius: 8px;
+  }
+  .cam-id {
+    font-size: 10px;
+    top: 5px;
+    left: 5px;
+    padding: 3px 5px;
+  }
+  .drive-grid {
+    gap: 8vw;
+  }
+  .keys button {
+    width: clamp(38px, 12vw, 58px);
+  }
+  #switches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .room-grid {
+    gap: 8px;
+  }
+  .room-grid span {
+    font-size: 11px;
+    padding: 8px;
+  }
+  dialog {
+    padding: 17px;
+  }
+  .guide-row {
+    grid-template-columns: 92px 1fr;
+  }
+  .lab .tools {
+    margin: 0;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .lab .scene-bar select {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .utilities .icon {
+    width: 30px;
+  }
+  #locale {
+    padding-inline: 5px;
+  }
+  .mast nav a {
+    font-size: 11px;
+    gap: 3px;
+  }
+  #views button {
+    padding: 0 6px;
+  }
+  #new {
+    max-width: calc(100% - 169px);
+  }
+  .drive-grid {
+    gap: 4vw;
+  }
+  .drive-legend,
+  .drive-legend b {
+    font-size: 11px;
+  }
+  .drive-legend b {
+    margin-right: 5px;
+  }
+  .sensor-meta {
+    font-size: 8px;
+  }
+  .metrics div {
+    padding-inline: 4px;
+  }
+  #model {
+    font-size: 10px;
+  }
+  .filters button {
+    padding-inline: 2px;
+  }
+  .guide-row {
+    grid-template-columns: 76px 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* On a phone, keep the robot and steering keys in view together. */
+@media (max-width: 670px) {
+  .card-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding-block: 12px;
+  }
+  .card-head > .row {
+    grid-column: span 2;
+  }
+  .card-head h2 {
+    font-size: 17px;
+  }
+  .robot-line {
+    gap: 6px;
+    padding: 0;
+  }
+  .robot-line .icon,
+  .robot-line small,
+  .portrait {
+    display: none;
+  }
+  .robot-line b {
+    font-size: 13px;
+  }
+  .metrics {
+    padding: 6px 0;
+  }
+  .metrics div {
+    padding: 0 3px;
+  }
+  .metrics strong {
+    font-size: 12px;
+  }
+  .metrics small {
+    font-size: 10px;
+  }
+  .driving {
+    padding-block: 12px;
+  }
+  .driving .drive-grid {
+    padding-top: 7px;
+  }
+  .drive-legend {
+    font-size: 11px;
+  }
+  .keys button {
+    height: 37px;
+  }
+  .driving .keys button {
+    width: clamp(36px, 11vw, 55px);
+  }
+}
+@media (max-width: 370px) {
+  .robot-line,
+  .metrics {
+    grid-column: span 2;
+  }
+  .card-head {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Keep the local tools and language controls reachable on small screens. */
+.mast nav:has(#reach) {
+  gap: clamp(8px, 1.1vw, 24px);
+}
+@media (max-width: 1260px) {
+  .mast nav:has(#reach) {
+    gap: 12px;
+  }
+  .mast:has(#reach) .connection {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .mast nav:has(#reach) {
+    gap: 5px;
+  }
+}
+@media (max-width: 1040px) {
+  .mast nav:has(#reach) svg {
+    display: none;
+  }
+  .mast nav:has(#reach) {
+    overflow-x: auto;
+    justify-content: space-between;
+    white-space: nowrap;
+    gap: 10px;
+  }
+}
