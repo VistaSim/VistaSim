@@ -3,7 +3,7 @@
   const scenes = [
     {key:'vistasim-062', name:'Kitchen', alt:'Oak cabinets and a stove beside a breakfast table under lace curtains'},
     {key:'vistasim-055', name:'Living Room', alt:'A sunlit living room with a bay window, fireplace and low coffee table'},
-    {key:'vistasim-067', name:'Bedroom', alt:'Twin beds flanking a desk beneath a window with pink curtains'},
+    {key:'vistasim-048', name:'Bedroom', alt:'A sunlit bedroom with a deep blue wall, paired bedside lamps and two tall windows'},
     {key:'vistasim-061', name:'Dining Room', alt:'A wooden dining table with a lace runner beside a glass-fronted cabinet'},
     {key:'vistasim-036', name:'Library', alt:'A floor lamp and a sofa between a piano and wall-to-wall bookshelves'},
     {key:'vistasim-054', name:'Bathroom', alt:'A freestanding bathtub and a green-tiled shower in a yellow bathroom'}
@@ -42,7 +42,7 @@
     notice();
     timer = setTimeout(() => notice('Loading ' + modes[layer].textContent + '…'), 400);
     try {
-      viewer ??= import('./room-viewer.js?v=5').then(module => module.createRoomViewer(canvas));
+      viewer ??= import('./room-viewer.js?v=6').then(module => module.createRoomViewer(canvas));
       const controller = await viewer;
       if (seq !== request) return;
       await controller.show(file,layer);

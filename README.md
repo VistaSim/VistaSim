@@ -12,7 +12,7 @@ The [Gallery](index.html#gallery) uses six reconstructed scenes from VistaSim v0
 | --- | --- | --- |
 | Kitchen | `scene_000062` | 47331654 |
 | Living Room | `scene_000055` | 47115525 |
-| Bedroom | `scene_000067` | 47332886 |
+| Bedroom | `scene_000048` | 45662943 |
 | Dining Room | `scene_000061` | 47331644 |
 | Library | `scene_000036` | 43649382 |
 | Bathroom | `scene_000054` | 47115469 |

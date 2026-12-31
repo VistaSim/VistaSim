@@ -84,7 +84,7 @@ function program(gl, vs, fs) {
 }
 
 async function asset(name, signal) {
-  const response = await fetch('assets/gallery/' + name + (/^vistasim-(036|055|062|067)[.-]/.test(name) ? '?v=2' : ''), {signal});
+  const response = await fetch('assets/gallery/' + name + (/^vistasim-(036|048|055|062)[.-]/.test(name) ? '?v=2' : ''), {signal});
   if (!response.ok) throw Error('Could not load ' + name);
   return response;
 }
@@ -123,7 +123,7 @@ export async function createRoomViewer(canvas) {
   if (!gl) throw Error('WebGL 2 unavailable');
   const sky = program(gl, skyVertex, skyFragment);
   const room = program(gl, roomVertex, roomFragment);
-  const cameras = await (await asset('cameras.json?v=0.1.0')).json();
+  const cameras = await (await asset('cameras.json?v=0.1.0-2')).json();
   const tex = gl.createTexture(), cube = gl.TEXTURE_CUBE_MAP;
   gl.bindTexture(cube,tex);
   for (const dim of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R]) {
