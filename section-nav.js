@@ -1,5 +1,13 @@
 // Use the page headings as the index so new sections inherit navigation.
 (() => {
+  // Keep links to the former standalone comparison working.
+  function showMethod() {
+    if (location.hash === '#method') {
+      document.getElementById('agentic-reconstruction').scrollIntoView({behavior: 'instant'});
+    }
+  }
+  window.addEventListener('hashchange', showMethod);
+  window.addEventListener('load', showMethod);
   const sections = [...document.querySelectorAll('#top, main > section[id]')];
   const hero = document.querySelector('.hero');
   const nav = document.createElement('nav');
@@ -12,7 +20,7 @@
     <div id="section-links"></div>`;
   const toggle = nav.querySelector('button');
   const list = nav.querySelector('#section-links');
-  const labels = { top: 'Back to top', video: 'Project Video', method: 'Code Rendering' };
+  const labels = { top: 'Back to top', video: 'Project Video' };
   const links = sections.map(section => {
     const link = document.createElement('a');
     const label = document.createElement('span');

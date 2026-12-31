@@ -13,15 +13,15 @@
   <meta property="og:type" content="website">
   <link rel="preload" as="image" fetchpriority="high" href="images/hero.webp">
   <link rel="stylesheet" href="style.css?v=24">
-  <link rel="stylesheet" href="reconstruction.css?v=5">
-  <link rel="stylesheet" href="code-rendering.css?v=9">
+  <link rel="stylesheet" href="reconstruction.css?v=6">
+  <!-- <link rel="stylesheet" href="code-rendering.css?v=9"> -->
   <link rel="stylesheet" href="section-nav.css?v=3">
   <link rel="stylesheet" href="assets/pool/pool.css?v=2">
   <script defer src="assets/pool/pool.js?v=2"></script>
   <script defer src="scene-split.js?v=1"></script>
-  <script defer src="reconstruction.js?v=7"></script>
-  <script defer src="code-rendering.js?v=11"></script>
-  <script defer src="section-nav.js?v=6"></script>
+  <script defer src="reconstruction.js?v=8"></script>
+  <!-- <script defer src="code-rendering.js?v=11"></script> -->
+  <script defer src="section-nav.js?v=7"></script>
   <script defer src="hero-loop.js?v=4"></script>
   <script defer src="gallery.js?v=7"></script>
   <script defer src="project.js?v=8"></script>
@@ -70,7 +70,7 @@
       <button class="round motion" aria-label="Play background video" hidden><svg><use href="#i-play"/></svg></button>
     </div>
     <div class="lead" id="overview">
-      <p><em>VistaSim</em> builds <em>editable 3D environments</em> from video or RGB-D images. It combines <em class="term">agentic reconstruction</em>, <em>CodeRendering</em> and <em class="term">physics simulation</em> to study how different robots interact with the same scene.</p>
+      <p><em>VistaSim</em> turns video or calibrated multi-view images into <em>interactive 3D environments</em>. A multimodal agent writes an <em>editable scene program</em> and uses simulation feedback to detect and repair modeling errors. Different robots can then interact with the same scene.</p>
       <a href="#video" class="more" aria-label="Scroll to video"><svg><use href="#i-down"/></svg></a>
     </div>
   </header>
@@ -154,86 +154,76 @@
     <section id="agentic-reconstruction" class="pipeline" lang="en" aria-labelledby="agentic-reconstruction-title">
       <h2 id="agentic-reconstruction-title">Agentic Reconstruction</h2>
       <div class="pipeline-layout">
-        <div class="pr-pipeline" role="img" aria-label="Pi3X estimates camera poses and depth from video. ARKit and LiDAR provide them for the bedroom images. The geometry agent inspects and edits the room shell and objects. Once geometry is verified, Physics-RAG retrieves similar objects by size and material to estimate mass, friction and randomization ranges for the editable scene.">
-          <div class="pr-flow">
-            <svg class="pr-connect" viewBox="0 0 360 448" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <marker id="pr-tip" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M2 1 L6 5 2 9" stroke="#949498" fill="none" stroke-width="1.5"/>
-                </marker>
-                <marker id="pr-hot" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M2 1 L6 5 2 9" stroke="#ff9966" fill="none" stroke-width="1.5"/>
-                </marker>
-              </defs>
-              <path d="M80 96Q80 103 92 103H155Q167 103 167 112" stroke-dasharray="3 4"/>
-              <path data-wire="capture" d="M253 96Q253 103 241 103H179Q167 103 167 112" stroke="var(--pr-hot)"/>
-              <path data-wire="segment" d="M167 137Q167 147 155 147H116Q104 147 104 159V172" marker-end="url(#pr-tip)"/>
-              <path data-wire="objects" d="M167 137Q167 147 179 147H218Q230 147 230 159V192" marker-end="url(#pr-tip)"/>
-              <path data-wire="shell" d="M104 195V213" marker-end="url(#pr-tip)"/>
-              <path data-wire="merge" d="M104 237Q104 246 117 246H154Q167 246 167 257"/>
-              <path data-wire="merge" d="M230 216V237Q230 246 217 246H180Q167 246 167 257"/>
-              <path data-wire="inspect" d="M167 293V297Q167 309 155 309H116Q104 309 104 321V326"/>
-              <path data-wire="edit" d="M167 293V297Q167 309 179 309H218Q230 309 230 321V326"/>
-              <path data-wire="inspected" d="M104 380V386Q104 398 116 398H155Q167 398 167 410V416"/>
-              <path data-wire="edited" d="M230 380V386Q230 398 218 398H179Q167 398 167 410V416"/>
-              <path data-wire="return" class="pr-circuit" d="M204 432H282Q297 432 297 417V290Q297 275 282 275H267" marker-end="url(#pr-hot)"/>
-            </svg>
-            <div class="pr-views">
-              <div class="pr-stack">
-                <img data-asset="input021" alt="">
-                <img data-asset="input120" alt="">
-                <img data-asset="input078" alt="">
+        <ol class="pr-pipeline" aria-label="From observations to simulation">
+          <li class="pr-input">
+            <div class="pr-stack" aria-hidden="true">
+              <img loading="lazy" src="assets/input021.webp" alt="">
+              <img loading="lazy" src="assets/input120.webp" alt="">
+              <img loading="lazy" src="assets/input078.webp" alt="">
+            </div>
+            <div><strong>Video or calibrated images</strong><p>Camera poses and scene geometry</p></div>
+          </li>
+          <li>
+            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></span>
+            <div><strong>Scene program synthesis</strong><p>An agent assembles the room layout and 3D assets in an editable Python program.</p></div>
+          </li>
+          <li class="pr-physics">
+            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="7" r="3"/><path d="m8.4 15.1 7.2-6.2M6 6.5a10.5 10.5 0 0 1 5.8-2.7M6 3v3.5h3.5M18 17.5a10.5 10.5 0 0 1-5.8 2.7M18 21v-3.5h-3.5"/></svg></span>
+            <div><strong>Physical modeling</strong><p>The agent models joints and collisions, then assigns mass and friction.</p></div>
+          </li>
+          <li>
+            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 9a9.3 9.3 0 1 0-.7 7M21 3.8V9h-5.2M8.2 12.4l2.5 2.5 5.4-5.5"/></svg></span>
+            <div><strong>Verification and repair</strong><p>An automated reviewer proposes actions. The agent tests them in simulation and verifies each repair.</p></div>
+          </li>
+          <li>
+            <span class="pr-node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></span>
+            <div><strong>Simulation and rendering</strong><p>VistaSim fits materials and lighting to the input views with geometry and physics fixed.</p></div>
+          </li>
+          <li class="pr-result">
+            <span class="pr-node"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-frame"/></svg></span>
+            <div><strong>Interactive 3D scene</strong><p>RGB, depth and segmentation from the same simulation state</p></div>
+          </li>
+        </ol>
+        <div class="pr-comparison">
+          <div class="scene-view" role="group" aria-label="Bedroom reconstruction and appearance fitting. The wall paintings use manually refined textures.">
+            <div class="pr-scene scene-frame" style="--cut:40%">
+              <img class="pr-current" loading="lazy" src="assets/bedroom/room-cr6.webp?v=2" alt="Wide view after fitting materials and lighting">
+              <div class="pr-reveal"><img class="pr-original" loading="lazy" src="assets/bedroom/room-final.webp" alt="Wide view before fitting materials and lighting"></div>
+              <div class="gt-inset"><img loading="lazy" src="assets/bedroom/room-gt.webp" alt="Reference photograph of the bedroom"><span>GT</span></div>
+              <span class="pr-left scene-label">Before fitting</span><span class="pr-right scene-label">After fitting</span>
+              <div class="scene-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#i-slide"/></svg></span></div>
+              <input class="pr-split scene-split" type="range" min="0" max="100" step="0.1" value="40" aria-label="Compare the bedroom before and after fitting materials and lighting">
+            </div>
+            <div class="pr-announcement" role="status"></div>
+          </div>
+          <div class="pr-controls">
+            <div class="pr-sequence" role="group" aria-label="Geometry refinement">
+              <button type="button" class="pr-play" aria-label="Play reconstruction sequence" title="Play reconstruction sequence">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+              </button>
+              <span>Geometry</span>
+              <div class="pr-stages scene-controls">
+                <button type="button" data-step="1" aria-label="Draft and round 1"></button>
+                <button type="button" data-step="2" aria-label="Rounds 1 and 2"></button>
+                <button type="button" data-step="3" aria-label="Rounds 2 and 3"></button>
+                <button type="button" data-step="4" aria-label="Rounds 3 and 4"></button>
+                <button type="button" data-step="5" aria-label="Rounds 4 and 5"></button>
+                <button type="button" data-step="6" aria-label="Rounds 5 and 6"></button>
+                <button type="button" data-step="7" aria-label="Round 6 and final geometry"></button>
               </div>
             </div>
-            <div class="pr-input pr-video"><small>Video</small>Pi3X</div>
-            <div class="pr-input pr-capture"><small>Images</small>ARKit + LiDAR</div>
-            <div class="pr-shared">Poses &amp; Depth</div>
-            <div class="pr-segment">Segmentation</div>
-            <div class="pr-shell">Shell</div>
-            <div class="pr-inventory">Object List</div>
-            <div class="pr-agent">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5M16.5 4.5l-9 5"/></svg>
-              <span>Geometry Agent</span>
+            <div class="pr-views" role="group" aria-label="Appearance fitting by camera view">
+              <span>Appearance</span>
+              <button type="button" data-pose="room" aria-label="Wide view" aria-pressed="true"><img loading="lazy" alt="" src="assets/bedroom/room-cr6.webp?v=2"></button>
+              <button type="button" data-pose="close" aria-label="Headboard"><img loading="lazy" alt="" src="assets/bedroom/close-cr6.webp?v=2"></button>
+              <button type="button" data-pose="toward" aria-label="From the window"><img loading="lazy" alt="" src="assets/bedroom/toward-cr6.webp?v=2"></button>
+              <button type="button" data-pose="linen" aria-label="Towel detail"><img loading="lazy" alt="" src="assets/bedroom/linen-cr6.webp?v=2"></button>
             </div>
-            <div class="pr-actions">
-              <div class="pr-inspect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12Q6 4.8 12 4.8T22.4 12Q18 19.2 12 19.2T1.6 12Z"/><circle cx="12" cy="12" r="3.6"/></svg>Inspect</div>
-              <div class="pr-edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M8 16l1-4 9.2-9.2a2.15 2.15 0 0 1 3 3L12 15zM16 5l3 3"/></svg>Edit</div>
-            </div>
-            <div class="pr-question">Done?</div>
-            <span class="pr-no">No</span>
           </div>
-          <div class="pr-outcome">
-            <span class="pr-exit">Yes</span>
-            <div class="pr-rag" title="Physics-RAG uses object dimensions and materials to retrieve similar objects from 176,144 records.">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11" cy="5" rx="8" ry="3"/><path d="M3 5v13c0 1.7 3.6 3 8 3m8-16v5M3 11c0 1.7 3.6 3 8 3"/><circle cx="16.5" cy="16" r="4"/><path d="m19.5 19 3 3"/></svg>
-              Physics-RAG
-            </div>
-            <div class="pr-properties">Mass · Friction · Randomization ranges</div>
-            <span class="pr-result">Editable 3D Scene</span>
-          </div>
-        </div>
-        <div class="scene-view" role="group" aria-label="Bedroom comparisons rendered in Blender Cycles">
-          <div class="pr-scene scene-frame" style="--cut:48%">
-            <img class="pr-current" alt="Bedroom reconstruction">
-            <div class="pr-reveal"><img class="pr-original" alt="Round 6 reconstruction from the same camera"></div>
-            <div class="pr-crossfade" aria-hidden="true"><img alt=""><div><img alt=""></div></div>
-            <div class="gt-inset"><img loading="lazy" src="assets/bedroom/room-gt.webp" alt="Bedroom photograph at the same camera pose"><span>GT</span></div>
-            <span class="pr-left scene-label">Round 6</span><span class="pr-right scene-label">Final</span>
-            <div class="scene-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#i-slide"/></svg></span></div>
-            <input class="pr-split scene-split" type="range" min="0" max="100" step="0.1" value="48" aria-label="Reveal the previous reconstruction">
-          </div>
-        </div>
-        <div class="pr-stages scene-controls" role="group" aria-label="Bedroom reconstruction stages">
-          <button type="button" data-step="1" aria-label="Draft and round 1"></button>
-          <button type="button" data-step="2" aria-label="Rounds 1 and 2"></button>
-          <button type="button" data-step="3" aria-label="Rounds 2 and 3"></button>
-          <button type="button" data-step="4" aria-label="Rounds 3 and 4"></button>
-          <button type="button" data-step="5" aria-label="Rounds 4 and 5"></button>
-          <button type="button" data-step="6" aria-label="Rounds 5 and 6"></button>
-          <button type="button" data-step="7" aria-label="Round 6 and final depth alignment" aria-pressed="true"></button>
         </div>
       </div>
     </section>
+    <!-- The appearance comparisons now belong to Agentic Reconstruction.
     <section id="method" class="pipeline" aria-labelledby="method-title" lang="en">
       <h2 id="method-title">CODE RENDERING</h2>
       <div class="pipeline-layout">
@@ -366,6 +356,7 @@
         </div>
       </div>
     </section>
+    -->
     <section class="block showcase" id="physical-simulation" aria-labelledby="physical-simulation-title">
       <h2 id="physical-simulation-title">Physical Simulation</h2>
       <div class="clip-frame">
