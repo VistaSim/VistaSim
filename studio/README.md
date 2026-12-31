@@ -7,7 +7,7 @@
   <a href="#quickstart"><b>Quickstart</b></a>　·　
   <a href="#demo">Demo</a>　·　
   <a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset">Dataset ↗</a>　·　
-  <a href="https://github.com/VistaSim/VistaSim-Project-Page">Project page ↗</a>
+  <a href="https://github.com/VistaSim/VistaSim/tree/page">Project page ↗</a>
 </p>
 
 **VistaSim Studio** brings a simulated Unitree G1 into your browser. Explore indoor scenes, manipulate objects, and see what the robot sees through its head and wrist cameras.

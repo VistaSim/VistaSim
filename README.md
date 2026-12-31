@@ -7,7 +7,7 @@
   <a href="./studio/README.md">Studio &amp; UI guide</a>　·　
   <a href="#how-vistasim-works">How it works</a>　·　
   <a href="#dataset">Dataset</a>　·　
-  <a href="https://github.com/VistaSim/VistaSim-Project-Page">Project page ↗</a>　·　
+  <a href="https://github.com/VistaSim/VistaSim/tree/page">Project page ↗</a>　·　
   <a href="#roadmap">Roadmap</a>
 </p>
 
