@@ -46,21 +46,9 @@ Open the [G1 workbench](http://127.0.0.1:19090/?lang=en#demo) in your browser, o
 An agent compares the reconstructed room against the captured views, then refines the walls, furniture, and smaller objects. CodeRendering models the appearance of surfaces under light. The simulator uses physical properties such as mass and friction to determine how objects respond to contact.
 
 <p align="center">
-  <img src="./docs/images/room-gt.webp" width="32%" alt="Bedroom photograph">
-  <img src="./docs/images/room-draft.webp" width="32%" alt="Initial bedroom geometry">
-  <img src="./docs/images/room-final.webp" width="32%" alt="Final bedroom reconstruction">
+  <a name="materials-and-lighting-up-close"></a>
+  <img src="./docs/images/bedroom-reconstruction.svg" width="100%" alt="Bedroom reconstruction from photograph to fitted render. Close-ups of the headboard and folded towels compare materials and lighting before fitting on the left and after fitting on the right.">
   <br>
-  <sub>The same bedroom from one viewpoint · Photograph → Initial reconstruction → Final reconstruction</sub>
-</p>
-
-### Materials and lighting up close
-
-| Before fitting | After fitting |
-| :---: | :---: |
-| ![Headboard, cushions and bedside lamp before fitting](./docs/images/close-final.webp) | ![Headboard, cushions and bedside lamp after fitting](./docs/images/close-cr6.webp) |
-| ![Folded towels on the bedspread before fitting](./docs/images/linen-final.webp) | ![Folded towels on the bedspread after fitting](./docs/images/linen-cr6.webp) |
-
-<p align="center">
   <sub>The wall art uses manually refined textures. <a href="https://vistasim.github.io/VistaSim/#agentic-reconstruction">Compare all four views on the project page →</a></sub>
 </p>
 
