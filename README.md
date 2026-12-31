@@ -1,15 +1,13 @@
-<p align="center">
-  <img src="./docs/images/vistasim.svg" width="100%" alt="VistaSim: An Agentic World Compiler for Physical AI">
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="#try-vistasim-studio"><b>Quickstart</b></a>　·　
-  <a href="./studio/README.md">Studio &amp; UI guide</a>　·　
-  <a href="#how-vistasim-works">How it works</a>　·　
-  <a href="#dataset">Dataset</a>　·　
-  <a href="https://github.com/VistaSim/VistaSim/tree/page">Project page ↗</a>　·　
-  <a href="#roadmap">Roadmap</a>
-</p>
+# VistaSim: An Agentic World Compiler for Physical AI
+
+[![Project Page](https://img.shields.io/badge/Project-Page-0ea5e9.svg)](https://vistasim.github.io/VistaSim/)
+[![GitHub](https://img.shields.io/badge/GitHub-VistaSim%2FVistaSim-181717?logo=github)](https://github.com/VistaSim/VistaSim)
+[![Hugging Face Dataset](https://img.shields.io/badge/HuggingFace-VistaSim--Dataset-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset)
+[![Studio Quickstart](https://img.shields.io/badge/Studio-Quickstart-007ec6.svg)](./studio/README.md#quickstart)
+
+</div>
 
 https://github.com/user-attachments/assets/8f79883a-aa09-40a1-a83e-fdd9e58c530b
 
