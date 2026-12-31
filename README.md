@@ -70,7 +70,7 @@ Open [Studio](http://127.0.0.1:19090/?lang=en) and choose a scene from the scene
 ## Roadmap
 
 - [x] Package **VistaSim Studio and its browser UI** with two G1 pick-and-place demos.
-- [ ] Publish the **103-scene VistaSim Dataset** on Hugging Face.
+- [x] Publish the **103-scene VistaSim Dataset** on Hugging Face.
 - [ ] Open-source the **VistaSim reconstruction pipeline** in **January 2027**.
 
 ---
