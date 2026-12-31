@@ -19,6 +19,7 @@ https://github.com/user-attachments/assets/8f79883a-aa09-40a1-a83e-fdd9e58c530b
 
 - [x] Package **VistaSim Studio and its browser UI** with two G1 pick-and-place demos.
 - [x] Publish the **103-scene VistaSim Dataset** on Hugging Face.
+- [ ] **Technical report** coming soon.
 - [ ] Open-source the **VistaSim reconstruction pipeline** in **January 2027**.
 - [ ] Add support for **more robot models** in VistaSim Studio.
 
