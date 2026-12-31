@@ -6,7 +6,8 @@
   <a href="../README.md">VistaSim</a>　·　
   <a href="#quickstart"><b>Quickstart</b></a>　·　
   <a href="#demo">Demo</a>　·　
-  <a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset">Dataset ↗</a>
+  <a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset">Dataset ↗</a>　·　
+  <a href="https://github.com/VistaSim/VistaSim-Project-Page">Project page ↗</a>
 </p>
 
 **VistaSim Studio** brings a simulated Unitree G1 into your browser. Explore indoor scenes, manipulate objects, and see what the robot sees through its head and wrist cameras.
@@ -15,9 +16,12 @@
 
 ## Quickstart
 
-The built-in workbench runs without a dataset. You need a WebGL 2 browser and Python 3.11 or newer. The commands below use Python 3.12 on macOS or Linux. Run them from the repository root.
+The built-in workbench runs without a dataset. You need a WebGL 2 browser and Python 3.11 or newer. The commands below use Python 3.12 on macOS or Linux. If you already have a clone, skip the first two commands and start from the repository root.
 
 ```bash
+git clone https://github.com/VistaSim/VistaSim-public.git
+cd VistaSim-public
+
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install ./studio

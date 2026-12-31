@@ -7,6 +7,7 @@
   <a href="./studio/README.md">Studio &amp; UI guide</a>　·　
   <a href="#how-vistasim-works">How it works</a>　·　
   <a href="#dataset">Dataset</a>　·　
+  <a href="https://github.com/VistaSim/VistaSim-Project-Page">Project page ↗</a>　·　
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -23,6 +24,9 @@ In [**VistaSim Studio**](./studio/README.md), you can walk a simulated G1 throug
 The built-in workbench runs locally with Python 3.11+ and a WebGL 2 browser. The example below uses Python 3.12. You can try it before downloading any scenes.
 
 ```bash
+git clone https://github.com/VistaSim/VistaSim-public.git
+cd VistaSim-public
+
 # From the repository root on macOS or Linux
 python3.12 -m venv .venv
 source .venv/bin/activate
