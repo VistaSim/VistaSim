@@ -19,8 +19,8 @@
 The built-in workbench runs without a dataset. You need a WebGL 2 browser and Python 3.11 or newer. The commands below use Python 3.12 on macOS or Linux. If you already have a clone, skip the first two commands and start from the repository root.
 
 ```bash
-git clone https://github.com/VistaSim/VistaSim-public.git
-cd VistaSim-public
+git clone https://github.com/VistaSim/VistaSim.git
+cd VistaSim
 
 python3.12 -m venv .venv
 source .venv/bin/activate
