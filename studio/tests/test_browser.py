@@ -71,6 +71,18 @@ class BrowserTests(unittest.TestCase):
         expect(page.locator("#right")).to_have_attribute("aria-pressed", "true")
         page.click("#left")
         expect(page.locator("#left")).to_have_attribute("aria-pressed", "true")
+        for side, other in (("left", "right"), ("right", "left")):
+            page.click("#" + side)
+            for finger in ("thumb", "index", "middle", "ring", "pinky"):
+                moved = act(
+                    lambda cmd, digit=finger: digit in cmd.get("fingers", {}),
+                    lambda digit=finger: page.press("#" + digit, "ArrowRight"),
+                )
+                self.assertAlmostEqual(moved["controls"][side]["fingers"][finger], 0.01)
+                self.assertEqual(moved["controls"][other]["closure"], 0)
+            act(lambda cmd: cmd.get("grip") == 1, lambda: page.press("#closure", "Home"))
+            expect(page.locator("#thumb")).to_have_value("0")
+        page.click("#left")
         xy = act(lambda cmd: "move" in cmd, lambda: page.press("#xy", "ArrowLeft"))
         self.assertLess(xy["tips"]["left"][0], initial["tips"]["left"][0])
         self.assertEqual(xy["tips"]["right"], initial["tips"]["right"])
@@ -139,12 +151,14 @@ class BrowserTests(unittest.TestCase):
             for width in (1440, 1024, 390):
                 page.set_viewport_size({"width": width, "height": 720})
                 self.assertTrue(toolbar.evaluate("bar => bar.scrollWidth <= bar.clientWidth"))
-                self.assertTrue(toolbar.evaluate("""bar => [...bar.querySelectorAll('select')].every(s => {
+                self.assertTrue(
+                    toolbar.evaluate("""bar => [...bar.querySelectorAll('select')].every(s => {
                     const box = s.getBoundingClientRect()
                     const arrow = s.nextElementSibling.getBoundingClientRect()
                     return box.right - arrow.right >= 8 &&
                         Math.abs((box.top + box.bottom - arrow.top - arrow.bottom) / 2) < 1
-                })"""))
+                })""")
+                )
         self.assertEqual(errors, [])
 
     def check_panel_fit(self, page):
@@ -272,22 +286,56 @@ class HDTests(unittest.TestCase):
         expect(button).to_be_visible()
         button.evaluate("(b) => { for (let i=0; i<24; i++) b.click() }")
         final = wait_until(
-            lambda f: math.dist(origin[:2], f["q"][:2]) > 0.15
-            and not f["controls"]["body"]["walking"]
+            lambda f: math.dist(origin[:2], f["q"][:2]) > 0.15 and not f["controls"]["body"]["walking"]
         )
         expect(page.locator("#gaitStatus")).to_have_text("Both feet", timeout=30000)
         page.click("#right")
         for closed in (True, False):
             page.click("#toggleHand")
-            wait_until(lambda f: abs(f["controls"]["right"]["closure"] - int(closed)) < 0.01)
+            wait_until(
+                lambda f, value=int(closed): abs(f["controls"]["right"]["closure"] - value) < 0.01
+            )
         moved = math.dist(origin[:2], final["q"][:2])
         self.assertAlmostEqual(moved, 0.1536, places=4)
         self.assertFalse(final["controls"]["body"]["blocked"])
         self.assertEqual(final["controls"]["body"]["support"], "both")
-        self.assertTrue(page.eval_on_selector("#viewport", """canvas => {
+        self.assertTrue(
+            page.eval_on_selector(
+                "#viewport",
+                """canvas => {
             const gl = canvas.getContext('webgl2')
             return !gl.isContextLost() && gl.getError() === gl.NO_ERROR
-        }"""))
+        }""",
+            )
+        )
+        # Operate the scene through the normal controls with G1 still present.
+        fixture, material = {
+            "018": ("faucet", "sponge"),
+            "070": ("tap", "runner"),
+            "103": ("entry_switch", "dry_sponge"),
+        }[scene]
+        page.select_option("#fixtures", fixture)
+        page.click("#locateFixture")
+        page.click("#actuate")
+        wait_until(lambda f: f["switches"][fixture] and not f["actuating"])
+        if scene != "103":
+            self.assertGreater(frame()["water"][fixture]["flow_lpm"], 5)
+        page.click("#actuate")
+        wait_until(lambda f: not f["switches"][fixture] and not f["actuating"])
+        if scene != "103":
+            self.assertEqual(frame()["water"][fixture]["flow_lpm"], 0)
+        page.select_option("#object", material)
+        page.click("#focus")
+        wait_until(lambda f: material in f["flex"])
+        rect = page.locator("#viewport").bounding_box()
+        x, y = rect["x"] + rect["width"] / 2, rect["y"] + rect["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        try:
+            page.mouse.move(x + 16, y - 35, steps=6)
+            wait_until(lambda f: sim.deform.pull is not None and sim.deform.pull[0] == material)
+        finally:
+            page.mouse.up()
         page.click("#remove")
         expect(page.locator("#recommended")).to_be_visible(timeout=30000)
         self.assertEqual(errors, [])
@@ -304,3 +352,38 @@ class HDTests(unittest.TestCase):
 
     def test_compact(self):
         self.check_scene("018", "tissue", compact=True)
+
+    def test_coffee_cup(self):
+        """Check the actual browser volume readout, including packet transport."""
+        page = self.browser.new_page(viewport={"width": 1440, "height": 920})
+        self.addCleanup(page.close)
+        errors = []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.set_default_timeout(90000)
+        page.goto(f"http://127.0.0.1:{self.server.server_port}/?lang=en#018")
+        page.select_option("#fixtures", "coffee_maker")
+        page.click("#locateFixture")
+        page.click("#actuate")
+        page.wait_for_function("()=>parseInt(document.querySelector('#volume').value)>3")
+        page.click("#actuate")
+        page.wait_for_timeout(900)
+        page.select_option("#object", "coffee_cup")
+        page.click("#focus")
+        box = page.locator("#viewport").bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.wait_for_timeout(300)
+        for _ in range(9):
+            page.mouse.wheel(0, -100)
+        page.wait_for_timeout(1100)
+        page.mouse.move(x + 140, y - 300, steps=14)
+        page.wait_for_timeout(800)
+        self.assertGreater(int(page.locator("#volume").text_content().split()[0]), 0)
+        page.keyboard.down("Alt")
+        for _ in range(14):
+            page.mouse.wheel(0, 100)
+        page.keyboard.up("Alt")
+        page.wait_for_function("()=>document.querySelector('#volume').value==='0 mL'", timeout=15000)
+        page.mouse.up()
+        self.assertEqual(errors, [])

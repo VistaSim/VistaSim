@@ -174,7 +174,7 @@ class Gait:
             raise Blocked("limit")
 
     def contacts(self, data):
-        tags = self.tags[data.contact.geom]
+        tags = np.where(data.contact.geom < 0, OBSTACLE, self.tags[data.contact.geom])
         return tags[:, 0] | tags[:, 1]
 
     def validate(self, sim, q, swing):

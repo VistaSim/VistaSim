@@ -2,6 +2,7 @@ import { icon } from './icons.js'
 
 const $ = id => document.getElementById(id)
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n))
+const digits = ['thumb','index','middle','ring','pinky']
 const deg = 180 / Math.PI
 const axes = ['roll','pitch','yaw']
 // Slider ID, body command, display units per SI unit, maximum change per tick.
@@ -16,6 +17,7 @@ function markup(t, demo) {
   const range = (id, label, min, max, value) => `
     <label class="control-line"><span>${label}<output id="${id}Value" for="${id}"></output></span>
     <input id="${id}" aria-label="${label}" type="range" min="${min}" max="${max}" value="${value}"></label>`
+  const names = [t('Thumb','拇指'), t('Index finger','食指'), t('Middle finger','中指'), t('Ring finger','无名指'), t('Little finger','小指')]
   const drive = [
     ['arrowleft','←',t('Turn left','左转')],['w','W',t('Forward','前进')],['arrowright','→',t('Turn right','右转')],
     ['a','A',t('Step left','左跨')],['s','S',t('Back','后退')],['d','D',t('Step right','右跨')],
@@ -24,13 +26,13 @@ function markup(t, demo) {
   const pad = t('Hand position. Drag or use arrows to move in X and Y.','手部位置。拖动或用方向键调整 X 和 Y。')
   return `
     <div class="tele-head">
-      <h2>${icon('cube',21)}${t('Teleoperation','遥操作')}</h2>
-      <button id="home" title="${home}" aria-label="${home}">${icon('refresh',18)}</button>
-    </div>
-    <div class="tele-tabs" role="group" aria-label="${t('Robot part','控制部位')}">
-      <button id="body">${t('Body','身体')}</button>
-      <button id="left">${t('Left arm','左臂')}</button>
-      <button id="right">${t('Right arm','右臂')}</button>
+      <h2><button id="foldTeleop" aria-expanded="true" title="${t('Collapse or expand controls','收起或展开控制面板')}">${icon('cube',21)}${t('Teleoperation','遥操作')}</button></h2>
+      <div class="tele-tabs" role="group" aria-label="${t('Robot part','控制部位')}">
+        <button id="body">${t('Body','身体')}</button>
+        <button id="left">${t('Left arm','左臂')}</button>
+        <button id="right">${t('Right arm','右臂')}</button>
+      </div>
+      <button id="home" title="${home}" aria-label="${home}">${icon('refresh',17)}</button>
     </div>
     <div id="armControls">
       <div class="arm-grid">
@@ -51,12 +53,20 @@ function markup(t, demo) {
           ${range('pitch', t('Pitch','俯仰'),-92,92,0)}
           ${range('yaw', t('Yaw','偏航'),-92,92,0)}
         </div>
+        <div class="finger-control">
+          <div class="tele-label">${t('Fingers','手指')}</div>
+          <div class="finger-row">
+            <canvas id="handView" width="180" height="200" aria-hidden="true"></canvas>
+            <div class="digits">${digits.map((id,i)=>`
+              <label title="${names[i]}">
+                <span aria-hidden="true">${'TIMRL'[i]}</span>
+                <input id="${id}" aria-label="${names[i]}" type="range" min="0" max="100" value="0">
+              </label>`).join('')}
+            </div>
+          </div>
+        </div>
       </div>
       <div class="closure">${range('closure', t('Hand closure','手指闭合度'),0,100,0)}</div>
-      <div class="tele-actions">
-        <button id="motion">${demo ? t('Pick & place','抓取与放置') : t('Focus hand','定位手部')}</button>
-        <button id="toggleHand"></button>
-      </div>
     </div>
     <div id="bodyControls" hidden>
       <div class="tele-label">${t('Walk & turn','行走与转向')}<small id="gaitStatus" role="status"></small></div>
@@ -75,15 +85,21 @@ function markup(t, demo) {
       </div>
     </div>
     <div id="contacts" role="status" hidden></div>
-    <details name="tele-adjust" class="fine"><summary>${t('Fine adjustment','精细调节')}<span id="coordinates"></span></summary>
-      <div class="jog" id="jog"></div>
-    </details>
-    <details name="tele-adjust" class="joints"><summary>${t('Joint control','关节控制')}</summary>
-      <div class="joint-row">
-        <select id="joint" aria-label="${t('Robot joint','机器人关节')}"></select>
-        <div id="articulate"></div>
+    <div class="tele-footer">
+      <div class="tele-actions">
+        <button id="motion">${demo ? t('Pick & place','抓取与放置') : t('Focus hand','定位手部')}</button>
+        <button id="toggleHand"></button>
       </div>
-    </details>`
+      <details name="tele-adjust" class="fine"><summary>${t('Fine adjustment','精细调节')}<span id="coordinates"></span></summary>
+        <div class="jog" id="jog"></div>
+      </details>
+      <details name="tele-adjust" class="joints"><summary>${t('Joint control','关节控制')}</summary>
+        <div class="joint-row">
+          <select id="joint" aria-label="${t('Robot joint','机器人关节')}"></select>
+          <div id="articulate"></div>
+        </div>
+      </details>
+    </div>`
 }
 
 // Coordinates are measured from the robot base, even after translation or yaw.
@@ -93,7 +109,7 @@ function localTip(f, side) {
   return [c*(px-x)+s*(py-y), c*(py-y)-s*(px-x), z-f.controls.body.floorZ]
 }
 
-export function teleop({t, demo, wake, cancel, home, action}) {
+export function teleop({t, demo, wake, cancel, home, action, redraw}) {
   $('panel').innerHTML = markup(t, demo)
   let frame, side = 'right', tab = side, pointer, target = {}
   const support = {
@@ -116,7 +132,8 @@ export function teleop({t, demo, wake, cancel, home, action}) {
     const input = $(id)
     input.value = Math.round(value)
     const label = id==='driveSpeed' ? (value/100).toFixed(2)+' m/s' : input.value+suffix
-    $(id+'Value').textContent = label
+    const output = $(id+'Value')
+    if (output) output.textContent = label
     input.style.setProperty('--fill', ((input.value-input.min)/(input.max-input.min)*100)+'%')
     input.setAttribute('aria-valuetext',label)
   }
@@ -158,6 +175,7 @@ export function teleop({t, demo, wake, cancel, home, action}) {
     if (gait.textContent!==message) gait.textContent=message
     gait.classList.toggle('moving',body.walking)
     gait.classList.toggle('blocked',!!body.blocked || body.support==='none')
+    for (const id of digits) paint(id,100*(target[id] ?? hand.fingers[id]),'%')
     const closure=target.closure ?? hand.closure
     paint('closure',100*closure,'%')
     $('toggleHand').textContent=hand.contacts.length ? t('Release','松手') :
@@ -168,6 +186,9 @@ export function teleop({t, demo, wake, cancel, home, action}) {
   // Bound unsuccessful IK attempts at the edge of the workspace.
   function aim(values) {
     cancel()
+    if ('closure' in values) {
+      for (const id of digits) delete target[id]
+    } else if (digits.some(id=>id in values)) delete target.closure
     Object.assign(target,values)
     if (values.xy || values.z!==undefined) {
       target.budget=55
@@ -205,6 +226,12 @@ export function teleop({t, demo, wake, cancel, home, action}) {
     if (axes.some(id=>id in target))
       cmd.wrist=axes.map((id,i)=>id in target ? approach(id,hand.wrist[i],.10) : hand.wrist[i])
     if ('closure' in target) cmd.grip=1-approach('closure',hand.closure,.12)
+    for (const id of digits) {
+      if (id in target) {
+        cmd.fingers ??= {}
+        cmd.fingers[id]=approach(id,hand.fingers[id],.12)
+      }
+    }
     for (const [id,key,,step] of posture) {
       if (!(id in target)) continue
       const current=frame.controls.body[key]
@@ -226,13 +253,16 @@ export function teleop({t, demo, wake, cancel, home, action}) {
     cancel()
     stop()
     tab=name
+    $('foldTeleop').setAttribute('aria-expanded','true')
     if (tab!=='body') side=tab
     for (const key of ['body','left','right'])
       $(key).setAttribute('aria-pressed',String(key===tab))
     if (tab==='body') $('panel').querySelector('.fine').open=false
     $('armControls').hidden=tab==='body'
     $('bodyControls').hidden=tab!=='body'
+    $('panel').querySelector('.tele-actions').hidden=tab==='body'
     update(frame)
+    redraw()
   }
   function xyAt(e) {
     const rect=pad.getBoundingClientRect()
@@ -265,7 +295,7 @@ export function teleop({t, demo, wake, cancel, home, action}) {
   for(const id of axes) $(id).oninput=()=>aim({[id]:$(id).valueAsNumber/deg})
   for(const [id,,scale] of posture) $(id).oninput=()=>aim({[id]:$(id).valueAsNumber/scale})
   $('height').oninput=()=>aim({z:$('height').valueAsNumber/1000})
-  $('closure').oninput=()=>aim({closure:$('closure').valueAsNumber/100})
+  for (const id of ['closure',...digits]) $(id).oninput=()=>aim({[id]:$(id).valueAsNumber/100})
   function shouldOpen() {
     return frame.controls[side].contacts.length || $('closure').valueAsNumber>50 ||
       (frame.limited?.[side] && $('closure').valueAsNumber>0)
@@ -274,6 +304,11 @@ export function teleop({t, demo, wake, cancel, home, action}) {
   $('upright').onclick=()=>aim({lean:0,twist:0,waistRoll:0,crouch:0})
   $('driveSpeed').oninput=()=>paint('driveSpeed',$('driveSpeed').valueAsNumber)
   $('driveSpeed').oninput()
+  $('foldTeleop').onclick=()=>{
+    const expanded=$('foldTeleop').getAttribute('aria-expanded')==='true'
+    $('foldTeleop').setAttribute('aria-expanded',String(!expanded))
+    redraw()
+  }
   $('home').onclick=home
   $('motion').onclick=action
   select(tab)

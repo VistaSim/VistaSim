@@ -94,6 +94,10 @@ export function loading() {
 }
 export async function fullscreen() {
   if (document.fullscreenElement) return document.exitFullscreen()
-  if ($('stage').requestFullscreen) return $('stage').requestFullscreen()
-  $('stage').classList.toggle('theater')
+  const desk = $('stage').closest('.desk')
+  const target = desk?.querySelector('#panel:not([hidden])') && matchMedia('(min-width:901px)').matches ? desk : $('stage')
+  if (target.requestFullscreen) return target.requestFullscreen()
+  const theater = document.querySelector('.theater')
+  if (theater) theater.classList.remove('theater')
+  else target.classList.add('theater')
 }

@@ -6,6 +6,9 @@ $('app').innerHTML = layout()
 bindShell(false, {
   rows:[
     [t('Drag', '拖动'),t('Drag an object to move it. Hold Shift to orbit over an object.', '拖动物体可移动它。按住 Shift 在物体上拖动可旋转视角。')],
+    [t('Materials','柔性物体'),t('Choose a towel, sponge or cable and click Focus. Drag the surface and scroll to change depth.', '选择毛巾、海绵或线缆并点击定位。拖动表面，滚轮调整深度。')],
+    [t('Fixtures','场景装置'),t('Choose a fixture in the viewport, then focus or operate it. Estimated water flow follows valve travel.', '在视窗里选择装置，定位并操作。水流量由阀门行程估算。')],
+    [t('Pour','倒水'),t('Hold Alt / Option and scroll while dragging an open cup or bowl to tilt it. Select a vessel to monitor its estimated contents.', '拖动杯或碗时，按住 Alt / Option 滚动滚轮使其倾斜。可在装置栏选择容器查看估算水量。')],
     ['W A S D', t('Walk or sidestep in Follow view. Move the camera in Orbit view.', '跟随视角下前后行走或侧步，全景视角下移动相机。')],
     ['↑ ↓ ← →', t('Lean or turn in Follow view. Look around in Orbit view.', '跟随视角下弯腰或转向，全景视角下转动相机。')],
     ['Q / E · R · F',t('Lower or raise camera, reset view, toggle fullscreen.', '下降或升高相机、重置视角、切换全屏。')],

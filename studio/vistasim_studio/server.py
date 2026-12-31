@@ -49,6 +49,9 @@ class Server(ThreadingHTTPServer):
             session = {
                 "token": token,
                 "movable": sorted(sim.movable),
+                "parts": sim.inventory.parts,
+                "fixtures": sim.inventory.actions,
+                "plumbing": sim.plumbing,
                 "views": sim.views,
                 "start": sim.start,
                 "reference": sim.reference,
@@ -148,6 +151,9 @@ class Handler(BaseHTTPRequestHandler):
                     raise FileNotFoundError
             mime = mimetypes.guess_type(name)[0] or "application/octet-stream"
             self.respond(200, mime, payload)
+        except (ConnectionResetError, BrokenPipeError):
+            # Navigation or a closed tab can cancel an in-flight HD texture.
+            return
         except (KeyError, FileNotFoundError, ValueError):
             self.send_error(404)
 

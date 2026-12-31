@@ -1,8 +1,10 @@
 import * as T from 'three'
+import { bindMaterials, fixtureControls } from './src/materials.js'
 import { Room } from './render/room.js'
 import { cad } from './render/cad.js'
 import { workbench } from './workbench.js'
 import { walkingStart } from './src/starts.js'
+import { handPreview } from './src/hand.js'
 import { teleop } from './src/teleop.js'
 
 const el = id => document.getElementById(id)
@@ -179,12 +181,6 @@ async function start() {
   if (demo) workbench(room)
   else await room.load(selected.key)
   const navigate = setupViews(room,session,demo)
-  const initial = Object.entries(room.roots).map(([key,node]) => [key,node.position.clone(),node.quaternion.clone()])
-  const movable = new Set(session.movable.filter(key=>Object.hasOwn(room.roots,key)))
-  const object = el('object')
-  for (const key of movable) object.add(new Option(key.replaceAll('_',' '),key))
-  el('count').textContent = movable.size+t(' movable',' 件可动')
-  if (!movable.size) object.disabled = el('focus').disabled = el('place').disabled = true
   const center = () => new T.Box3().setFromObject(room.roots[object.value]).getCenter(vec())
   function focus(target,distance,view=null) {
     const dir = view || camera.position.clone().sub(controls.target).normalize()
@@ -195,9 +191,22 @@ async function start() {
   }
   el('focus').onclick = () => {
     const bounds = new T.Box3().setFromObject(room.roots[object.value])
-    focus(bounds.getCenter(vec()),Math.max(.43,bounds.getSize(vec()).length()*1.42))
+    const p = bounds.getCenter(vec()), size = bounds.getSize(vec())
+    if (session.parts[object.value]?.model) {
+      // A hanging cloth and a floor mat need different approach directions.
+      const axis = ['x','y','z'].sort((a,b)=>size[a]-size[b])[0]
+      const normal = vec(0,0,.18)
+      normal[axis] = axis==='z' || camera.position[axis]>p[axis] ? 1 : -1
+      if (axis==='z') normal.y = -.15
+      normal.normalize()
+      const distance = Math.max(.38,Math.min(1.5,size.length()*1.1))
+      const test = new T.Raycaster(p,normal,.01,distance)
+      const hit = test.intersectObjects(room.surfaces,false).find(h=>h.object.visible &&
+        (h.object.userData.interactionKey || h.object.userData.key)!==object.value)
+      focus(p,hit ? Math.max(.12,hit.distance-.05) : distance,normal)
+    } else focus(p,Math.max(.43,size.length()*1.42))
   }
-  let dirty = true
+  let dirty = true, drawHand
   function redraw() { dirty = true; room.hd?.plan?.() }
   controls.addEventListener('change',redraw)
   new ResizeObserver(redraw).observe(canvas)
@@ -216,6 +225,7 @@ async function start() {
     prev = time
     if (dirty) {
       dirty = false
+      drawHand?.()
       if (sensors) sensors.render()
       else room.render(camera)
     }
@@ -226,6 +236,13 @@ async function start() {
     const { fitted } = await import('./fitted.js')
     await fitted(room,selected.key,combined ? redraw : null)
   }
+  const applyMaterials = !demo && !preview ? bindMaterials(T,room,session) : null
+  const initial = Object.entries(room.roots).map(([key,node]) => [key,node.position.clone(),node.quaternion.clone()])
+  const movable = new Set(session.movable.filter(key=>Object.hasOwn(room.roots,key)))
+  const object = el('object')
+  for (const key of movable) object.add(new Option(key.replaceAll('_',' '),key))
+  el('count').textContent = movable.size+t(' movable',' 件可动')
+  if (!movable.size) object.disabled = el('focus').disabled = el('place').disabled = true
   if (preview) {
     el('hint').textContent = t('Fitted light · Return to interaction to move objects and robots.','拟合光照 · 点击返回交互后可以移动物体、控制机器人。')
     el('placement').hidden=el('reset').hidden=true
@@ -233,7 +250,7 @@ async function start() {
     if (!studio) el('help').firstElementChild.textContent = 'Drag to orbit'
     el('health').textContent = t('Reference','参考视图')
   } else {
-    await interaction(room,session,movable,demo,initial,center,focus,redraw)
+    drawHand = await interaction(room,session,movable,demo,initial,center,focus,redraw,applyMaterials)
     el('health').textContent = combined ? 'HD · MuJoCo' : 'MuJoCo'
   }
   room.render(camera)
@@ -242,7 +259,7 @@ async function start() {
   requestAnimationFrame(animate)
 }
 
-async function interaction(room,session,movable,demo,initial,center,focus,redraw) {
+async function interaction(room,session,movable,demo,initial,center,focus,redraw,applyMaterials) {
   const {orbit:camera,controls} = room
   const object = el('object')
 
@@ -250,7 +267,7 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
   const recommended = el('recommended')
   let frame, bot, hold, drag, activeKey, busy=false, settle=0, queue=[], playback=[], played=false
   const panel = teleop({
-    t, demo, wake:pump, cancel:cancelMotion, home:()=>restart('home'),
+    t, demo, redraw, wake:pump, cancel:cancelMotion, home:()=>restart('home'),
     action:()=> {
       if (demo) play()
       else {
@@ -258,6 +275,17 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
         focus(vec(...frame.tips[panel.side]),.54)
       }
     }
+  })
+  const fixtures = fixtureControls(session,t,object,enqueue,(key,button)=>{
+    sensors?.orbit()
+    const node = room.roots[key] || room.roots[button]
+    if (!node) return
+    const box = new T.Box3().setFromObject(node)
+    const target = box.getCenter(vec())
+    const dir = camera.position.clone().sub(target).normalize()
+    dir.z = Math.max(.25,dir.z)
+    dir.normalize()
+    focus(target,Math.max(.65,box.getSize(vec()).length()*1.8),dir)
   })
   async function display(f) {
     if (f.model!==frame?.model || !frame) {
@@ -296,6 +324,8 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
     if (f.robot) {
       for (const [key,value] of Object.entries(f.robot)) moveNode(room.nodes[key],value)
     }
+    applyMaterials?.(f)
+    fixtures?.update(f)
     if (room.render107Enabled && (frame || f.robot)) room.refreshAfterMotion()
     frame = f
     sensors?.update(f)
@@ -314,10 +344,12 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
     try {
       while (true) {
         const driver = hold
-        const cmd = queue.shift() || (drag ? {drag:{key:drag.key,target:drag.target.toArray(),local:drag.local}} :
+        const cmd = queue.shift() || (drag ? {drag:{key:drag.key,target:drag.target.toArray(),local:drag.local,tilt:drag.tilt,point:drag.origin.toArray(),material:drag.material}} :
           hold ? hold() : playback.shift() || panel.next())
         // A released key can leave a foot in the air beyond the object settling period.
-        if (!cmd && settle<=0 && !frame.controls?.body.walking) break
+        const flowing = Object.values(frame.water).some(w=>w.flow_lpm>0)
+        if (flowing || frame.hydraulics?.spilling) settle = Math.max(settle,40)
+        if (!cmd && settle<=0 && !frame.controls?.body.walking && !frame.actuating) break
         if (!cmd) settle=Math.max(0,settle-1)
         else if (!cmd.op) settle = Math.max(settle,10)
         const since = performance.now()
@@ -414,7 +446,7 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
     place(pose)
   }
   object.onchange = () => {
-    if (frame.robot) { stop();enqueue({op:'select',key:object.value},14) }
+    if (frame.robot || session.parts[object.value]?.model) { stop();enqueue({op:'select',key:object.value},14) }
   }
   function button(parent,label,title,action) {
     const b = document.createElement('button')
@@ -503,15 +535,16 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
     if (e.button!==0 || e.shiftKey) return
     pointer(e)
     const hit = ray.intersectObjects(room.surfaces,false).find(h=>h.object.visible)
-    const key = hit?.object.userData.key
+    const key = hit?.object.userData.interactionKey || hit?.object.userData.key
     if (!movable.has(key) || (sensors && !controls.enabled)) return
     e.stopImmediatePropagation()
     stop()
     canvas.setPointerCapture(e.pointerId)
     controls.enabled=false
     object.value=key
+    fixtures?.follow(key)
     const target = hit.point.clone()
-    drag={key,target,origin:hit.point,local:room.roots[key].worldToLocal(target.clone()).toArray(),
+    drag={key,target,origin:hit.point,material:hit.object.userData.materialHit?.(hit),local:room.roots[key].worldToLocal(target.clone()).toArray(),
           normal:camera.getWorldDirection(vec()),depth:0}
     pump()
   },true)
@@ -527,11 +560,22 @@ async function interaction(room,session,movable,demo,initial,center,focus,redraw
     if (!drag) return
     e.preventDefault()
     e.stopImmediatePropagation()
+    if (e.altKey && Object.values(session.plumbing.vessels||{}).some(v=>v.body===drag.key)) {
+      drag.angle=T.MathUtils.clamp((drag.angle||0)+Math.sign(e.deltaY)*.15,-2.35,2.35)
+      const axis=drag.normal.clone().setZ(0)
+      if(axis.lengthSq()<.001) axis.set(0,1,0)
+      drag.tilt=axis.normalize().multiplyScalar(drag.angle).toArray()
+      return
+    }
     drag.depth+=Math.sign(e.deltaY)*.03
     dragTo(e)
   },{capture:true,passive:false})
   for (const name of ['pointerup','pointercancel','lostpointercapture'])
     canvas.addEventListener(name,()=>{if (drag) stop()},true)
+  const previewHand = handPreview(el('handView'),room.renderer)
+  return () => {
+    if (frame?.robot) previewHand(bot.nodes,panel.side,Object.values(frame.controls[panel.side].fingers).join(','))
+  }
 }
 
 start().catch(fail)

@@ -12,4 +12,4 @@ export function changeLanguage() {
   url.searchParams.set('lang', locale)
   location.replace(url.toString())
 }
-export const cameraNames = [t('Head', '头部'), t('Left wrist', '左腕'), t('Right wrist', '右腕')]
+export const cameraNames = [t('Head Camera', '头部相机'), t('Left Wrist', '左腕'), t('Right Wrist', '右腕')]

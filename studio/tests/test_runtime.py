@@ -111,6 +111,23 @@ class SimulationTests(unittest.TestCase):
             sim.tick({"side": side, "grip": 1})
             np.testing.assert_allclose(sim.data.qpos[fingers], 0)
 
+    def test_finger_isolation_and_whole_hand(self):
+        sim = self.sim
+        for side, other in (("left", "right"), ("right", "left")):
+            sim.home()
+            for digit in ("thumb", "index", "middle", "ring", "pinky"):
+                before = sim.data.qpos.copy()
+                frame = sim.tick({"side": side, "fingers": {digit: 0.8}})
+                actual = frame["controls"][side]["fingers"]
+                self.assertAlmostEqual(actual[digit], 0.8)
+                self.assertEqual(frame["controls"][other]["closure"], 0)
+                changed = [sim.model.joint(i).name for i in sim.drive if sim.data.qpos[i] != before[i]]
+                self.assertEqual(len(changed), 3 if digit == "thumb" else 2)
+                self.assertTrue(all(name.startswith(f"{side}_{digit}_") for name in changed))
+            self.assertAlmostEqual(frame["controls"][side]["closure"], 0.8)
+            released = sim.tick({"side": side, "grip": 1})
+            self.assertFalse(any(released["controls"][side]["fingers"].values()))
+
     def test_limits_and_relative_joints(self):
         sim = self.sim
         initial = sim.frame()
@@ -154,6 +171,12 @@ class SimulationTests(unittest.TestCase):
             {"base": [0.01, 0, 0], "wrist": [0, float("nan"), 0]},
             {"lean": float("inf")},
             {"grip": 2},
+            {"fingers": {"index": -0.2}},
+            {"fingers": {"thumb": 1.1}},
+            {"fingers": {"middle": float("nan")}},
+            {"fingers": {"wrong": 0.4}},
+            {"fingers": [0.6]},
+            {"fingers": {"ring": 0.4}, "grip": 0},
             {"base": [float("nan"), 0, 0]},
             {"joint": -1, "angle": 0.01},
             {"drag": {"key": "floor", "target": [0, 0, 0]}},
