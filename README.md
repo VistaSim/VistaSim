@@ -11,11 +11,11 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-**VistaSim** turns video and RGB-D captures of real spaces into editable 3D environments for physical AI. Researchers can rearrange objects, change the lighting, and test how a robot performs the same task under different conditions.
-
-![VistaSim research demonstrations in a lab, an inspection facility, a café, an assembly station, an office, and a sorting facility](./docs/images/applications.webp)
+https://github.com/user-attachments/assets/8f79883a-aa09-40a1-a83e-fdd9e58c530b
 
 <p align="center"><sub>Research demonstrations from the VistaSim project. The first release includes Studio and its browser UI for the Unitree G1.</sub></p>
+
+**VistaSim** turns video and RGB-D captures of real spaces into editable 3D environments for physical AI. Researchers can rearrange objects, change the lighting, and test how a robot performs the same task under different conditions.
 
 ## Try VistaSim Studio
 
