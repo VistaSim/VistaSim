@@ -12,7 +12,7 @@
   <meta property="og:image" content="./images/social.jpg">
   <meta property="og:type" content="website">
   <link rel="preload" as="image" fetchpriority="high" href="images/hero.webp">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <link rel="stylesheet" href="reconstruction.css?v=7">
   <!-- <link rel="stylesheet" href="code-rendering.css?v=9"> -->
   <link rel="stylesheet" href="section-nav.css?v=3">
@@ -451,11 +451,11 @@
           <thead>
             <tr>
               <th scope="col">Agent</th>
-              <th scope="col"><abbr title="Target initially visible">Easy</abbr> ↑</th>
-              <th scope="col"><abbr title="Target requires search">Hard</abbr> ↑</th>
-              <th scope="col">All tasks ↑</th>
-              <th scope="col">Goals met ↑</th>
-              <th scope="col">False done ↓</th>
+              <th scope="col"><abbr title="The target is visible at the start">Easy</abbr> ↑</th>
+              <th scope="col"><abbr title="The robot must search for an object or its destination outside the initial view">Hard</abbr> ↑</th>
+              <th scope="col"><abbr title="Share of tasks with all goals satisfied at the end">All tasks</abbr> ↑</th>
+              <th scope="col"><abbr title="Share of individual goals satisfied at the end">Goals met</abbr> ↑</th>
+              <th scope="col"><abbr title="Share of completion claims rejected by the verifier">False done</abbr> ↓</th>
             </tr>
           </thead>
           <tbody>
@@ -485,7 +485,12 @@
             </tr>
           </tbody>
         </table>
-        <p id="agent-note">Agents see the target at the start of easy tasks and must search for it in hard tasks. A task succeeds only if all goals hold at the end. Across agents, the verifier rejected <strong>12.1% to 30.6%</strong> of completion claims (false done).</p>
+        <dl id="agent-note">
+          <dt>Easy</dt>
+          <dd>The pink cup is already in view. Move it at least 15 cm and leave it on the table.</dd>
+          <dt>Hard</dt>
+          <dd>The same cup starts out of view. Find it, put it in the top drawer, and leave the drawer at least 55% open.</dd>
+        </dl>
       </div>
     </section>
     <section class="block wide" id="applications" aria-labelledby="apps-title">

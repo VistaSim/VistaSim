@@ -387,7 +387,10 @@ h1 { font-size: inherit; font-weight: 400; text-shadow: 0 2px 15px #0003; }
 .metric-scroll strong { font-weight: 600; color: var(--ink); }
 .metric-scroll .ours { --row: #1e130e; color: #f6e7df; }
 .metric-scroll .ours strong { color: #ffac82; font-weight: 700; }
-.metric-scroll p { margin-top: 12px; font-size: 14px; line-height: 1.55; }
+.metric-scroll :is(p, dl) { margin: 12px 0 0; font-size: 14px; line-height: 1.55; }
+#agent-note { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+#agent-note dt { color: var(--ink); font-weight: 600; }
+#agent-note dd { margin: 0; }
 .agent-results td small {
   display: inline-block; min-width: 7ch; text-align: right; color: var(--muted); font-size: .8em;
 }
@@ -402,7 +405,7 @@ h1 { font-size: inherit; font-weight: 400; text-shadow: 0 2px 15px #0003; }
 @media (max-width: 920px) {
   #results { max-width: 680px; }
   #results h2 { font-size: min(23px, 5.4vw); letter-spacing: .1em; }
-  .metric-heading p, .metric-scroll p { font-size: clamp(12px, 3.2vw, 13px); }
+  .metric-heading p, .metric-scroll :is(p, dl) { font-size: clamp(12px, 3.2vw, 13px); }
   .metric-scroll table + table { margin-top: 24px; }
   .metric-scroll th:first-child { width: 25%; white-space: normal; overflow-wrap: anywhere; }
   .metric-scroll thead th { white-space: normal; text-wrap: balance; }
