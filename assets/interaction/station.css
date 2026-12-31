@@ -1,0 +1,137 @@
+body { margin: 0; background: black; color: #ccc; font: 15px/1.5 system-ui, sans-serif; }
+#vistasim-espresso { position: relative; }
+#vistasim-espresso[aria-busy=true] .work { visibility: hidden; }
+#vistasim-espresso .message {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  padding: 18px; border-radius: 10px; background: #151516; text-align: center;
+}
+#vistasim-espresso .message a { color: #ffa572; }
+#vistasim-espresso{--ap:#ff955c;--line:#ffffff21;--soft:#b9b9bc;background:#000;color:#f3f3f3;border-radius:13px;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;container-type:inline-size;user-select:none;-webkit-user-select:none;color-scheme:dark}
+#vistasim-espresso *{box-sizing:border-box}
+#vistasim-espresso .work{--pad-size:clamp(108px,12.2cqw,120px);--arm-gap:12px;display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,30cqw,290px);gap:12px}
+#vistasim-espresso .view{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;background:#292725;min-height:0}
+#vistasim-espresso canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:crosshair}
+#vistasim-espresso .panel{display:flex;flex-direction:column;gap:12px;background:#151516;border-radius:10px;border:1px solid #28282a;padding:14px;min-width:0}
+#vistasim-espresso svg{width:16px;height:16px;display:block;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;fill:none}
+#vistasim-espresso .bar,#vistasim-espresso .panelTitle,#vistasim-espresso .side,#vistasim-espresso .keys,#vistasim-espresso .grip .ctitle,#vistasim-espresso .rline,#vistasim-espresso .aimTitle{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#vistasim-espresso .panelTitle{font-size:16px;letter-spacing:-.015em;font-weight:500}
+#vistasim-espresso .panelTitle svg{width:21px;height:21px}
+#vistasim-espresso button{display:flex;justify-content:center;align-items:center;gap:6px;color:#d8d8db;background:#29292b;border:none;appearance:none;cursor:pointer;line-height:1;font-family:inherit;font-size:13px;padding:0 9px;border-radius:6px;min-height:34px;transition:background .14s;touch-action:manipulation}
+#vistasim-espresso button:enabled:hover{background:#3b3b40;color:white}
+#vistasim-espresso button:focus-visible,#vistasim-espresso input:focus-visible{outline:2px solid var(--ap);outline-offset:3px}
+#vistasim-espresso .reset{padding:0;min-height:28px;width:30px;background:transparent}
+#vistasim-espresso .tabs{display:grid;grid-template-columns:.74fr 1fr 1.1fr;background:#29292b;border-radius:7px;padding:3px;gap:2px}
+#vistasim-espresso .tabs button{min-height:32px;font-size:13px;font-weight:400;padding:0 2px;white-space:nowrap}
+#vistasim-espresso .tabs button[aria-pressed=true]{background:#eee;color:#111;font-weight:500}
+#vistasim-espresso [hidden]{display:none!important}
+#vistasim-espresso .padgrid{display:grid;grid-template-columns:calc(var(--pad-size) + 26px) minmax(0,1fr);gap:14px}
+#vistasim-espresso .padgrid>div{display:grid;grid-template-rows:20px var(--pad-size);gap:6px;min-width:0}
+#vistasim-espresso .ctitle{font-size:13px;font-weight:500;line-height:20px}
+#vistasim-espresso output,#vistasim-espresso .units{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:#cacacd;font-variant-numeric:tabular-nums}
+#vistasim-espresso .side{display:grid;grid-template-columns:var(--pad-size) 20px;grid-template-rows:var(--pad-size);align-items:stretch;gap:6px}
+#vistasim-espresso .aimTitle .units{width:20px;text-align:center}
+#vistasim-espresso .xy{position:relative;background-color:#222224;box-shadow:inset 0 0 0 1px #47474a;border-radius:6px;aspect-ratio:1;width:100%;touch-action:none;cursor:crosshair;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:calc(100% / 6) calc(100% / 6);font:10px ui-monospace,Menlo,monospace;color:#cacace}
+#vistasim-espresso .xy:before,#vistasim-espresso .xy:after{position:absolute;content:"Y";left:4px;top:5px}
+#vistasim-espresso .xy:after{content:"X";inset:auto 5px 5px auto}
+#vistasim-espresso .xy .aim{position:absolute;left:var(--x);top:var(--y);background:#fff;border:2px solid #171717;border-radius:100%;box-shadow:0 0 0 3px #ffffff38;width:13px;height:13px;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+#vistasim-espresso .xy .mark{
+  position:absolute;display:grid;place-items:center;pointer-events:none;z-index:1;
+  width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);
+  border:2px solid #ffac74;border-right-color:#ff985e;border-bottom-color:#ff985e;
+  border-radius:3.2px;background:radial-gradient(#39291f,#251d19);
+  box-shadow:inset 0 0 4px #ff904354,0 0 4px #ffa568A8,0 0 11px 2px #ff813c42,1.5px 1.5px 4px #090502a6;
+}
+#vistasim-espresso .xy .mark:after{content:"";width:4px;height:4px;border-radius:1.15px;background:#ffbd88;box-shadow:0 0 4px #ff965cbd}
+#vistasim-espresso .xy[data-near] .mark{width:18px;height:18px;border-radius:3.6px}
+#vistasim-espresso .xy[data-near] .mark:after{opacity:0}
+#vistasim-espresso .xy[data-near] .aim{box-shadow:none;width:11px;height:11px}
+#vistasim-espresso .xy[data-aligned] .mark{
+  border-color:#ffcf9e;
+  box-shadow:inset 0 0 5px #ff944a7a,0 0 5px #ffad74c4,0 0 14px 3px #ff813c59,1.5px 1.5px 5px #0905029e;
+}
+@media(prefers-reduced-motion:no-preference){
+  #vistasim-espresso .xy .aim{transition:width .12s,height .12s,box-shadow .12s}
+  #vistasim-espresso .xy .mark:after{transition:opacity .1s}
+  #vistasim-espresso .xy .mark{transition:width .14s ease-out,height .14s ease-out,box-shadow .18s,border-color .18s}
+}
+#vistasim-espresso .xy i{position:absolute;background:#ffffff60;pointer-events:none}
+#vistasim-espresso .xy i:first-child{left:var(--x);top:0;height:100%;width:1px}
+#vistasim-espresso .xy i:nth-child(2){top:var(--y);left:0;width:100%;height:1px}
+#vistasim-espresso input[type=range]{display:block;appearance:none;height:20px;width:100%;border:0;padding:0;margin:0;background:transparent;accent-color:#fff;cursor:pointer}
+#vistasim-espresso input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#e2e2e3 var(--at),#48484c var(--at))}
+#vistasim-espresso input[type=range]::-webkit-slider-thumb{width:11px;height:11px;border-radius:50%;border:1px solid #141414;background:#f5f5f6;appearance:none;margin-top:-4px;box-shadow:0 1px 3px #0007}
+#vistasim-espresso .z{position:relative;width:20px;container-type:size}
+#vistasim-espresso .z input[type=range]{position:absolute;width:100cqh;max-width:none;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+#vistasim-espresso .z input[type=range]::-webkit-slider-thumb{height:17px;width:8px;border-radius:4px;margin-top:-7px}
+#vistasim-espresso .angles{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:3px}
+#vistasim-espresso .angles label{display:grid;grid-template-rows:16px minmax(0,1fr);min-width:0}
+#vistasim-espresso .angles .rline{line-height:16px}
+#vistasim-espresso .angles input[type=range]{height:100%;min-width:0}
+#vistasim-espresso .rline{color:#d1d1d3;font-size:12px;line-height:17px}
+#vistasim-espresso .arm{display:grid;grid-template-rows:auto auto auto;gap:var(--arm-gap)}
+#vistasim-espresso .bodyctrl{display:flex;flex-direction:column;justify-content:space-between;gap:var(--arm-gap);min-height:calc(var(--pad-size) + 129px + 2 * var(--arm-gap))}
+#vistasim-espresso .grip{display:block;border-top:1px solid var(--line);padding-top:10px}
+#vistasim-espresso .grip input[type=range]{height:28px}
+#vistasim-espresso .grip input[type=range]::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5.5px}
+#vistasim-espresso .action{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+#vistasim-espresso .action button{min-height:44px;font-size:14px;font-weight:400;white-space:nowrap;padding-inline:7px}
+#vistasim-espresso .action .go{font-weight:500;background:#ffa36f;color:#180f0a}
+#vistasim-espresso .action .go:enabled:hover{background:#ffb98e;color:#180f0a}
+#vistasim-espresso .action button:disabled{cursor:default;opacity:.72}
+#vistasim-espresso .keys{display:grid;grid-template-columns:repeat(3,52px);justify-content:center;gap:7px;margin:8px auto 0}
+#vistasim-espresso .keys button{min-height:44px;font-size:14px;font-weight:500;touch-action:none}
+#vistasim-espresso .keys svg{width:21px;height:21px;stroke-width:1.9;pointer-events:none}
+#vistasim-espresso .keys button[data-held="yes"]{background:#ffe5cf;color:#121212;transform:translateY(1px);transition:none}
+#vistasim-espresso .home{min-height:36px;width:100%;font-size:14px;font-weight:500}
+#vistasim-espresso .view{container-type:size;--gap:clamp(7px,1.7cqw,13px)}
+#vistasim-espresso .view button.lens{position:absolute;top:var(--gap);width:min(29.4%,214px);aspect-ratio:1.53;left:var(--gap);padding:0;min-height:0;overflow:hidden;background:linear-gradient(to top,rgba(10,9,7,.47),transparent 25%);border:1px solid #ffffff9a;box-shadow:0 2px 8px #261f1630,inset 0 0 0 1px #15080016;border-radius:8px;align-items:flex-end;justify-content:space-between;color:white;cursor:zoom-in}
+#vistasim-espresso .view button.lens.right{right:var(--gap);left:auto}
+#vistasim-espresso .view button.lens{transition:border-color .16s,box-shadow .16s;touch-action:manipulation}
+#vistasim-espresso .view button.lens[data-return]{cursor:zoom-out}
+#vistasim-espresso .view button.lens:hover,#vistasim-espresso .view button.lens:focus-visible{border-color:white;box-shadow:0 3px 13px #130c0759}
+#vistasim-espresso .lens span{margin:0 0 8px 9px;font:500 clamp(11px,2cqw,14px)/1.1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#fff;text-shadow:0 1px 4px #000b;letter-spacing:.01em;pointer-events:none}
+#vistasim-espresso .lens svg{height:17px;width:17px;margin:0 8px 7px 0;opacity:.93;filter:drop-shadow(0 1px 2px #0007);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #vistasim-espresso .lens svg{transition:transform .18s ease-out,opacity .18s}
+  #vistasim-espresso .lens:hover svg{transform:scale(1.12);opacity:1}
+  #vistasim-espresso .lens:active svg{transform:scale(.88);transition-duration:.07s}
+}
+@container(max-width:465px){
+#vistasim-espresso .view button.lens{border-radius:6px}
+#vistasim-espresso .lens span{margin:0 0 4px 5px;font-size:clamp(10px,2.8cqw,12px)}
+#vistasim-espresso .lens svg{width:13px;height:13px;margin:0 5px 4px 0}
+}
+@container(max-width:650px){
+#vistasim-espresso .work{--pad-size:clamp(108px,38cqw,148px);--arm-gap:10px;grid-template-columns:minmax(0,1fr);gap:8px}
+#vistasim-espresso .view{aspect-ratio:1.6;min-height:0;width:100%}
+#vistasim-espresso .panel{gap:10px;padding:11px 13px}
+#vistasim-espresso .panelTitle{font-size:14px}
+#vistasim-espresso .panel{position:relative}
+#vistasim-espresso .bar{position:absolute;top:11px;right:13px;z-index:3}
+#vistasim-espresso .tabs{margin-right:43px}
+#vistasim-espresso .bar .reset{background:#29292b;width:36px;height:38px}
+#vistasim-espresso .panelTitle{display:none}
+#vistasim-espresso .work{position:relative}
+}
+
+#vistasim-espresso.compact .work{--pad-size:clamp(92px,16cqw,109px);--arm-gap:6px;grid-template-columns:minmax(0,1fr) clamp(226px,36cqw,264px);gap:8px}
+#vistasim-espresso.compact .view{aspect-ratio:auto}
+#vistasim-espresso.compact .panel{position:relative;padding:7px;gap:6px}
+#vistasim-espresso.compact .bar{position:absolute;top:7px;right:7px}
+#vistasim-espresso.compact .panelTitle{display:none}
+#vistasim-espresso.compact .tabs{margin-right:38px}
+#vistasim-espresso.compact .tabs button{min-height:28px;font-size:12px}
+#vistasim-espresso.compact .bar .reset{width:33px;height:34px;background:#29292b}
+#vistasim-espresso.compact .padgrid{gap:9px}
+#vistasim-espresso.compact .padgrid>div{gap:2px}
+#vistasim-espresso.compact .grip{padding-top:3px}
+#vistasim-espresso.compact .grip input{height:21px}
+#vistasim-espresso.compact .action button{font-size:13px;min-height:34px;padding-inline:3px}
+#vistasim-espresso.compact .bodyctrl{min-height:calc(var(--pad-size) + 113px)}
+#vistasim-espresso.compact .keys{margin-top:3px;gap:4px}
+#vistasim-espresso.compact .keys button{min-height:33px}
+#vistasim-espresso.compact .home{min-height:30px}
+@container(max-width:320px){
+  #vistasim-espresso .view button.lens{width:32%;gap:1px}
+  #vistasim-espresso .lens span{white-space:nowrap}
+}

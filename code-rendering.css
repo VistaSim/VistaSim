@@ -1,0 +1,114 @@
+#method{--coral:var(--accent);color:#ececef;line-height:1.3}
+/* The diagram fills the space between the inputs and the editor, with the
+   editor's lower edge aligned to the reconstruction outcome. */
+#method .cr-fit{
+  grid-area:1 / 1 / 3 / 2;align-self:stretch;contain:size;width:92.78%;min-width:0;
+  display:flex;flex-direction:column;align-items:center;font-size:var(--flow-size)
+}
+#method .cr-sources{display:grid;grid-template-columns:1fr 1fr;width:84%;font-weight:500;color:#d8d8dd;text-align:center;line-height:1.25}
+#method .cr-room,#method .cr-samples{display:block;height:3.2em;width:100%;margin:0 auto .28em}
+#method .cr-samples{position:relative}
+#method .cr-samples img{position:absolute;top:18%;left:19%;width:62%;height:74%;object-fit:cover;border:1px solid #dad6ce80;box-shadow:0 1.5px 5px #000a;border-radius:.46em}
+#method .cr-samples img:first-child{transform:translate(-24%,1%) rotate(-11deg)}
+#method .cr-samples img:nth-child(2){transform:translate(24%,1%) rotate(11deg)}
+#method .cr-samples img:last-child{transform:translateY(-8%)}
+#method .cr-converge{width:84%;height:1.52em;flex:none;position:relative;margin:.32em 0 .28em}
+#method .cr-converge svg{position:absolute;inset:0;width:100%;height:100%}
+#method .cr-loop{position:relative;flex:1;width:91%;margin:0 0 .36em}
+#method .cr-wire{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+#method .cr-agent{position:absolute;left:19%;width:62%;top:0;height:17.442%;display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.5em;font-weight:500;font-size:1.015em;color:#ffdecc;border-radius:100px;border:1px solid #d67444;background:#1e100b;transition:box-shadow .28s,background .28s}
+#method .cr-sources>div,#method .cr-agent,#method .cr-actions .cr-action,#method .cr-loop span{
+  transition:color .26s ease,text-shadow .32s ease,scale .32s ease,background-color .3s,box-shadow .32s ease
+}
+#method .cr-sources>div.cr-active{scale:1.055;color:var(--coral)}
+#method .cr-sources img{transition:translate .55s cubic-bezier(.2,.8,.3,1)}
+#method .cr-active .cr-samples img:first-child{translate:-8% 0}
+#method .cr-active .cr-samples img:nth-child(2){translate:8% 0}
+#method .cr-agent.cr-active{box-shadow:0 0 16px #ff794539;background:#392012;color:#fff1e9;border-color:var(--coral);scale:1.025}
+#method .cr-agent svg,#method .cr-action svg{display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#method .cr-agent svg{height:1.35em;width:1.35em;color:var(--coral)}
+#method .cr-actions{position:absolute;top:45.35%;transform:translateY(-50%);left:7.8125%;width:84.375%;display:grid;grid-template-columns:repeat(3,1fr);font-weight:500;color:#b8b9c1;text-align:center;font-size:.96em}
+#method .cr-action{line-height:1.18}
+#method .cr-action svg{width:1.35em;height:1.35em;margin:0 auto .22em}
+#method .cr-action.cr-active{color:var(--coral);scale:1.09;text-shadow:0 0 14px #ff773f50}
+#method .cr-action.cr-active svg{filter:drop-shadow(0 0 4px #ff90625c)}
+#method .cr-loop span{position:absolute;transform:translate(-50%,-50%);font-weight:500;line-height:1.12}
+#method .cr-no,#method .cr-yes{font-size:max(11px,.88em)}
+#method .cr-pass{left:50%;top:77.326%;color:#e0e0e4}
+#method .cr-no{left:74.4%;top:77.326%;color:#c18a70;padding:0 .38em;background:#000}
+#method .cr-yes{left:58.9%;top:91.28%;color:#a5a5ab}
+#method .cr-back{color:#bc6941;transition:color .23s}
+#method .cr-exit{color:#909097;transition:color .23s}
+#method .cr-loop .cr-pass.cr-active,
+#method .cr-loop.cr-retry .cr-no,
+#method .cr-loop.cr-passed :is(.cr-yes,.cr-exit){color:var(--coral);text-shadow:0 0 14px #ff773f50}
+#method .cr-loop.cr-final .cr-no{color:#96969e}
+#method .cr-loop.cr-final .cr-back{color:#626268}
+#method .cr-spark,#method .cr-running path{opacity:0}
+#method .cr-spark{fill:#ffe2c3;stroke:var(--coral);stroke-width:1.5}
+/* Code is sized in editor-width units. Keep the full width on the narrowest screens. */
+#method .cr-editor{container-type:inline-size;position:relative;width:88.35%;min-width:min(204px,100%);font-size:.95em;border:1px solid #3c3e48;border-radius:.86em;background:linear-gradient(115deg,#171820,#111218);overflow:hidden;flex:none}
+#method .cr-titlebar{height:2.15em;display:flex;justify-content:center;align-items:center;position:relative;font-weight:500;font-size:.96em;color:#f0f0f5;background:linear-gradient(#373942,#292b34);border-bottom:1px solid #42434d}
+#method .cr-lights{position:absolute;display:flex;gap:.4em;left:1em}
+#method .cr-lights i{display:block;width:.67em;height:.67em;border-radius:50%;background:#ff6058}
+#method .cr-lights i:nth-child(2){background:#febc2e}
+#method .cr-lights i:nth-child(3){background:#29c840}
+#method .cr-python{font:500 4.55cqw/1.36 "SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:-.016em;padding:.75em 0;color:#f2f3fa}
+#method .cr-row{padding:0 4.35%;display:block;white-space:pre;font:inherit}
+#method .cr-row b{color:#58e5ee;font-weight:inherit}
+#method .cr-row strong{color:#ffd17d;font-weight:600}
+#method .cr-row em{color:#eda8f7;font-style:normal}
+#method .cr-output{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+#method .cr-pulse{stroke-dasharray:18 135;opacity:0}
+#method .cr-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#method .cr-views{gap:clamp(8px,.85cqw,10px)}
+#method .cr-views button{width:clamp(44px,4.1cqw,48px);border-radius:5px}
+#method .cr-views img{
+  width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;
+  opacity:.62;transition:opacity .2s;pointer-events:none
+}
+#method .cr-views button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1}
+#method .cr-views button[aria-pressed=true] img{outline:1.5px solid var(--coral);outline-offset:2px}
+
+@container comparison (max-width:930px){
+  #method .cr-agent{gap:.32em}
+  #method .cr-agent svg{width:1.05em;height:1.05em}
+}
+@container comparison (max-width:870px){
+  #method .cr-room,#method .cr-samples{height:2.85em}
+  #method .cr-converge{height:1.35em}
+  #method .cr-python{font-size:4.96cqw;padding:.56em 0;line-height:1.3}
+  #method .cr-row{padding-inline:3.5%}
+  #method .cr-action svg{width:1.18em;height:1.18em;margin-bottom:.14em}
+  #method .cr-action{line-height:1.1}
+}
+@container comparison (max-width:720px){
+  #method .cr-loop{width:100%}
+}
+@media (max-width:660px) and (min-height:501px), (max-width:559px){
+  #method .cr-fit{align-self:center;contain:none;height:29.6em;width:21em;max-width:100%;margin-bottom:1.1em}
+  #method .cr-loop{width:17.4em}
+  #method .cr-room,#method .cr-samples{height:2.6em}
+  #method .cr-converge{margin:.18em 0;height:1.24em}
+  #method .cr-python{font-size:4.9cqw;line-height:1.29}
+}
+@media (max-width:660px) and (501px <= height <= 650px), (max-width:559px) and (max-height:650px){
+  #method .cr-fit{height:26.6em;margin-bottom:.75em}
+  #method .cr-room,#method .cr-samples{display:none}
+}
+
+/* The top of the third painting is flush with the headboard shot's top edge. */
+#method .cr-frame[data-pose=close] img{object-position:center top}
+#method .cr-frame[data-pose=close] .cr-b{top:30%}
+@container comparison (min-width:800px){
+  #method .cr-frame[data-pose=close] .cr-b{top:4.3%}
+}
+@media (min-width:560px) and (max-height:500px){
+  #method .cr-room,#method .cr-samples{display:none}
+  #method .cr-converge{height:1em;margin-block:.16em}
+  #method .cr-sources{width:100%}
+  #method .cr-loop,#method .cr-editor{width:100%}
+  #method .cr-titlebar{height:1.8em}
+  #method .cr-python{line-height:1.18;font-size:4.68cqw}
+}

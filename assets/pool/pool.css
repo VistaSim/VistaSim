@@ -1,0 +1,35 @@
+/* Keep the three rows together on short screens. One copy of even the
+   shortest strip (robots) must span the viewport at every aspect ratio. */
+main > section#asset-pool {
+  --space-limit: 32svh;
+  container-type: inline-size;
+  width: min(100% - 2 * var(--margin), 200svh, 1600px);
+  max-width: none;
+}
+#asset-pool-title { margin: 0 0 clamp(12px, min(3.5svh, 4cqw), 32px); }
+.pool-lane {
+  --pool-unit: min(1.68svh, clamp(1cqw, 1.35svh, min(18px, 2.62cqw)));
+  padding-block: calc(1.15 * var(--pool-unit));
+  border-top: 1px solid #29292b;
+}
+.pool-lane:last-child { border-bottom: 1px solid #29292b; }
+.pool-rooms { --strip-height: calc(15 * var(--pool-unit)); }
+.pool-props { --strip-height: calc(11.5 * var(--pool-unit)); }
+.pool-robots { --strip-height: calc(13.5 * var(--pool-unit)); }
+.pool-viewport {
+  min-width: 0;
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.pool-viewport.is-dragging { cursor: grabbing; }
+.pool-viewport:focus-visible { outline-offset: -2px; }
+.pool-track {
+  display: flex;
+  width: max-content;
+  height: var(--strip-height);
+}
+.pool-track img { flex: none; height: 100%; width: auto; pointer-events: none; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VistaSim · Espresso station</title>
+  <link rel="icon" href="../../vistasim-tab.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="station.css?v=3">
+  <script defer src="station.js?v=3"></script>
+</head>
+<body>
+<main id="vistasim-espresso" aria-label="Espresso station" aria-busy="true">
+<div class="work">
+  <div class="view">
+    <canvas aria-label="First-person coffee station. Click the coffee machine to brew, then move the cup to the saucer."></canvas>
+    <button class="lens left" type="button" aria-label="Enlarge left wrist view"><span>Left wrist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8"/></svg></button>
+    <button class="lens right" type="button" aria-label="Enlarge right wrist view"><span>Right wrist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8"/></svg></button>
+  </div>
+  <div class="panel">
+    <div class="bar">
+      <div class="panelTitle"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Teleoperation</div>
+      <button type="button" class="reset" aria-label="Reset scene"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.7 7.4"/></svg></button>
+    </div>
+    <div class="tabs" role="group" aria-label="Robot part">
+      <button type="button" aria-pressed="false">Body</button><button type="button" aria-pressed="false">Left arm</button><button type="button" aria-pressed="true">Right arm</button>
+    </div>
+    <div class="arm">
+      <div class="padgrid">
+        <div><div class="aimTitle ctitle">Position <span class="units">Z</span></div>
+          <div class="side">
+            <div class="xy" role="group" aria-label="Palm position. White dot shows the current palm. The orange diamond marks the task goal for this hand."><i></i><i></i><span class="mark"></span><span class="aim"></span></div>
+            <div class="z"><input type="range" aria-label="Hand height" min="0" max="100" value="16"></div>
+          </div>
+        </div>
+        <div><div class="ctitle">Wrist</div>
+          <div class="angles">
+            <label><span class="rline">Roll <output>0°</output></span><input aria-label="Roll" type="range" min="-30" max="30" value="0"></label>
+            <label><span class="rline">Pitch <output>0°</output></span><input aria-label="Pitch" type="range" min="-30" max="30" value="0"></label>
+            <label><span class="rline">Yaw <output>0°</output></span><input aria-label="Yaw" type="range" min="-60" max="60" value="0"></label>
+          </div>
+        </div>
+      </div>
+      <label class="grip"><span class="ctitle">Hand closure <output>0%</output></span><input type="range" aria-label="Hand closure" min="0" max="100" value="0"></label>
+      <div class="action"><button type="button" class="go" aria-live="polite">Brew espresso</button><button type="button" class="toggle">Close hand</button></div>
+    </div>
+    <div class="bodyctrl" hidden>
+      <div><div class="ctitle">Move &amp; turn</div>
+        <div class="keys" role="group" aria-label="Move and turn">
+          <button type="button" data-key="left" aria-label="Turn left" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" data-key="w" aria-keyshortcuts="W" aria-description="Move forward">W</button>
+          <button type="button" data-key="right" aria-label="Turn right" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" data-key="a" aria-keyshortcuts="A" aria-description="Move left">A</button>
+          <button type="button" data-key="s" aria-keyshortcuts="S" aria-description="Move backward">S</button>
+          <button type="button" data-key="d" aria-keyshortcuts="D" aria-description="Move right">D</button>
+        </div>
+      </div>
+      <div><label><span class="rline">Look down <output>28°</output></span><input type="range" aria-label="Look down" class="tilt" min="12" max="55" value="28"></label>
+      <label><span class="rline">Base speed <output>0.20 m/s</output></span><input type="range" aria-label="Base speed" class="speed" min="5" max="40" value="20"></label></div>
+      <button type="button" class="home">Center view</button>
+    </div>
+  </div>
+</div>
+  <div class="message" role="status">
+    <span>Loading espresso station…</span>
+    <noscript>Enable JavaScript to operate the robot.</noscript>
+  </div>
+</main>
+</body>
+</html>
