@@ -53,6 +53,17 @@ An agent compares the reconstructed room against the captured views, then refine
   <sub>The same bedroom from one viewpoint · Photograph → Initial reconstruction → Final reconstruction</sub>
 </p>
 
+### Materials and lighting up close
+
+| Before fitting | After fitting |
+| :---: | :---: |
+| ![Headboard, cushions and bedside lamp before fitting](./docs/images/close-final.webp) | ![Headboard, cushions and bedside lamp after fitting](./docs/images/close-cr6.webp) |
+| ![Folded towels on the bedspread before fitting](./docs/images/linen-final.webp) | ![Folded towels on the bedspread after fitting](./docs/images/linen-cr6.webp) |
+
+<p align="center">
+  <sub>The wall art uses manually refined textures. <a href="https://vistasim.github.io/VistaSim/#agentic-reconstruction">Compare all four views on the project page →</a></sub>
+</p>
+
 ## Dataset
 
 The [**VistaSim Dataset**](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) contains **103 indoor scenes** reconstructed from 87 ARKitScenes captures and 16 ScanNet captures.
