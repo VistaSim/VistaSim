@@ -15,6 +15,12 @@ https://github.com/user-attachments/assets/8f79883a-aa09-40a1-a83e-fdd9e58c530b
 
 **VistaSim** turns video and RGB-D captures of real spaces into editable 3D environments for physical AI. Researchers can rearrange objects, change the lighting, and test how a robot performs the same task under different conditions.
 
+## Roadmap
+
+- [x] Package **VistaSim Studio and its browser UI** with two G1 pick-and-place demos.
+- [x] Publish the **103-scene VistaSim Dataset** on Hugging Face.
+- [ ] Open-source the **VistaSim reconstruction pipeline** in **January 2027**.
+
 ## Try VistaSim Studio
 
 In [**VistaSim Studio**](./studio/README.md), you can walk a simulated G1 through a room, move objects, and inspect a grasp from the robot’s head and wrist cameras.
@@ -64,12 +70,6 @@ vistasim-studio --data ./VistaSim-Dataset
 ```
 
 Open [Studio](http://127.0.0.1:19090/?lang=en) and choose a scene from the scene menu.
-
-## Roadmap
-
-- [x] Package **VistaSim Studio and its browser UI** with two G1 pick-and-place demos.
-- [x] Publish the **103-scene VistaSim Dataset** on Hugging Face.
-- [ ] Open-source the **VistaSim reconstruction pipeline** in **January 2027**.
 
 ---
 
