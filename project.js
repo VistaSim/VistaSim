@@ -262,9 +262,9 @@ for (const slider of all('.split input')) {
   update();
 }
 
-// Keep row labels with each group of four metrics on narrow screens.
-const compactResults = matchMedia('(max-width: 920px)');
-for (const table of all('.metric-scroll table')) {
+// On phones, show task success first, then the two verification metrics.
+const compactResults = matchMedia('(max-width: 600px)');
+for (const table of all('.agent-results')) {
   const continuation = table.cloneNode(true);
   for (const row of continuation.rows) {
     while (row.cells.length > 1) row.deleteCell(1);
@@ -272,7 +272,7 @@ for (const table of all('.metric-scroll table')) {
   function layoutResults() {
     const narrow = compactResults.matches;
     const [from, to] = narrow ? [table, continuation] : [continuation, table];
-    const keep = narrow ? 5 : 1;
+    const keep = narrow ? 4 : 1;
     for (const row of from.rows) {
       to.rows[row.rowIndex].append(...Array.from(row.cells).slice(keep));
     }

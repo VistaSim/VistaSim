@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>VistaSim: An Agentic World Compiler for Physical AI</title>
-  <meta name="description" content="Explore reconstructed rooms, control a robot at an espresso station and compare rendering quality and speed across methods.">
+  <meta name="description" content="Explore reconstructed rooms, control a robot at an espresso station and compare scene reconstruction accuracy and embodied agent performance.">
   <meta property="og:title" content="VistaSim: An Agentic World Compiler for Physical AI">
   <meta property="og:description" content="From real photographs to interactive robot simulation.">
   <link rel="canonical" href="./">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="vistasim-tab.svg" sizes="any" type="image/svg+xml">
   <link rel="preload" as="image" fetchpriority="high" href="images/hero.webp">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <link rel="stylesheet" href="reconstruction.css?v=5">
   <link rel="stylesheet" href="code-rendering.css?v=9">
   <link rel="stylesheet" href="section-nav.css?v=3">
@@ -25,7 +25,7 @@
   <script defer src="section-nav.js?v=6"></script>
   <script defer src="hero-loop.js?v=4"></script>
   <script defer src="gallery.js?v=7"></script>
-  <script defer src="project.js?v=7"></script>
+  <script defer src="project.js?v=8"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -386,85 +386,90 @@
     </section>
     <section class="block" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Quantitative Results</h2>
-      <div class="metric-heading" id="render-metrics">
-        <h3>Code Rendering</h3>
-        <p>50 scenes total &sdot; 49 for quality &sdot; 3&nbsp;for&nbsp;timing &sdot; 1&nbsp;×&nbsp;RTX&nbsp;5090 per scene</p>
+      <div class="metric-heading">
+        <h3 id="render-metrics">Scene reconstruction accuracy</h3>
+        <p>3 rooms · 24 views per room · One hour per reconstruction · Equal weight per room</p>
       </div>
       <div class="metric-scroll">
-        <table aria-labelledby="render-metrics">
+        <table aria-labelledby="render-metrics" aria-describedby="reconstruction-note">
           <thead>
             <tr>
               <th scope="col">Method</th>
-              <th scope="col">PSNR <small>(dB)</small> ↑</th>
-              <th scope="col">SSIM ↑</th>
-              <th scope="col">LPIPS ↓</th>
-              <th scope="col">MAE ↓</th>
-              <th scope="col">Latency <small>(ms/frame)</small> ↓</th>
-              <th scope="col">FPS ↑</th>
+              <th scope="col"><abbr title="Absolute relative depth error">AbsRel</abbr> ↓</th>
+              <th scope="col"><abbr title="3D F-score at 5 cm">F@5</abbr> ↑</th>
+              <th scope="col"><abbr title="Peak signal-to-noise ratio">PSNR</abbr> <small>(dB)</small> ↑</th>
+              <th scope="col"><abbr title="Learned perceptual image patch similarity">LPIPS</abbr> ↓</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Initial reconstruction</th>
-              <td>12.91</td><td>0.5612</td><td>0.5269</td><td>46.71</td><td><strong>2.05</strong></td><td><strong>487.04</strong></td>
+              <th scope="row">Video2<wbr>World</th>
+              <td>0.0849</td><td>66.5%</td><td>11.01</td><td>0.637</td>
             </tr>
             <tr>
-              <th scope="row">Difix (ref.)</th>
-              <td>12.98</td><td>0.5586</td><td>0.5155</td><td>46.18</td><td>200.02</td><td>5.00</td>
+              <th scope="row">RoboSim<wbr>Studio</th>
+              <td>0.0800</td><td>70.4%</td><td><strong>14.56</strong></td><td>0.560</td>
             </tr>
             <tr>
-              <th scope="row">RobotDLSS</th>
-              <td>15.85</td><td>0.6085</td><td><strong>0.3879</strong></td><td>28.57</td><td>280.14</td><td>3.57</td>
+              <th scope="row">R2W2R</th>
+              <td>0.0911</td><td>67.3%</td><td>14.01</td><td>0.491</td>
             </tr>
             <tr>
-              <th scope="row">Cosmos3-Nano-Sim-Transfer <span class="method-task">(Style Transfer)</span></th>
-              <td>13.01</td><td>0.5776</td><td>0.5232</td><td>46.27</td><td>99.32</td><td>10.07</td>
+              <th scope="row">AHa-3D</th>
+              <td>0.0827</td><td>71.7%</td><td>14.26</td><td>0.518</td>
             </tr>
             <tr class="ours">
-              <th scope="row"><strong>CodeRendering (ours)</strong></th>
-              <td><strong>17.05</strong></td><td><strong>0.6175</strong></td><td>0.4478</td><td><strong>26.11</strong></td><td><strong>3.73</strong></td><td><strong>267.96</strong></td>
+              <th scope="row"><strong>VistaSim</strong></th>
+              <td><strong>0.0569</strong></td><td><strong>80.7%</strong></td><td>14.44</td><td><strong>0.434</strong></td>
             </tr>
           </tbody>
         </table>
+        <p id="reconstruction-note">Across 72 views, VistaSim reduced depth error by <strong>28.9%</strong> relative to RoboSimStudio and improved the 3D F-score at 5 cm by <strong>9.0 percentage points</strong> over AHa-3D.</p>
       </div>
-      <div class="metric-heading" id="physics-metrics">
-        <h3>Physics-RAG</h3>
-        <p>4 datasets &sdot; 536 items</p>
+      <div class="metric-heading">
+        <h3 id="agent-metrics">Embodied agent performance</h3>
+        <p>30 rooms · 120 tasks per agent · 720 trials with the Rainbow RB-Y1A</p>
       </div>
       <div class="metric-scroll">
-        <table aria-labelledby="physics-metrics">
+        <table class="agent-results" aria-labelledby="agent-metrics" aria-describedby="agent-note">
           <thead>
             <tr>
-              <th scope="col">Benchmark</th>
-              <th scope="col">Items</th>
-              <th scope="col"><abbr title="Oriented bounding box">OBB</abbr></th>
-              <th scope="col"><abbr title="Fraction of items with a mass estimate">Mass cov.</abbr> ↑</th>
-              <th scope="col"><abbr title="Median absolute percentage error in estimated mass">MdAPE</abbr> ↓</th>
-              <th scope="col">Within 2× ↑</th>
-              <th scope="col">Within 3× ↑</th>
-              <th scope="col">Friction MAE ↓</th>
-              <th scope="col"><abbr title="Density violations">Density viol.</abbr> ↓</th>
+              <th scope="col">Agent</th>
+              <th scope="col"><abbr title="Target initially visible">Easy</abbr> ↑</th>
+              <th scope="col"><abbr title="Target requires search">Hard</abbr> ↑</th>
+              <th scope="col">All tasks ↑</th>
+              <th scope="col">Goals met ↑</th>
+              <th scope="col">False done ↓</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">InSpatio-R2S2R</th>
-              <td>200</td><td>Yes</td><td>100.0%</td><td>55.1%</td><td>57.5%</td><td>78.0%</td><td>0.098</td><td>0.0%</td>
+              <th scope="row">Gemini Neon</th>
+              <td>70.0% <small>42/60</small></td><td><strong>35.0%</strong> <small>21/60</small></td><td><strong>52.5%</strong> <small>63/120</small></td><td><strong>66.2%</strong> <small>137/207</small></td><td>22.1% <small>17/77</small></td>
             </tr>
             <tr>
-              <th scope="row">ForgeCAD SimReady</th>
-              <td>121</td><td>Yes</td><td>100.0%</td><td>63.7%</td><td>46.3%</td><td>63.6%</td><td><span aria-label="Not reported">—</span></td><td>0.0%</td>
+              <th scope="row">GPT-6.3</th>
+              <td><strong>71.7%</strong> <small>43/60</small></td><td>31.7% <small>19/60</small></td><td>51.7% <small>62/120</small></td><td>57.5% <small>119/207</small></td><td><strong>12.1%</strong> <small>8/66</small></td>
             </tr>
             <tr>
-              <th scope="row">AllSides SimReady</th>
-              <td>150</td><td>Yes</td><td>100.0%</td><td>125.2%</td><td>34.0%</td><td>56.0%</td><td>0.187</td><td>0.0%</td>
+              <th scope="row">Gemini Carbon</th>
+              <td>65.0% <small>39/60</small></td><td>18.3% <small>11/60</small></td><td>41.7% <small>50/120</small></td><td>54.6% <small>113/207</small></td><td>30.0% <small>21/70</small></td>
             </tr>
             <tr>
-              <th scope="row">Habitat-YCB</th>
-              <td>65</td><td>No</td><td>98.5%</td><td>238.4%</td><td>23.4%</td><td>45.3%</td><td>0.156</td><td>0.0%</td>
+              <th scope="row">Gemini Helium</th>
+              <td>58.3% <small>35/60</small></td><td>11.7% <small>7/60</small></td><td>35.0% <small>42/120</small></td><td>43.0% <small>89/207</small></td><td>27.6% <small>16/58</small></td>
+            </tr>
+            <tr>
+              <th scope="row">GPT-6</th>
+              <td>55.0% <small>33/60</small></td><td>5.0% <small>3/60</small></td><td>30.0% <small>36/120</small></td><td>34.8% <small>72/207</small></td><td>30.6% <small>15/49</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Gemini Hydrogen</th>
+              <td>48.3% <small>29/60</small></td><td>11.7% <small>7/60</small></td><td>30.0% <small>36/120</small></td><td>34.3% <small>71/207</small></td><td>29.4% <small>15/51</small></td>
             </tr>
           </tbody>
         </table>
+        <p id="agent-note">Agents see the target at the start of easy tasks and must search for it in hard tasks. A task succeeds only if all goals hold at the end. Across agents, the verifier rejected <strong>12.1% to 30.6%</strong> of completion claims (false done).</p>
       </div>
     </section>
     <section class="block wide" id="applications" aria-labelledby="apps-title">
