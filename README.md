@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/8f79883a-aa09-40a1-a83e-fdd9e58c530b
 
 **VistaSim** turns video and RGB-D captures of real spaces into editable 3D environments for physical AI. Researchers can rearrange objects, change the lighting, and test how a robot performs the same task under different conditions.
 
-[Run Studio](#try-vistasim-studio) · [Explore the pipeline](#how-vistasim-works) · [Watch the demos](#demos) · [Browse 103 scenes](https://vistasim.github.io/VistaSim/#dataset)
+[Run Studio](#try-vistasim-studio) · [Explore the pipeline](#how-vistasim-works) · [Browse 103 scenes](https://vistasim.github.io/VistaSim/#dataset)
 
 ## Roadmap
 
@@ -62,16 +62,6 @@ The [interactive pipeline](https://vistasim.github.io/VistaSim/#agentic-reconstr
   <br>
   <sub>The wall art uses manually refined textures. <a href="https://vistasim.github.io/VistaSim/#agentic-reconstruction">Compare all four views on the project page →</a></sub>
 </p>
-
-## Demos
-
-| Demo | What to try on the project page |
-| --- | --- |
-| [Bedroom reconstruction](https://vistasim.github.io/VistaSim/#agentic-reconstruction) | Choose a camera view and drag the divider to compare the initial room with later revisions. |
-| [360° rooms](https://vistasim.github.io/VistaSim/#gallery) | Look around six rooms and switch between RGB, depth, mesh, surface normals and instance masks from the same viewpoint. |
-| [Espresso station](https://vistasim.github.io/VistaSim/#robot-interaction) | Control the robot to serve a cup of coffee on the orange saucer. |
-| [Physical simulation](https://vistasim.github.io/VistaSim/#physical-simulation) | Compare how fluids, fabrics, rigid bodies, and soft bodies respond to the robot’s actions. |
-| [Long-horizon tasks](https://vistasim.github.io/VistaSim/#long-horizon) | Watch the robot mix liquids, inspect industrial equipment, make coffee, assemble parts, deliver a tray, and sort items on a conveyor. |
 
 ## Dataset
 
