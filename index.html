@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="assets/pool/pool.css?v=2">
   <script defer src="assets/pool/pool.js?v=2"></script>
   <script defer src="scene-split.js?v=1"></script>
-  <script defer src="reconstruction.js?v=9"></script>
+  <script defer src="reconstruction.js?v=10"></script>
   <!-- <script defer src="code-rendering.js?v=11"></script> -->
   <script defer src="section-nav.js?v=7"></script>
   <script defer src="hero-loop.js?v=4"></script>
@@ -154,7 +154,7 @@
     <section id="agentic-reconstruction" class="pipeline" lang="en" aria-labelledby="agentic-reconstruction-title">
       <h2 id="agentic-reconstruction-title">Agentic Reconstruction</h2>
       <div class="pipeline-layout">
-        <div class="pr-pipeline" role="img" aria-label="Pi3X estimates camera poses and geometry from video. The bedroom example uses calibrated images with ARKit poses and LiDAR depth. A multimodal agent assembles the layout and 3D assets in a scene program and models physical properties. An automated reviewer proposes interactions to test in simulation. If checks fail, the agent repairs the program and retests it. With geometry and physics fixed, VistaSim fits materials and lighting and renders the interactive scene.">
+        <div class="pr-pipeline" role="img" aria-label="Pi3X estimates camera poses and geometry from video. The bedroom example uses calibrated images with ARKit poses and LiDAR depth. A multimodal agent assembles the layout and 3D assets in a scene program and models physical properties. An automated reviewer proposes interactions for physics tests. VistaSim simulates the scene and fits materials and lighting with geometry and physics fixed. If the checks pass, VistaSim outputs an interactive 3D scene. Otherwise, the agent repairs the scene program and repeats the process.">
           <svg class="pr-connect" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <marker id="pr-tip" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse">
@@ -173,11 +173,11 @@
             <path data-wire="model" d="M167 234V253" marker-end="url(#pr-tip)"/>
             <path data-wire="review" d="M167 299Q167 309 155 309H103Q91 309 91 321"/>
             <path data-wire="test" d="M167 299Q167 309 179 309H231Q243 309 243 321"/>
-            <path data-wire="check" d="M91 370V372Q91 382 103 382H155Q167 382 167 392"/>
-            <path data-wire="check" d="M243 370V372Q243 382 231 382H179Q167 382 167 392"/>
-            <path data-wire="repair" d="M222 404H311Q328 404 328 387V233Q328 216 311 216H290" marker-end="url(#pr-hot)"/>
-            <path data-wire="pass" d="M167 417V439" marker-end="url(#pr-tip)"/>
-            <path data-wire="output" d="M167 512V535" marker-end="url(#pr-tip)"/>
+            <path data-wire="fitting" d="M91 370V372Q91 382 103 382H155Q167 382 167 392"/>
+            <path data-wire="fitting" d="M243 370V372Q243 382 231 382H179Q167 382 167 392"/>
+            <path data-wire="check" d="M167 457V476" marker-end="url(#pr-tip)"/>
+            <path data-wire="repair" d="M222 490H311Q328 490 328 473V233Q328 216 311 216H290" marker-end="url(#pr-hot)"/>
+            <path data-wire="pass" d="M167 503V535" marker-end="url(#pr-tip)"/>
           </svg>
           <div class="pr-stack" data-node="input" style="--y:21">
             <img loading="lazy" src="assets/input021.webp" alt="">
@@ -203,14 +203,14 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2M8 2h8v4H8zM8 13l3 3 5-6"/></svg>
             Physics Tests
           </div>
-          <div data-node="check" style="--y:404">Checks pass?</div>
-          <div class="pr-branch pr-retry" data-node="repair" style="--x:270;--y:404">No · Repair</div>
-          <div class="pr-branch" data-node="pass" style="--x:193;--y:426">Yes</div>
-          <div class="pr-pill" data-node="fitting" style="--y:462">
+          <div class="pr-pill" data-node="fitting" style="--y:410">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
             Simulation &amp; Rendering
           </div>
-          <div class="pr-note" data-node="fitting" style="--y:497">Fit materials &amp; lighting</div>
+          <div class="pr-note" data-node="fitting" style="--y:444">Fit materials &amp; lighting</div>
+          <div data-node="check" style="--y:490">Checks pass?</div>
+          <div class="pr-branch pr-retry" data-node="repair" style="--x:270;--y:490">No · Repair</div>
+          <div class="pr-branch" data-node="pass" style="--x:193;--y:518">Yes</div>
           <div data-node="result" style="--y:551">Interactive 3D Scene</div>
         </div>
         <div class="pr-comparison">

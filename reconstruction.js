@@ -46,11 +46,11 @@
     return {key: path.dataset.wire, path, line, dot, tail, length};
   });
   const intake = {input: [0,.28], poses: [.25,.42], parts: [.38,.7], assemble: [.67,.92], program: [.88,1]};
-  const verify = {program: [0,.16], model: [.1,.22], physics: [.18,.37], review: [.3,.51],
-                  test: [.42,.63], check: [.59,.76]};
-  const retry = {...verify, repair: [.74,1]};
-  const accept = {...verify, pass: [.74,.85], fitting: [.84,1]};
-  const appearance = {fitting: [0,.52], output: [.49,.74], result: [.69,1]};
+  const verify = {program: [0,.13], model: [.08,.19], physics: [.15,.31], review: [.25,.43],
+                  test: [.34,.5], fitting: [.47,.65], check: [.63,.78]};
+  const retry = {...verify, repair: [.77,1]};
+  const accept = {...verify, pass: [.77,.89], result: [.88,1]};
+  const appearance = {fitting: [0,.43], check: [.4,.61], pass: [.6,.76], result: [.74,1]};
 
   function trace(ranges, time) {
     for (const el of nodes) {
