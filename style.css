@@ -210,8 +210,8 @@ h1 { font-size: inherit; font-weight: 400; text-shadow: 0 2px 15px #0003; }
 .more { display: grid; place-items: center; width: 40px; height: 40px; color: #b7b7b9; position: absolute; bottom: 3px; left: calc(50% - 20px); }
 .more svg { width: 26px; height: 26px; }
 .more:hover { color: white; }
-#video { margin-top: 38px; max-width: min(1200px, max(880px, (100svh - 118px) * 16 / 9)); }
-.film { position: relative; width: min(100%, max(300px, (100svh - 118px) * 16 / 9)); margin: 0 auto; }
+#video { margin-top: 38px; width: min(100% - 2 * var(--margin), 1760px, max(500px, (100svh - 82px) * 16 / 9)); max-width: none; }
+.film { position: relative; width: 100%; margin: 0 auto; }
 #demo { background: #000; }
 .loading { pointer-events:none; position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); padding:10px 19px; border-radius:30px; color:white; font-size:14px; background:#101010b3; animation:reveal .2s .3s backwards; }
 @keyframes reveal { from { opacity:0; } to { opacity:1; } }
@@ -321,10 +321,10 @@ h1 { font-size: inherit; font-weight: 400; text-shadow: 0 2px 15px #0003; }
 
 /* Reserve the station's grid and control pad before the lazy iframe loads.
    Match the container breakpoint and pad sizes in interaction/station.css. */
-#robot-interaction { container-type: inline-size; }
+#robot-interaction { container-type: inline-size; width: min(90%, 1340px); }
 .espresso {
   display: block; width: 100%; border: 0;
-  height: calc(273px + clamp(108px, 12.2cqw, 120px));
+  height: max(42cqw, 273px + clamp(108px, 12.2cqw, 120px));
 }
 /* The iframe is 90vw at the 650px stacking breakpoint. */
 @media (max-width: 722px) {
@@ -332,6 +332,8 @@ h1 { font-size: inherit; font-weight: 400; text-shadow: 0 2px 15px #0003; }
 }
 
 /* Reconstruction and appearance */
+#long-horizon, #applications { width:min(90%, 1660px); max-width:none; }
+#physical-simulation { width:min(90%, 1480px); }
 .showcase {
   display:flex; flex-direction:column; max-height:calc(100svh - 2 * var(--inset));
   gap:clamp(14px,3.4svh,34px);
@@ -442,7 +444,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .showcase .intro { font-size:16px; line-height:1.5; text-wrap:balance; }
   .showcase h2,#applications h2,#gallery h2 { font-size:clamp(21px,4.3svh,30px); }
   #applications h2 { margin-bottom:clamp(12px,3svh,24px); }
-  #applications .apps { max-width: min(100%,max(780px,(100svh - 265px)*32/9)); margin-inline:auto; }
+  #applications .apps { max-width: 100%; margin-inline:auto; }
   .apps p { line-height:1.5; font-size:15px; }
   .apps h3 { margin:12px auto 5px; font-size:23px; }
 }
@@ -464,6 +466,8 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media(max-width:710px) {
   .hero nav { max-width: 410px; gap: 8px; margin-top: 20px; }
+  .hero nav > div:first-child { display:grid; grid-template-columns:repeat(2,1fr); }
+  .hero-resources > * { flex:auto; }
   .hero nav :is(a,span) { padding-inline: clamp(6px, 5vw - 10px, 14px); font-size: 13px; gap: 5px; }
 }
 @media(max-width:620px) {

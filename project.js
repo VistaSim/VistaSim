@@ -85,7 +85,7 @@ function primeHero() {
 }
 
 function syncClip(clip) {
-  const canPlay = demo.paused && !document.hidden && !dialog.open && inView.has(clip) && !clip.closest('[hidden]');
+  const canPlay = demo.paused && !document.hidden && !document.querySelector('dialog[open]') && inView.has(clip) && !clip.closest('[hidden]');
   if (!canPlay) return clip.pause();
   if (prefersStill.matches || navigator.connection?.saveData) return;
   // A paused task still needs the matching frame when its layout changes.
@@ -113,7 +113,7 @@ for (const clip of clips) {
   if (clip !== hero && clip !== taskVideo && !clip.controls) continue;
   clip.addEventListener('pause', () => {
     if (clip === taskVideo && (!clip.paused || !clip.readyState || prefersStill.matches)) return;
-    if (demo.paused && !document.hidden && !dialog.open && inView.has(clip) && !clip.closest('[hidden]')) {
+    if (demo.paused && !document.hidden && !document.querySelector('dialog[open]') && inView.has(clip) && !clip.closest('[hidden]')) {
       manuallyPaused.add(clip);
     }
   });
@@ -311,3 +311,7 @@ dialog.addEventListener('keydown',event => {
 });
 dialog.addEventListener('click',event => { if (event.target===dialog) dialog.close(); });
 dialog.addEventListener('close',syncAll);
+
+// Pause the surrounding demos while the dataset viewer is open.
+const sceneDetail = find('#scene-detail');
+new MutationObserver(syncAll).observe(sceneDetail, {attributes:true, attributeFilter:['open']});

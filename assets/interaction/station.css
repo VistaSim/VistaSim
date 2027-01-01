@@ -135,3 +135,7 @@ body { margin: 0; background: black; color: #ccc; font: 15px/1.5 system-ui, sans
   #vistasim-espresso .view button.lens{width:32%;gap:1px}
   #vistasim-espresso .lens span{white-space:nowrap}
 }
+
+@container (min-width: 651px) {
+  #vistasim-espresso .work { min-height: 42cqw; }
+}

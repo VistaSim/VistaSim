@@ -12,11 +12,12 @@
   <meta property="og:image" content="./images/social.jpg">
   <meta property="og:type" content="website">
   <link rel="preload" as="image" fetchpriority="high" href="images/hero.webp">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
   <link rel="stylesheet" href="reconstruction.css?v=7">
   <!-- <link rel="stylesheet" href="code-rendering.css?v=9"> -->
-  <link rel="stylesheet" href="section-nav.css?v=3">
+  <link rel="stylesheet" href="section-nav.css?v=4">
   <link rel="stylesheet" href="assets/pool/pool.css?v=2">
+  <link rel="stylesheet" href="dataset.css?v=2">
   <script defer src="assets/pool/pool.js?v=2"></script>
   <script defer src="scene-split.js?v=1"></script>
   <script defer src="reconstruction.js?v=10"></script>
@@ -24,7 +25,8 @@
   <script defer src="section-nav.js?v=7"></script>
   <script defer src="hero-loop.js?v=4"></script>
   <script defer src="gallery.js?v=8"></script>
-  <script defer src="project.js?v=8"></script>
+  <script defer src="project.js?v=9"></script>
+  <script defer src="dataset.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -49,17 +51,17 @@
         <nav aria-label="Project links">
           <div>
             <a href="#video" data-watch><svg><use href="#i-film"/></svg>Watch Demo</a>
-            <a href="#gallery"><svg><use href="#i-gallery"/></svg>Gallery</a>
-            <a href="#agentic-reconstruction"><svg><use href="#i-layers"/></svg>Methodology</a>
+            <a href="#agentic-reconstruction"><svg><use href="#i-layers"/></svg>Method</a>
+            <a href="#dataset"><svg><use href="#i-gallery"/></svg>Scene Gallery</a>
             <!-- <a href="#results"><svg><use href="#i-graph"/></svg>Results</a> -->
-            <a href="#applications"><svg><use href="#i-app"/></svg>Application</a>
+            <a href="#applications"><svg><use href="#i-app"/></svg>Applications</a>
           </div>
           <div class="hero-resources">
             <span role="link" aria-disabled="true">
               <svg aria-hidden="true"><use href="#i-page"/></svg>Tech Report
             </span>
             <a href="https://github.com/VistaSim/VistaSim" target="_blank" rel="noopener noreferrer">
-              <img src="images/github-mark.svg" alt="GitHub">Codes
+              <img src="images/github-mark.svg" alt="GitHub">Code
             </a>
             <a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset" target="_blank" rel="noopener noreferrer">
               <img src="images/hugging-face.svg?v=2" alt="Hugging Face">Dataset (VistaSim)
@@ -94,65 +96,9 @@
         <button data-time="150"><span>02:30</span> RL environments</button>
       </nav>
     </section>
-    <section id="gallery" class="block wide" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Gallery</h2>
-      <div class="scene-list" role="group" aria-label="Reconstructed scenes"></div>
-      <figure id="scene-view">
-        <div class="scene-stage">
-          <img class="scene-image" width="1600" height="900" loading="lazy" alt="">
-          <canvas class="scene-3d" tabindex="-1" aria-label="Drag to look around. Arrow keys rotate, plus and minus zoom, Home resets the camera."></canvas>
-          <div class="scene-tools" hidden>
-            <div class="scene-modes" role="group" aria-label="Render mode">
-              <button aria-pressed="true" title="Rendered color">RGB</button>
-              <button aria-pressed="false" title="Camera depth">Depth</button>
-              <button aria-pressed="false" title="Triangle mesh">Mesh</button>
-              <button aria-pressed="false" title="Surface normals">Normal</button>
-              <button aria-pressed="false" title="Object segmentation">Segmentation</button>
-            </div>
-            <div class="scene-camera" role="group" aria-label="Camera">
-              <button aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-              <button aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-              <button aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.8 7M3.5 4.5V10H9"/></svg></button>
-            </div>
-          </div>
-          <span class="scene-feedback" role="status" hidden></span>
-        </div>
-      </figure>
-    </section>
-    <section class="wide" id="asset-pool" aria-labelledby="asset-pool-title">
-      <h2 id="asset-pool-title">Asset Pool</h2>
-      <div class="pool-lane pool-rooms">
-        <div class="pool-viewport" tabindex="0" role="group" aria-label="Scenes" aria-keyshortcuts="ArrowLeft ArrowRight">
-          <div class="pool-track">
-            <img loading="lazy" width="4500" height="362" src="assets/pool/scenes.webp"
-                 alt="Cutaway views of reconstructed rooms including a living room, a bedroom, a kitchen, a study and a music room.">
-          </div>
-        </div>
-      </div>
-      <div class="pool-lane pool-props">
-        <div class="pool-viewport" tabindex="0" role="group" aria-label="Objects" aria-keyshortcuts="ArrowLeft ArrowRight">
-          <div class="pool-track">
-            <img loading="lazy" width="6944" height="370" src="assets/pool/objects.webp"
-                 alt="Studio renders of a camera, leather chair, clock, tool chest, plant, kettle, ukulele, cash register, suitcase, megaphone, vase, radio, barber chair, pomegranate, microscope and sofa.">
-          </div>
-        </div>
-      </div>
-      <div class="pool-lane pool-robots">
-        <div class="pool-viewport" tabindex="0" role="group" aria-label="Embodiments" aria-keyshortcuts="ArrowLeft ArrowRight">
-          <div class="pool-track">
-            <img loading="lazy" width="3320" height="324" src="assets/pool/embodiments.webp"
-                 alt="Humanoid, wheeled, quadruped and fixed-base robots including G1, UR5e, RB-Y1, Go2, H2, LBR iiwa, ANYmal and Panda.">
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="block" id="robot-interaction" aria-labelledby="robot-interaction-title">
-      <h2 id="robot-interaction-title">Robot Interaction</h2>
-      <iframe class="espresso" src="assets/interaction/index.html?v=3" loading="lazy"
-              title="Operate a robot at an espresso station" height="393"></iframe>
-    </section>
     <section id="agentic-reconstruction" class="pipeline" lang="en" aria-labelledby="agentic-reconstruction-title">
       <h2 id="agentic-reconstruction-title">Agentic Reconstruction</h2>
+      <p class="chapter-copy">The agent turns camera views into an editable world. It checks the fit against the images, tests how objects move, and repairs errors before running the checks again.</p>
       <div class="pipeline-layout">
         <div class="pr-pipeline" role="img" aria-label="Pi3X estimates camera poses and geometry from video. The bedroom example uses calibrated images with ARKit poses and LiDAR depth. A multimodal agent assembles the layout and 3D assets in a scene program and models physical properties. An automated reviewer proposes interactions for physics tests. VistaSim simulates the scene and fits materials and lighting with geometry and physics fixed. If the checks pass, VistaSim outputs an interactive 3D scene. Otherwise, the agent repairs the scene program and repeats the process.">
           <svg class="pr-connect" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
@@ -248,6 +194,85 @@
           </div>
         </div>
       </div>
+    </section>
+    <section class="wide" id="dataset" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">Scene Gallery</h2>
+      <p class="chapter-copy">Select a scene to view its 3D cutaway or download it for VistaSim Studio.</p>
+      <div class="catalog-tools">
+        <button type="button" class="catalog-all">All scenes</button>
+        <label class="catalog-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" aria-label="Search by scene ID" placeholder="Search by scene ID">
+        </label>
+      </div>
+      <div class="catalog-grid"></div>
+      <p class="catalog-zero" hidden>No matching scenes. <button>Clear search</button></p>
+      <div class="catalog-footer">
+        <a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset">Dataset on Hugging Face ↗</a>
+        <div class="catalog-pager">
+          <span role="status"></span>
+          <button aria-label="Previous page">←</button><button aria-label="Next page">→</button>
+        </div>
+      </div>
+      <noscript><a href="https://huggingface.co/datasets/VistaSim/VistaSim-Dataset">Browse the dataset</a></noscript>
+    </section>
+    <section id="gallery" class="block wide" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">360° Gallery</h2>
+      <div class="scene-list" role="group" aria-label="Reconstructed scenes"></div>
+      <figure id="scene-view">
+        <div class="scene-stage">
+          <img class="scene-image" width="1600" height="900" loading="lazy" alt="">
+          <canvas class="scene-3d" tabindex="-1" aria-label="Drag to look around. Arrow keys rotate, plus and minus zoom, Home resets the camera."></canvas>
+          <div class="scene-tools" hidden>
+            <div class="scene-modes" role="group" aria-label="Render mode">
+              <button aria-pressed="true" title="Rendered color">RGB</button>
+              <button aria-pressed="false" title="Camera depth">Depth</button>
+              <button aria-pressed="false" title="Triangle mesh">Mesh</button>
+              <button aria-pressed="false" title="Surface normals">Normal</button>
+              <button aria-pressed="false" title="Object segmentation">Segmentation</button>
+            </div>
+            <div class="scene-camera" role="group" aria-label="Camera">
+              <button aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+              <button aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+              <button aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.8 7M3.5 4.5V10H9"/></svg></button>
+            </div>
+          </div>
+          <span class="scene-feedback" role="status" hidden></span>
+        </div>
+      </figure>
+    </section>
+    <section class="wide" id="asset-pool" aria-labelledby="asset-pool-title">
+      <h2 id="asset-pool-title">Asset Pool</h2>
+      <div class="pool-lane pool-rooms">
+        <div class="pool-viewport" tabindex="0" role="group" aria-label="Scenes" aria-keyshortcuts="ArrowLeft ArrowRight">
+          <div class="pool-track">
+            <img loading="lazy" width="4500" height="362" src="assets/pool/scenes.webp"
+                 alt="Cutaway views of reconstructed rooms including a living room, a bedroom, a kitchen, a study and a music room.">
+          </div>
+        </div>
+      </div>
+      <div class="pool-lane pool-props">
+        <div class="pool-viewport" tabindex="0" role="group" aria-label="Objects" aria-keyshortcuts="ArrowLeft ArrowRight">
+          <div class="pool-track">
+            <img loading="lazy" width="6944" height="370" src="assets/pool/objects.webp"
+                 alt="Studio renders of a camera, leather chair, clock, tool chest, plant, kettle, ukulele, cash register, suitcase, megaphone, vase, radio, barber chair, pomegranate, microscope and sofa.">
+          </div>
+        </div>
+      </div>
+      <div class="pool-lane pool-robots">
+        <div class="pool-viewport" tabindex="0" role="group" aria-label="Embodiments" aria-keyshortcuts="ArrowLeft ArrowRight">
+          <div class="pool-track">
+            <img loading="lazy" width="3320" height="324" src="assets/pool/embodiments.webp"
+                 alt="Humanoid, wheeled, quadruped and fixed-base robots including G1, UR5e, RB-Y1, Go2, H2, LBR iiwa, ANYmal and Panda.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="robot-interaction" aria-labelledby="robot-interaction-title">
+      <h2 id="robot-interaction-title">Robot Interaction</h2>
+      <p class="chapter-copy">Brew an espresso, then place the cup onto the orange saucer.</p>
+      <iframe class="espresso" src="assets/interaction/index.html?v=4" loading="lazy"
+              title="Operate a robot at an espresso station" height="393"></iframe>
     </section>
     <!-- The appearance comparisons now belong to Agentic Reconstruction.
     <section id="method" class="pipeline" aria-labelledby="method-title" lang="en">
@@ -385,6 +410,7 @@
     -->
     <section class="block showcase" id="physical-simulation" aria-labelledby="physical-simulation-title">
       <h2 id="physical-simulation-title">Physical Simulation</h2>
+      <p class="chapter-copy">VistaSim supports simulation of fluids, fabrics, rigid bodies, and soft bodies.</p>
       <div class="clip-frame">
         <video class="loop" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback
                poster="images/physics-60.webp" data-src="media/physics-60.mp4" data-small-src="media/physics-small-60.mp4" data-loop-seconds="10"
@@ -393,6 +419,7 @@
     </section>
     <section class="block showcase wide" id="long-horizon" aria-labelledby="long-horizon-title">
       <h2 id="long-horizon-title">Long-Horizon Tasks</h2>
+      <p class="chapter-copy">Follow six tasks from start to finish as the robot mixes liquids, inspects industrial equipment, makes coffee, assembles parts, delivers a tray, and sorts items on a conveyor.</p>
       <div class="clip-frame task-grid">
         <video class="loop" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback
                data-poster="images/long-horizon-six.webp?v=lab1" data-small-poster="images/long-horizon-six-small.webp?v=lab1"
@@ -528,6 +555,27 @@
     <form method="dialog"><button aria-label="Close image viewer">×</button></form>
     <img alt="">
     <div><button aria-label="Previous image" class="previous">←</button><span aria-live="polite"></span><button class="next" aria-label="Next image">→</button></div>
+  </dialog>
+  <dialog id="scene-detail" aria-labelledby="room-title">
+    <div class="room-top">
+      <span class="room-number"></span>
+      <button aria-label="Previous scene" class="room-prev">←</button>
+      <button aria-label="Next scene" class="room-next">→</button>
+      <button aria-label="Close scene" class="room-close">×</button>
+    </div>
+    <img class="room-preview" alt="" width="1080" height="675">
+    <div class="room-details" aria-live="polite">
+      <h3 id="room-title"></h3>
+      <p class="room-meta"></p>
+      <div class="room-actions">
+        <a class="room-files" target="_blank" rel="noopener">Scene files ↗</a>
+        <a class="room-model" target="_blank" rel="noopener">3D preview ↗</a>
+        <button class="room-copy">Copy download command</button>
+        <a class="room-studio" href="https://github.com/VistaSim/VistaSim/tree/main/studio#demo" target="_blank" rel="noopener">Studio guide ↗</a>
+        <button class="room-pano" hidden>Explore 360° →</button>
+      </div>
+      <input class="room-command" aria-label="Download command" hidden readonly>
+    </div>
   </dialog>
 </body>
 </html>
