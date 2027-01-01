@@ -15,6 +15,8 @@ https://github.com/user-attachments/assets/8f79883a-aa09-40a1-a83e-fdd9e58c530b
 
 **VistaSim** turns video and RGB-D captures of real spaces into editable 3D environments for physical AI. Researchers can rearrange objects, change the lighting, and test how a robot performs the same task under different conditions.
 
+[Run Studio](#try-vistasim-studio) · [Explore the pipeline](#how-vistasim-works) · [Watch the demos](#demos) · [Browse 103 scenes](https://vistasim.github.io/VistaSim/#dataset)
+
 ## Roadmap
 
 - [x] Package **VistaSim Studio and its browser UI** with two G1 pick-and-place demos.
@@ -42,9 +44,16 @@ vistasim-studio
 
 Open the [G1 workbench](http://127.0.0.1:19090/?lang=en#demo) in your browser, or see the [Studio guide](./studio/README.md) for the compact UI and three demo scenes.
 
+Try the left or right pick-and-place demo. Watch the block move to its target through the head camera, then switch to a wrist camera to see where the fingers make contact.
+
 ## How VistaSim works
 
-An agent compares the reconstructed room against the captured views, then refines the walls, furniture, and smaller objects. CodeRendering models the appearance of surfaces under light. The simulator uses physical properties such as mass and friction to determine how objects respond to contact.
+The [interactive pipeline](https://vistasim.github.io/VistaSim/#agentic-reconstruction) follows a bedroom from the input photographs to the reconstructed room. The steps below describe the research pipeline. Studio runs the resulting scenes.
+
+1. **Recover the layout.** VistaSim estimates camera poses and depth from video or uses calibrated RGB-D views. These measurements locate walls, furniture and smaller objects in the same coordinate system.
+2. **Build an editable scene.** The agent assembles the layout and 3D assets into a scene program. It defines joints for moving parts and assigns collision geometry, mass and friction.
+3. **Check and repair.** The agent compares rendered views with the capture and tests contacts and joint motion in simulation. For example, it can adjust a drawer’s travel, check for collisions as the drawer opens and revert the edit if verification fails.
+4. **Fit materials and lighting.** CodeRendering models how surface materials and illumination contribute to each view. In the comparison below, look at the headboard fabric and the shadows between the folded towels.
 
 <a name="materials-and-lighting-up-close"></a>
 
@@ -54,9 +63,23 @@ An agent compares the reconstructed room against the captured views, then refine
   <sub>The wall art uses manually refined textures. <a href="https://vistasim.github.io/VistaSim/#agentic-reconstruction">Compare all four views on the project page →</a></sub>
 </p>
 
+## Demos
+
+| Demo | What to try on the project page |
+| --- | --- |
+| [Bedroom reconstruction](https://vistasim.github.io/VistaSim/#agentic-reconstruction) | Choose a camera view and drag the divider to compare the initial room with later revisions. |
+| [360° rooms](https://vistasim.github.io/VistaSim/#gallery) | Look around six rooms and switch between RGB, depth, mesh, surface normals and instance masks from the same viewpoint. |
+| [Espresso station](https://vistasim.github.io/VistaSim/#robot-interaction) | Control the robot to serve a cup of coffee on the orange saucer. |
+| [Physical simulation](https://vistasim.github.io/VistaSim/#physical-simulation) | Compare how fluids, fabrics, rigid bodies, and soft bodies respond to the robot’s actions. |
+| [Long-horizon tasks](https://vistasim.github.io/VistaSim/#long-horizon) | Watch the robot mix liquids, inspect industrial equipment, make coffee, assemble parts, deliver a tray, and sort items on a conveyor. |
+
 ## Dataset
 
-The [**VistaSim Dataset**](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) contains **103 indoor scenes** reconstructed from 87 ARKitScenes captures and 16 ScanNet captures.
+The [**VistaSim Dataset**](https://huggingface.co/datasets/VistaSim/VistaSim-Dataset) contains **103 scenes**.
+
+[![Sixty VistaSim room previews, including kitchens, bedrooms, offices and classrooms](./docs/images/scene-gallery.jpg)](https://vistasim.github.io/VistaSim/#dataset)
+
+**[Browse all 103 scenes →](https://vistasim.github.io/VistaSim/#dataset)** Search by scene ID, then select a scene to rotate its 3D cutaway, open its files or copy a download command.
 
 [**Try a single demo →**](./studio/README.md#demo) Start with the kitchen (200 MB), the dining room (741 MB), or the display room (379 MB).
 
@@ -66,7 +89,8 @@ To download **all 103 scenes (35.68 GB)**, stop the workbench with `Ctrl+C` and 
 python -m pip install "huggingface_hub>=1.0"
 hf download VistaSim/VistaSim-Dataset \
   --repo-type dataset \
-  --local-dir ./VistaSim-Dataset
+  --local-dir ./VistaSim-Dataset \
+  --include "scenes/*" "env_index.csv" "manifest.json" "SHA256SUMS" "README.md"
 vistasim-studio --data ./VistaSim-Dataset
 ```
 
