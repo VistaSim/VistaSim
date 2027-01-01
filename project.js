@@ -14,12 +14,25 @@ const dialog = find('dialog');
 // Keep the six-panel poster and frame matched to the selected video on rotation.
 const taskVideo = find('.task-grid video');
 const compactScreen = matchMedia('(max-width: 680px)');
+// Native video posters and lazy iframes can start several screens early.
+const nearby = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    nearby.unobserve(target);
+    if (target === taskVideo) fitTaskGrid(true);
+    else if (target.dataset.poster) target.poster = target.dataset.poster;
+    else target.src = target.dataset.nearSrc;
+  }
+}, {rootMargin: '320px 0px'});
+all('video[data-poster], [data-near-src]').forEach(el => nearby.observe(el));
+
 let taskPosition = 0;
-function fitTaskGrid() {
+function fitTaskGrid(near = false) {
   const compact = compactScreen.matches;
   const grid = taskVideo.parentElement;
   if (grid.classList.contains('compact') === compact && taskVideo.hasAttribute('poster')) return;
   grid.classList.toggle('compact', compact);
+  if (!near && !taskVideo.hasAttribute('poster')) return;
   taskVideo.poster = compact ? taskVideo.dataset.smallPoster : taskVideo.dataset.poster;
   if (!taskVideo.hasAttribute('src')) return;
 
@@ -59,8 +72,11 @@ function loadClip(clip) {
   if (clip.getAttribute('src')) return;
   if (clip !== hero) clip.preload = clip === taskVideo && taskPosition ? 'auto' : 'metadata';
   const smallScreen = clip === hero ? matchMedia('(max-width: 620px) and (orientation: portrait)') : compactScreen;
-  if (clip === taskVideo) fitTaskGrid();
-  const src = clip.dataset.smallSrc && smallScreen.matches
+  if (clip === taskVideo) fitTaskGrid(true);
+  const slow = ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
+  // The hero and task grid have different crops on small screens.
+  const lighter = slow && clip !== hero && clip !== taskVideo;
+  const src = clip.dataset.smallSrc && (smallScreen.matches || lighter)
     ? clip.dataset.smallSrc : clip.dataset.src;
   if (!clip.dataset.loopSeconds || !playContinuous(clip, src)) clip.src = src;
 }
@@ -98,14 +114,24 @@ function syncClip(clip) {
 }
 function syncAll() { clips.forEach(syncClip); }
 
+// Avoid opening a new video stream for every section passed in a quick scroll.
+const pendingClips = new Map();
 const visibility = new IntersectionObserver(entries => {
   for (const entry of entries) {
     const clip = entry.target;
-    if (entry.intersectionRatio >= .15) inView.add(clip);
-    else inView.delete(clip);
-    // Keep native play controls usable when automatic motion is disabled.
+    clearTimeout(pendingClips.get(clip));
     if (entry.isIntersecting && clip.controls && !clip.closest('[hidden]')) loadClip(clip);
-    syncClip(clip);
+    if (entry.intersectionRatio < .15) {
+      inView.delete(clip);
+      syncClip(clip);
+      continue;
+    }
+    const enter = () => {
+      inView.add(clip);
+      syncClip(clip);
+    };
+    if (clip.hasAttribute('src') || (clip === hero && !location.hash)) enter();
+    else pendingClips.set(clip, setTimeout(enter, 160));
   }
 }, { threshold: [0, .15] });
 for (const clip of clips) {

@@ -66,7 +66,7 @@ function playContinuous(video, src) {
         }, options);
       }
       const buffer = source.addSourceBuffer(mime);
-      const res = await fetch(src, {signal: request.signal});
+      const res = await fetch(src, {signal: request.signal, priority: 'low'});
       if (!res.ok) throw new Error('Video unavailable');
       const pieces = [];
       const reader = res.body.getReader();

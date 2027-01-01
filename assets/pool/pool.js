@@ -13,6 +13,7 @@
     const track = viewport.querySelector('.pool-track');
     const image = track.querySelector('img');
     image.loading = 'eager';
+    image.src = image.dataset.src;
     const copy = image.cloneNode();
     copy.alt = '';
     copy.setAttribute('aria-hidden', 'true');

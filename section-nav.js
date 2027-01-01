@@ -1,5 +1,15 @@
 // Use the page headings as the index so new sections inherit navigation.
 (() => {
+  // Land directly on deep links once the dynamic gallery has its height.
+  // Smooth scrolling through every preceding section would start their media.
+  if (location.hash && location.hash !== '#top') {
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => root.style.removeProperty('scroll-behavior'));
+    }, {once:true});
+  }
+
   // Keep links to the former standalone comparison working.
   function showMethod() {
     if (location.hash === '#method') {

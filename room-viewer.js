@@ -83,15 +83,28 @@ function program(gl, vs, fs) {
   return {handle, basis:loc('basis'), extent:loc('extent'), eye:loc('eye'), mode:loc('mode')};
 }
 
-async function asset(name, signal) {
-  const response = await fetch('assets/gallery/' + name + (/^vistasim-(036|048|055|062)[.-]/.test(name) ? '?v=2' : ''), {signal});
+async function asset(name, signal, priority = 'auto') {
+  const response = await fetch('assets/gallery/' + name + (/^vistasim-(036|048|055|062)[.-]/.test(name) ? '?v=2' : ''), {signal, priority});
   if (!response.ok) throw Error('Could not load ' + name);
   return response;
 }
 
+// A small sheet makes the panorama draggable before the six full faces arrive.
+async function loadQuickCube(key, signal) {
+  const response = await asset(key + '-quick.webp', signal);
+  const sheet = await createImageBitmap(await response.blob());
+  const side = sheet.width / 3;
+  try {
+    return await Promise.all(Array.from({length:6}, (_,i) =>
+      createImageBitmap(sheet, (i%3)*side, Math.floor(i/3)*side, side, side)));
+  } finally {
+    sheet.close();
+  }
+}
+
 async function loadCube(key, signal) {
   return Promise.all(['px','nx','py','ny','pz','nz'].map(async face => {
-    const result = await asset(key + '-' + face + '.webp', signal);
+    const result = await asset(key + '-' + face + '.webp', signal, 'low');
     return createImageBitmap(await result.blob());
   }));
 }
@@ -204,13 +217,24 @@ export async function createRoomViewer(canvas) {
     }
     const {signal} = task;
     if (layer === 0) {
-      rgb ??= loadCube(key,signal).then(faces=>{
-        faces.forEach((face,i)=>{
+      const upload = faces => {
+        faces.forEach((face,i) => {
           if (!signal.aborted) gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,face);
           face.close();
         });
-        if (!signal.aborted) gl.generateMipmap(cube);
-      });
+        if (!signal.aborted) {
+          gl.generateMipmap(cube);
+          requestDraw();
+        }
+      };
+      rgb ??= loadQuickCube(next,signal).then(faces => {
+        upload(faces);
+        if (signal.aborted) return;
+        // An upgrade must not reset the camera or replace a newly selected room.
+        loadCube(next,signal).then(upload).catch(error => {
+          if (!signal.aborted) console.warn('Using the preview panorama',error);
+        });
+      }, () => loadCube(next,signal).then(upload));
       await rgb;
     } else {
       mesh ??= loadMesh(key,signal).then(corners=>{

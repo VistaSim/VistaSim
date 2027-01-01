@@ -42,7 +42,7 @@
     notice();
     timer = setTimeout(() => notice('Loading ' + modes[layer].textContent + '…'), 400);
     try {
-      viewer ??= import('./room-viewer.js?v=6').then(module => module.createRoomViewer(canvas));
+      viewer ??= import('./room-viewer.js?v=7').then(module => module.createRoomViewer(canvas));
       const controller = await viewer;
       if (seq !== request) return;
       await controller.show(file,layer);
@@ -69,6 +69,7 @@
       } else {
         posterOnly();
         viewer = null;
+        stage.querySelector('.scene-image').src = 'images/gallery/' + file + '.webp?v=2';
       }
     }
   }
@@ -88,12 +89,18 @@
     viewer = null;
     renderView();
   });
-  new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting) return;
-    near = true;
-    observer.disconnect();
-    renderView();
-  }, {rootMargin:'80px 0px'}).observe(stage);
+  // A few pixels of the stage may peek out below the scene index.
+  // Start WebGL only when the visitor actually reaches the panorama.
+  let enter;
+  new IntersectionObserver((entries, observer) => {
+    clearTimeout(enter);
+    if (entries[entries.length-1].intersectionRatio < .15) return;
+    enter = setTimeout(() => {
+      near = true;
+      observer.disconnect();
+      renderView();
+    }, 140);
+  }, {threshold:.15}).observe(stage);
 
   function selectScene(i) {
     if (i === index) return;
@@ -106,7 +113,8 @@
 
     const image = stage.querySelector('.scene-image');
     image.alt = scene.alt;
-    image.src = 'images/gallery/' + scene.key + '.webp?v=2';
+    image.fetchPriority = 'low';
+    image.src = 'images/gallery/' + scene.key + '-small.webp';
   }
 
   const buttons = scenes.map(({key,name}, i) => {

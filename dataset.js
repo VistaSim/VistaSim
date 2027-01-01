@@ -130,6 +130,40 @@
   const label = room => shortNames[room.id] || shortNames[room.type] ||
     room.type[0].toUpperCase() + room.type.slice(1);
 
+  // One request per six cards on full pages. Filtered results use single thumbnails.
+  const stripSize = 6;
+  function stripAt(offset) {
+    return 'images/scenes/row-' + rooms.slice(offset,offset+stripSize).map(r=>r.id).join('-') + '.webp';
+  }
+  function thumbnail(img, room, index) {
+    const single = () => {
+      img.style.removeProperty('object-position');
+      img.src = 'images/scenes/' + room.id + '-sm.webp';
+    };
+    const slot = index % stripSize;
+    if (selection !== rooms || index-slot+stripSize > rooms.length) return single();
+    img.addEventListener('error', single, {once:true});
+    img.style.objectPosition = (slot * 100 / (stripSize - 1)) + '% center';
+    img.src = stripAt(index-slot);
+  }
+
+  // Warm only the adjacent page on intent. Reuse the browser's image cache.
+  function preparePage(direction) {
+    if (navigator.connection?.saveData || selection !== rooms) return;
+    const count = perPage(), start = (page + direction) * count;
+    if (start < 0 || start >= rooms.length) return;
+    for (let i = start; i < Math.min(start+count, rooms.length); i += stripSize) {
+      const img = new Image();
+      img.fetchPriority = 'low';
+      img.src = i+stripSize <= rooms.length ? stripAt(i) : 'images/scenes/'+rooms[i].id+'-sm.webp';
+    }
+  }
+  for (const [button,direction] of [[next,1],[prev,-1]]) {
+    for (const event of ['pointerenter','focus']) {
+      button.addEventListener(event, () => preparePage(direction));
+    }
+  }
+
   function render() {
     const count = perPage(), start = page * count;
     const slice = selection.slice(start,start+count);
@@ -141,7 +175,9 @@
       card.title = room.name;
       card.innerHTML = '<img alt="" loading="lazy" decoding="async" width="420" height="263">' +
         '<span class="catalog-label"><b></b><span></span></span>';
-      card.querySelector('img').src = 'images/scenes/' + room.id + '-sm.webp';
+      const img = card.querySelector('img');
+      if (page || search.value || location.hash === '#dataset') img.fetchPriority = 'high';
+      thumbnail(img, room, start+i);
       card.querySelector('b').textContent = room.id;
       card.querySelector('.catalog-label span').textContent = label(room);
       card.addEventListener('click', () => show(start+i));
@@ -157,7 +193,7 @@
     const query = search.value.trim().toLowerCase();
     const sceneId = query.match(/^(?:scene[ _-]*)?(\d{1,6})$/);
     const terms = query.split(/\s+/);
-    selection = rooms.filter(room => {
+    selection = !query ? rooms : rooms.filter(room => {
       if (sceneId) return Number(room.id) === Number(sceneId[1]);
       const text = [room.name,label(room),room.type,room.source,room.capture,'scene_000'+room.id].join(' ').toLowerCase();
       return terms.every(term => text.includes(term));
@@ -181,13 +217,23 @@
   search.oninput = refresh;
   narrow.addEventListener('change', () => { page = 0; render(); });
 
+  // Cover the previous detail image with the cached thumbnail while HD loads.
+  const preview = item('preview'), quick = item('quick');
+  preview.addEventListener('load', () => { quick.hidden = true; });
   function show(index) {
     current = (index + selection.length) % selection.length;
     const room = selection[current];
     const folder = 'scenes/scene_000' + room.id;
     item('number').textContent = 'Scene ' + room.id + '  ·  ' + (current+1) + ' / ' + selection.length;
-    item('preview').src = 'images/scenes/' + room.id + '.webp';
-    item('preview').alt = 'Reconstruction preview of ' + room.name;
+    const thumb = grid.children[current - page * perPage()]?.querySelector('img');
+    quick.hidden = !thumb?.naturalWidth;
+    if (!quick.hidden) {
+      quick.style.objectPosition = thumb.style.objectPosition;
+      quick.src = thumb.currentSrc;
+    }
+    preview.alt = 'Reconstruction preview of ' + room.name;
+    preview.src = 'images/scenes/' + room.id + '.webp';
+    if (preview.complete && preview.naturalWidth) quick.hidden = true;
     detail.querySelector('h3').textContent = room.name;
     item('meta').textContent = room.objects + ' objects  ·  ' + Math.round(room.bytes / 1e6) + ' MB';
     item('files').href = hub + '/tree/main/' + folder;

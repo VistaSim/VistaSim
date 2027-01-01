@@ -18,7 +18,7 @@
     const {pose, step} = button.dataset;
     const name = button.getAttribute('aria-label');
     if (pose) return {
-      before: image(pose, 'final'), after: button.querySelector('img').src, reference: image(pose, 'gt'),
+      before: image(pose, 'final'), after: image(pose, 'cr6') + '?v=2', reference: image(pose, 'gt'),
       left: 'Before fitting', right: 'After fitting', name,
       description: name + ' before and after fitting materials and lighting'
     };

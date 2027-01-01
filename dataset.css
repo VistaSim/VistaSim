@@ -63,6 +63,8 @@
 }
 #scene-detail .room-top { padding:10px 16px; gap:9px; position:sticky; top:0; background:#121213; z-index:1; }
 #scene-detail .room-number { margin-right:auto; color:#ddd; font-variant-numeric:tabular-nums; }
+#scene-detail .room-frame { position:relative; }
+#scene-detail .room-quick { position:absolute; inset:0; margin:auto; width:min(100%,89.6dvh); height:100%; object-fit:cover; }
 #scene-detail .room-preview { width:100%; height:auto; max-height:56dvh; object-fit:contain; background:#080808; }
 #scene-detail .room-details { display:block; text-align:left; padding:20px 22px 22px; }
 #room-title { margin-bottom:4px; text-wrap:balance; }
